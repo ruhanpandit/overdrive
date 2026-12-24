@@ -1,0 +1,36 @@
+{
+ "cars": {
+  "goliath": "models/goliath.glb",
+  "quinque": "models/quinque.glb",
+  "retura": "models/retura.glb",
+  "zenra": "models/zenra.glb"
+ },
+ "buildings": [
+  "models/block.glb",
+  "models/chevron.glb",
+  "models/round.glb",
+  "models/slab.glb",
+  "models/steps.glb",
+  "models/tower.glb"
+ ],
+ "props": {
+  "barrier": "models/barrier.glb",
+  "laserfence": "models/laserfence.glb",
+  "spire": "models/spire.glb"
+ },
+ "bytes": {
+  "models/goliath.glb": 26960,
+  "models/quinque.glb": 183400,
+  "models/retura.glb": 124280,
+  "models/zenra.glb": 108764,
+  "models/block.glb": 38992,
+  "models/chevron.glb": 6712,
+  "models/round.glb": 22048,
+  "models/slab.glb": 78968,
+  "models/steps.glb": 52340,
+  "models/tower.glb": 101820,
+  "models/barrier.glb": 10328,
+  "models/laserfence.glb": 13940,
+  "models/spire.glb": 14232
+ }
+}

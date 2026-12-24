@@ -1,0 +1,317 @@
+{
+ "car_zenra": {
+  "triangles": 6420,
+  "materials": [
+   "body",
+   "glass",
+   "neonCyan",
+   "neonMagenta",
+   "rim",
+   "taillight",
+   "tyre"
+  ],
+  "source": "MONCH Asset Archive\\ZENRAoverdrive.blend",
+  "wheels": {
+   "wheel_FL": {
+    "hub": [
+     0.887,
+     -1.305,
+     0.393
+    ],
+    "radius": 0.37
+   },
+   "wheel_FR": {
+    "hub": [
+     -0.887,
+     -1.305,
+     0.393
+    ],
+    "radius": 0.37
+   },
+   "wheel_RL": {
+    "hub": [
+     0.966,
+     1.559,
+     0.393
+    ],
+    "radius": 0.393
+   },
+   "wheel_RR": {
+    "hub": [
+     -0.966,
+     1.559,
+     0.393
+    ],
+    "radius": 0.393
+   }
+  },
+  "min": [
+   -1.14,
+   -2.3,
+   0.13
+  ],
+  "max": [
+   1.14,
+   2.3,
+   1.14
+  ],
+  "unmapped": []
+ },
+ "car_quinque": {
+  "triangles": 11321,
+  "materials": [
+   "amber",
+   "body",
+   "glass",
+   "neonCyan",
+   "neonMagenta",
+   "panel",
+   "rim",
+   "taillight",
+   "trim",
+   "tyre"
+  ],
+  "source": "MONCH Asset Archive\\QUINQUE.blend",
+  "wheels": {
+   "wheel_FL": {
+    "hub": [
+     0.74,
+     -1.453,
+     0.381
+    ],
+    "radius": 0.374
+   },
+   "wheel_FR": {
+    "hub": [
+     -0.741,
+     -1.453,
+     0.381
+    ],
+    "radius": 0.374
+   },
+   "wheel_RL": {
+    "hub": [
+     0.776,
+     1.36,
+     0.389
+    ],
+    "radius": 0.389
+   },
+   "wheel_RR": {
+    "hub": [
+     -0.777,
+     1.36,
+     0.389
+    ],
+    "radius": 0.389
+   }
+  },
+  "min": [
+   -1.04,
+   -2.43,
+   0.09
+  ],
+  "max": [
+   1.04,
+   2.42,
+   1.19
+  ],
+  "unmapped": []
+ },
+ "car_retura": {
+  "triangles": 7433,
+  "materials": [
+   "body",
+   "glass.001",
+   "headlight",
+   "neonCyan",
+   "neonMagenta",
+   "panel",
+   "rim",
+   "taillight",
+   "trim",
+   "tyre"
+  ],
+  "source": "MONCH Asset Archive\\RETURA-Eoverdrive-FIXED (1).blend",
+  "wheels": {
+   "wheel_FL": {
+    "hub": [
+     0.765,
+     -1.242,
+     0.354
+    ],
+    "radius": 0.354
+   },
+   "wheel_FR": {
+    "hub": [
+     -0.79,
+     -1.242,
+     0.354
+    ],
+    "radius": 0.354
+   },
+   "wheel_RL": {
+    "hub": [
+     0.765,
+     1.484,
+     0.354
+    ],
+    "radius": 0.354
+   },
+   "wheel_RR": {
+    "hub": [
+     -0.79,
+     1.484,
+     0.354
+    ],
+    "radius": 0.354
+   }
+  },
+  "min": [
+   -1.04,
+   -2.25,
+   0.12
+  ],
+  "max": [
+   1.04,
+   2.25,
+   1.13
+  ],
+  "unmapped": []
+ },
+ "car_goliath": {
+  "triangles": 2154,
+  "materials": [
+   "body",
+   "glass",
+   "headlight",
+   "neonCyan",
+   "neonMagenta",
+   "panel",
+   "taillight"
+  ],
+  "source": "Overdrive\\Goliath\\GOLIATH.blend",
+  "wheels": {},
+  "min": [
+   -1.1,
+   -2.48,
+   0.28
+  ],
+  "max": [
+   1.1,
+   2.47,
+   1.7
+  ],
+  "unmapped": []
+ },
+ "city_tower": {
+  "triangles": 9920,
+  "materials": [
+   "wall",
+   "windowBlue",
+   "windowPink"
+  ],
+  "source_triangles": 18444,
+  "size": [
+   6.39,
+   6.39,
+   21.93
+  ]
+ },
+ "city_slab": {
+  "triangles": 5837,
+  "materials": [
+   "wall.001",
+   "windowBlue.001",
+   "windowPink.001"
+  ],
+  "source_triangles": 7768,
+  "size": [
+   9.18,
+   6.3,
+   14.43
+  ]
+ },
+ "city_block": {
+  "triangles": 2898,
+  "materials": [
+   "wall.002",
+   "windowBlue.002",
+   "windowPink.002"
+  ],
+  "source_triangles": 5844,
+  "size": [
+   6.38,
+   6.38,
+   7.75
+  ]
+ },
+ "city_steps": {
+  "triangles": 3774,
+  "materials": [
+   "wall.003",
+   "windowBlue.003",
+   "windowPink.003"
+  ],
+  "source_triangles": 5092,
+  "size": [
+   6.29,
+   9.19,
+   9.78
+  ]
+ },
+ "city_chevron": {
+  "triangles": 188,
+  "materials": [
+   "wall.004",
+   "windowBlue.004",
+   "windowPink.004"
+  ],
+  "source_triangles": 196,
+  "size": [
+   9.7,
+   9.7,
+   29.16
+  ]
+ },
+ "city_round": {
+  "triangles": 1350,
+  "materials": [
+   "wall.005",
+   "windowBlue.005",
+   "windowPink.005"
+  ],
+  "source_triangles": 1532,
+  "size": [
+   11.98,
+   11.98,
+   25.14
+  ]
+ },
+ "prop_spire": {
+  "triangles": 800,
+  "materials": [
+   "wall",
+   "windowBlue",
+   "windowPink"
+  ]
+ },
+ "prop_barrier": {
+  "triangles": 378,
+  "materials": [
+   "body",
+   "orange",
+   "taillight",
+   "wall",
+   "white"
+  ]
+ },
+ "prop_laserfence": {
+  "triangles": 792,
+  "materials": [
+   "amber",
+   "wall",
+   "white"
+  ]
+ }
+}

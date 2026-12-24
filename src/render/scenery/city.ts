@@ -2,7 +2,7 @@ import { Group, Mesh } from 'three';
 import { PALETTE } from '../palette';
 import { at, Builder, type Finish } from '../surface';
 import type { SceneryContext } from './index';
-import { modelInstances } from './instances';
+import { cornerProps, modelInstances } from './instances';
 import { buildingMesh, Facade, unitBox, unitCylinder, windowMaterial, type BuildingSpec } from './windows';
 
 const dark: Finish = { color: 0x15111f, rough: 0.5, metal: 0.4 };
@@ -26,12 +26,18 @@ export function buildCity(ctx: SceneryContext): Group {
       slots[pick]!.push({ x: s.x, y: s.y - 0.4, z: s.z, yaw: s.yaw + Math.floor(rng() * 4) * Math.PI / 2, scale: r / o.radius });
     } else add(s.x, s.y, s.z, s.yaw, r, 26 + rng() * 52);
   });
+  // The team's spire stands over the skyline as a landmark.
+  const spire = models.props.spire, spires: { x: number; y: number; z: number; yaw: number; scale: number }[] = [];
+  if (spire) placer.along(260, () => 30, () => 13, (s, r) => spires.push({ x: s.x, y: s.y - 0.5, z: s.z, yaw: s.yaw, scale: r / spire.radius }));
   placer.along(24 / density, () => 26 + rng() * 26, () => 10 + rng() * 6, (s, r) => add(s.x, s.y, s.z, s.yaw, r, 45 + rng() * 75));
   placer.along(48 / density, () => 75 + rng() * 60, () => 14 + rng() * 9, (s, r) => add(s.x, s.y, s.z, s.yaw + rng(), r, 70 + rng() * 110));
 
   originals.forEach((o, i) => {
     if (slots[i]!.length) group.add(modelInstances(o, slots[i]!, ctx.surface));
   });
+  if (spire && spires.length) group.add(modelInstances(spire, spires, ctx.surface));
+  const barriers = cornerProps(ctx, 'barrier', 1.35, 4.5, 2.6);
+  if (barriers) group.add(barriers);
   const mat = windowMaterial();
   if (boxes.length) group.add(buildingMesh(unitBox(), mat, boxes, false));
   if (rounds.length) group.add(buildingMesh(unitCylinder(), mat, rounds, true));

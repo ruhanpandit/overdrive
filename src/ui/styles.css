@@ -50,7 +50,7 @@ small { display: block; font-size: 0.72rem; color: var(--dim); font-weight: 500;
 .screen-start { background: linear-gradient(90deg, rgb(7 6 13 / 0.72), rgb(7 6 13 / 0) 62%); }
 .screen-start .list { position: absolute; left: 4.6rem; bottom: 8.4rem; }
 .tip { position: absolute; left: 4rem; bottom: 5.2rem; color: var(--dim); font-size: 0.95rem; }
-.credit { position: absolute; right: 4rem; bottom: 1.6rem; font-size: 0.85rem; font-weight: 550; }
+.credit { position: absolute; right: 4rem; bottom: 1.6rem; padding: 0.3rem 0.7rem; background: rgb(7 6 13 / 0.72); font-size: 0.85rem; font-weight: 550; }
 
 /* Tracks */
 .screen-tracks { background: rgb(7 6 13 / 0.78); display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
@@ -104,6 +104,7 @@ th, td { text-align: left; padding: 0.3rem 0.6rem; font-weight: 500; } thead th 
 /* HUD */
 #hud { pointer-events: none; padding: 1.7rem 2rem; text-shadow: 0 0 0.5rem rgb(7 6 13 / 0.9), 0 1px 2px rgb(7 6 13 / 0.9); }
 #hud small { color: #d5d1ea; }
+#hud::before { content: ''; position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgb(7 6 13 / 0.78), rgb(7 6 13 / 0.5) 45%, transparent); }
 .hud-tl { position: absolute; left: 2rem; top: 1.5rem; display: flex; gap: 2.2rem; }
 .hud-tl b { font-size: 2.9rem; font-weight: 700; font-style: italic; line-height: 1; } .hud-tl span { font-size: 1.2rem; font-weight: 550; margin-left: 0.35rem; }
 .hud-tr { position: absolute; right: 2rem; top: 1.5rem; display: flex; gap: 1.8rem; text-align: right; }

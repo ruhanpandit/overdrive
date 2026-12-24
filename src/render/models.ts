@@ -9,7 +9,7 @@ import type { Finish } from './surface';
 /** The shared material set. Converted models use these names and nothing else. */
 export type MaterialName =
   'body' | 'panel' | 'glass' | 'trim' | 'tyre' | 'rim' | 'neonCyan' | 'neonMagenta' | 'headlight' | 'taillight'
-  | 'wall' | 'windowPink' | 'windowBlue' | 'amber' | 'white';
+  | 'wall' | 'windowPink' | 'windowBlue' | 'amber' | 'white' | 'orange';
 
 export interface Livery { body: number; panel: number; cyan: number; magenta: number }
 
@@ -26,10 +26,11 @@ export function finishFor(name: string, l: Livery = FACTORY): Finish {
     case 'neonMagenta': return { color: l.magenta, glow: 2.6 };
     case 'headlight': return { color: 0xe8fbff, glow: 3 };
     case 'taillight': return { color: PALETTE.red, glow: 1.5, signal: true };
-    case 'windowPink': return { color: PALETTE.windowPink, glow: 1 };
-    case 'windowBlue': return { color: PALETTE.windowBlue, glow: 1 };
+    case 'windowPink': return { color: PALETTE.windowPink, rough: 0.9, glow: 0.62 };
+    case 'windowBlue': return { color: PALETTE.windowBlue, rough: 0.9, glow: 0.62 };
     case 'amber': return { color: PALETTE.amber, glow: 1.8 };
     case 'white': return { color: 0xffffff, glow: 1.1 };
+    case 'orange': return { color: 0xd2500c, rough: 0.6 };
     case 'wall': return { color: 0x1b1626, rough: 0.5, metal: 0.4 };
     default: return { color: 0x14121b, rough: 0.5, metal: 0.4 };
   }
@@ -77,10 +78,11 @@ export function bake(parts: Part[], livery?: Livery): BufferGeometry {
   return g;
 }
 
-/** Meshes under a node, in that node's own space. Quantised attributes are expanded to floats. */
+/** Meshes under a node, in world axes around the node's origin. Quantised attributes are expanded to floats. */
 function partsUnder(root: Group | Mesh, skip: (name: string) => boolean): Part[] {
   root.updateWorldMatrix(true, true);
-  const inverse = new Matrix4().copy(root.matrixWorld).invert(), parts: Part[] = [];
+  // Compression stores its scale on the node, so only the position is taken off.
+  const o = root.getWorldPosition(new Vector3()), inverse = new Matrix4().makeTranslation(-o.x, -o.y, -o.z), parts: Part[] = [];
   const visit = (o: Group | Mesh) => {
     if (o !== root && skip(o.name)) return;
     if ((o as Mesh).isMesh) {
@@ -110,8 +112,12 @@ function readCar(scene: Group, id: CarId): CarModel {
   const wheels = WHEELS.map((name, i): Wheel => {
     const node = scene.getObjectByName(name) as Group | undefined;
     if (!node) return spare.wheels[i]!;
-    const parts = partsUnder(node, () => false), box = bake(parts).boundingBox!;
-    return parts.length ? { name, hub: node.getWorldPosition(new Vector3()), radius: (box.max.y - box.min.y) / 2, parts } : spare.wheels[i]!;
+    const parts = partsUnder(node, () => false);
+    if (!parts.length) return { ...spare.wheels[i]!, hub: node.getWorldPosition(new Vector3()) };
+    // Quantising can shift a node's origin, so take the hub from the wheel's own bounds.
+    const box = bake(parts).boundingBox!, c = box.getCenter(new Vector3());
+    parts.forEach((p) => p.geometry.translate(-c.x, -c.y, -c.z));
+    return { name, hub: node.getWorldPosition(new Vector3()).add(c), radius: (box.max.y - box.min.y) / 2, parts };
   });
   return { body, wheels, original: true };
 }

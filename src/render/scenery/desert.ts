@@ -1,6 +1,7 @@
 import { Group, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3, Euler } from 'three';
 import { PALETTE } from '../palette';
 import { at, Builder, type Finish } from '../surface';
+import { cornerProps } from './instances';
 import type { SceneryContext } from './index';
 
 export function buildDesert(ctx: SceneryContext): Group {
@@ -67,5 +68,7 @@ export function buildDesert(ctx: SceneryContext): Group {
     }
   });
   group.add(new Mesh(b.build(), ctx.surface));
+  const fences = cornerProps(ctx, 'laserfence', 3, 8, 2.6);
+  if (fences) group.add(fences);
   return group;
 }

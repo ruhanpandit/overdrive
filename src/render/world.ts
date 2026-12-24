@@ -40,7 +40,7 @@ export class World {
   readonly scene = new Scene();
   readonly track: Track;
   readonly camera = new RaceCamera();
-  readonly smoke = new Particles(360, { additive: false, gravity: -0.6, drag: 1.6, grow: 2.2 });
+  readonly smoke = new Particles(360, { additive: false, gravity: -0.6, drag: 1.1, grow: 2.2 });
   readonly sparks = new Particles(260, { additive: true, gravity: 12, drag: 0.6, grow: -0.5 });
   readonly skid = new SkidMarks();
   readonly streaks = new Streaks();
@@ -178,7 +178,7 @@ export class World {
       this.skid.mark(index * 2 + (side > 0 ? 1 : 0), x, v.y, z, sliding ? Math.min(0.75, 0.2 + c.slip * 1.6) : 0);
       if (v.smoke >= 1) {
         const j = () => Math.random() - 0.5;
-        this.smoke.emit(x + j() * 0.3, v.y + 0.25, z + j() * 0.3, sn * c.vf * 0.25 + j() * 1.6, 0.9 + Math.random(), cs * c.vf * 0.25 + j() * 1.6, 0.95 + Math.random() * 0.5, 0.75 + Math.random() * 0.5, Math.min(0.42, 0.14 + c.slip * 0.7), SMOKE);
+        this.smoke.emit(x + j() * 0.3, v.y + 0.25, z + j() * 0.3, sn * c.vf * 0.72 + j() * 1.6, 0.9 + Math.random(), cs * c.vf * 0.72 + j() * 1.6, 0.95 + Math.random() * 0.5, 0.75 + Math.random() * 0.5, Math.min(0.6, 0.26 + c.slip * 0.8), SMOKE);
       }
     }
     if (v.smoke >= 1) v.smoke %= 1;
