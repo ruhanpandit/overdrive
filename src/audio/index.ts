@@ -1,0 +1,148 @@
+import type { ThemeId } from '../data/tracks';
+import type { Race } from '../sim/race';
+import { EngineVoice } from './engine';
+import { Mixer } from './mixer';
+import { renderSong } from './music';
+import { blip, burst, NoiseLoop } from './sfx';
+
+interface RaceSounds { engine: EngineVoice; rival: EngineVoice | null; squeal: NoiseLoop; wind: NoiseLoop; scrape: NoiseLoop; boost: NoiseLoop; wasBoosting: boolean; scraping: number }
+
+/** All sound is synthesised. Nothing exists until the player's first input. */
+export class AudioSystem {
+  private mix: Mixer | null = null;
+  private failed = false;
+  private race: RaceSounds | null = null;
+  private pendingRace: Race | null = null;
+  private readonly songs = new Map<ThemeId, Promise<AudioBuffer>>();
+  private playing: { theme: ThemeId; src: AudioBufferSourceNode; gain: GainNode } | null = null;
+  private wanted: ThemeId | null = null;
+  private volumes = { master: 0.8, music: 0.6, effects: 0.8 };
+  private hidden = false;
+
+  /** Call from a user gesture. Safe to call often. */
+  unlock(): void {
+    if (this.failed) return;
+    if (!this.mix) {
+      // Creating a context before the browser counts a gesture logs a warning, so wait for one.
+      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+      try {
+        this.mix = new Mixer();
+      } catch {
+        this.failed = true;
+        return;
+      }
+      this.setVolumes(this.volumes);
+      if (this.wanted) this.music(this.wanted);
+      if (this.pendingRace) this.startRace(this.pendingRace);
+    }
+    if (this.mix.ctx.state === 'suspended' && !this.hidden) void this.mix.ctx.resume().catch(() => {});
+  }
+
+  setHidden(hidden: boolean): void {
+    this.hidden = hidden;
+    if (!this.mix) return;
+    void (hidden ? this.mix.ctx.suspend() : this.mix.ctx.resume()).catch(() => {});
+  }
+
+  setVolumes(v: { master: number; music: number; effects: number }): void {
+    this.volumes = { master: v.master, music: v.music, effects: v.effects };
+    if (!this.mix) return;
+    const t = this.mix.ctx.currentTime;
+    this.mix.master.gain.setTargetAtTime(v.master ** 1.6, t, 0.02);
+    this.mix.music.gain.setTargetAtTime(v.music ** 1.6 * 0.55, t, 0.02);
+    this.mix.effects.gain.setTargetAtTime(v.effects ** 1.6 * 0.9, t, 0.02);
+  }
+
+  music(theme: ThemeId): void {
+    this.wanted = theme;
+    const mix = this.mix;
+    if (!mix || this.playing?.theme === theme) return;
+    if (!this.songs.has(theme)) this.songs.set(theme, renderSong(theme));
+    void this.songs.get(theme)!.then((buffer) => {
+      if (this.wanted !== theme || this.playing?.theme === theme) return;
+      const t = mix.ctx.currentTime, old = this.playing;
+      if (old) {
+        old.gain.gain.setTargetAtTime(0, t, 0.25);
+        old.src.stop(t + 1.2);
+      }
+      const src = mix.ctx.createBufferSource(), gain = mix.ctx.createGain();
+      src.buffer = buffer;
+      src.loop = true;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(1, t + 0.8);
+      src.connect(gain).connect(mix.music);
+      mix.begin(src);
+      this.playing = { theme, src, gain };
+    }).catch(() => this.songs.delete(theme));
+  }
+
+  startRace(race: Race): void {
+    this.stopRace();
+    this.pendingRace = race;
+    const m = this.mix;
+    if (!m) return;
+    this.race = {
+      engine: new EngineVoice(m, race.player.def.electric, 1),
+      rival: race.cars.length > 1 ? new EngineVoice(m, false, 0.5, 1.12) : null,
+      squeal: new NoiseLoop(m, 'bandpass', 1500, 7), wind: new NoiseLoop(m, 'bandpass', 520, 0.6),
+      scrape: new NoiseLoop(m, 'bandpass', 2600, 1.4), boost: new NoiseLoop(m, 'bandpass', 900, 1.1),
+      wasBoosting: false, scraping: 0,
+    };
+  }
+
+  stopRace(): void {
+    this.pendingRace = null;
+    const r = this.race;
+    if (!r) return;
+    for (const s of [r.engine, r.rival, r.squeal, r.wind, r.scrape, r.boost]) s?.stop();
+    this.race = null;
+  }
+
+  /** Follows the player's car each frame. `active` is false while paused. */
+  updateRace(race: Race, dt: number, active: boolean, throttle: number): void {
+    const s = this.race, c = race.player.car;
+    if (!s || dt <= 0) return;
+    const on = active ? 1 : 0, v = Math.abs(c.vf) / race.player.def.params.vTop;
+    s.engine.update(dt, v, throttle, c.boosting, on);
+    s.squeal.set(on * (c.vf > 8 ? Math.min(0.5, Math.max(0, c.slip - 0.1) * 1.7) : 0), 0.85 + v * 0.35);
+    s.wind.set(on * v * v * 0.2, 0.7 + v);
+    s.boost.set(on * (c.boosting ? 0.4 : 0), c.boosting ? 1.7 : 0.7);
+    s.scraping = c.hit ? 0.12 : Math.max(0, s.scraping - dt);
+    s.scrape.set(on * (s.scraping > 0 && Math.abs(c.vf) > 4 ? 0.32 : 0));
+    if (c.boosting && !s.wasBoosting && this.mix) burst(this.mix, 2600, 0.5, 0.45, 'bandpass');
+    s.wasBoosting = c.boosting;
+    if (s.rival) {
+      let best = race.cars[1]!, near = Infinity;
+      for (const r of race.cars) {
+        if (r.isPlayer) continue;
+        const d = Math.hypot(r.car.x - c.x, r.car.z - c.z);
+        if (d < near) { near = d; best = r; }
+      }
+      s.rival.update(dt, best.car.vf / best.def.params.vTop, best.input.throttle, best.car.boosting, on / (1 + (near / 9) ** 2));
+    }
+  }
+
+  thud(strength: number): void {
+    if (!this.mix) return;
+    blip(this.mix, 120, 0.22, Math.min(0.8, 0.12 + strength * 0.05), 'sine', 40);
+    burst(this.mix, 900, 0.16, Math.min(0.6, strength * 0.05));
+  }
+  beep(go: boolean): void {
+    if (this.mix) blip(this.mix, go ? 1046 : 523, go ? 0.6 : 0.18, 0.22, 'square');
+  }
+  tick(kind: 'move' | 'confirm' | 'back'): void {
+    if (!this.mix) return;
+    if (kind === 'move') blip(this.mix, 980, 0.04, 0.09, 'triangle');
+    else if (kind === 'confirm') blip(this.mix, 660, 0.12, 0.13, 'square', 1320);
+    else blip(this.mix, 520, 0.12, 0.11, 'square', 300);
+  }
+  chime(record: boolean): void {
+    if (!this.mix) return;
+    blip(this.mix, 784, 0.16, 0.14, 'triangle');
+    if (record) blip(this.mix, 1175, 0.4, 0.16, 'triangle', 1568);
+  }
+
+  info() {
+    return { state: this.mix?.ctx.state ?? 'off', sources: this.mix?.sources ?? 0, song: this.playing?.theme ?? null };
+  }
+}

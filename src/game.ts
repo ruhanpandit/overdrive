@@ -1,0 +1,459 @@
+import { TextureLoader, SRGBColorSpace, type Texture } from 'three';
+import { AudioSystem } from './audio';
+import { carById, type CarId } from './data/cars';
+import { trackById, type TrackId } from './data/tracks';
+import { MAX_STEPS_PER_FRAME, SIM_DT, type Difficulty } from './data/tuning';
+import { InputManager } from './input/manager';
+import { CAMERA_MODES } from './render/camera';
+import { loadModels, type Models } from './render/models';
+import { hasWebGL2, Renderer, type QualityLevel } from './render/renderer';
+import { Showroom } from './render/showroom';
+import { World } from './render/world';
+import { GhostPlayer, GhostRecorder } from './save/ghost';
+import { Store } from './save/storage';
+import { idleInput, type CarInput } from './sim/car';
+import { Race, type RaceMode } from './sim/race';
+import { formatTime, ordinal } from './ui/dom';
+import { Hud } from './ui/hud';
+import { Router } from './ui/router';
+import type { GameApi } from './ui/screens/api';
+import { carScreen, loadingScreen, messageScreen, pauseScreen, resultsScreen, startScreen, trackScreen } from './ui/screens/menus';
+import { remapScreen } from './ui/screens/settings';
+
+type Stage = 'boot' | 'menu' | 'showroom' | 'race';
+const RESULTS_DELAY = 2.2;
+
+export class Game implements GameApi {
+  readonly store = new Store();
+  readonly input = new InputManager(window);
+  readonly router: Router;
+  mode: RaceMode = 'race';
+
+  private readonly hud: Hud;
+  private readonly audio = new AudioSystem();
+  private renderer!: Renderer;
+  private models!: Models;
+  private emblem: Texture | null = null;
+  private world: World | null = null;
+  private showroom: Showroom | null = null;
+  private stage: Stage = 'boot';
+  private race: Race | null = null;
+  private paused = false;
+  private accumulator = 0;
+  private lastFrame = 0;
+  private lastCount = 0;
+  private laps = 0;
+  private startedLap = false;
+  private record = false;
+  private resultsIn = 0;
+  private readonly recorder = new GhostRecorder();
+  private ghost: GhostPlayer | null = null;
+  private lastInput: CarInput = idleInput();
+  private rumbleIn = 0;
+  private readonly calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  private readonly query = new URLSearchParams(location.search);
+  private readonly testing = import.meta.env.DEV || this.query.get('test') === '1';
+  private manual = false;
+  private forced: CarInput | null = null;
+  private seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0;
+  private frameTimes: number[] = [];
+  private autoLocked = false;
+
+  constructor(private readonly canvas: HTMLCanvasElement, private readonly ui: HTMLElement, hud: HTMLElement) {
+    this.router = new Router(ui);
+    this.hud = new Hud(hud);
+    this.input.pads.mappings = this.store.data.pads;
+    this.input.onKind = (k) => this.router.setKind(k);
+    this.input.onActivity = () => this.audio.unlock();
+    this.router.onSound = (s) => this.audio.tick(s);
+    this.input.pads.onLost = () => {
+      if (this.stage === 'race' && !this.paused && this.input.kind !== 'keyboard' && this.race?.phase !== 'finished') this.pause('Controller disconnected. Reconnect it, or carry on with the keyboard.');
+    };
+    this.input.pads.onUnmapped = () => {
+      const back = this.router.current;
+      if (this.stage === 'race' && !this.paused) this.pause(null);
+      if (this.router.current) this.router.show(remapScreen(this, () => (this.stage === 'race' ? this.router.show(pauseScreen(this, null)) : back?.name === 'start' || !back ? this.goStart() : this.router.show(back))));
+    };
+    window.addEventListener('resize', () => this.renderer?.resize());
+    document.addEventListener('visibilitychange', () => {
+      this.audio.setHidden(document.hidden);
+      if (document.hidden && this.stage === 'race' && !this.manual) this.pause(null);
+      this.lastFrame = 0;
+    });
+  }
+
+  async boot(): Promise<void> {
+    const loading = loadingScreen();
+    this.ui.replaceChildren(loading.el);
+    if (!hasWebGL2()) return this.fatal('Overdrive needs WebGL 2', 'Turn on hardware acceleration in your browser settings, or try a recent version of Chrome, Edge, Firefox or Safari.');
+    try {
+      this.renderer = new Renderer(this.canvas);
+    } catch {
+      return this.fatal('Graphics could not start', 'Close other tabs that use 3D graphics, then reload.');
+    }
+    this.renderer.onContextLost = () => {
+      this.pause(null);
+      this.fatal('Graphics were interrupted', 'The browser dropped the 3D view. Your best laps are saved.');
+    };
+    this.applyQuality();
+    this.audio.setVolumes(this.store.data.settings);
+    // Real progress: a share for each thing that is actually being fetched or built.
+    let done = 0;
+    const step = (share: number) => { done += share; loading.set(done); };
+    const image = new TextureLoader().loadAsync(`${import.meta.env.BASE_URL}assets/img/emblem.webp`).then((t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = 8; this.emblem = t; }, () => {}).then(() => step(0.05));
+    const fonts = Promise.all([document.fonts.load('600 20px "Jost Variable"'), document.fonts.load('italic 700 20px "Jost Variable"')]).catch(() => {}).then(() => step(0.1));
+    const models = loadModels((f) => loading.set(done + f * 0.6)).then((m) => { this.models = m; step(0.6); });
+    await Promise.all([image, fonts, models]);
+    await nextPaint();
+    this.useWorld('neon-city');
+    this.world!.cruise(0);
+    this.renderer.render(this.world!.scene, this.world!.camera.camera);
+    step(0.25);
+    await nextPaint();
+
+    if (this.testing) this.hooks();
+    const q = this.query;
+    if (this.testing && q.has('seed')) this.seed = Number(q.get('seed')) >>> 0;
+    if (this.testing && q.get('mode') === 'trial') this.mode = 'trial';
+    const { last } = this.store.data;
+    if (this.testing && q.has('track')) last.track = trackById(q.get('track')!).id;
+    if (this.testing && q.has('car')) last.car = carById(q.get('car')!).id;
+    if (this.testing && q.has('difficulty')) last.difficulty = q.get('difficulty') as Difficulty;
+    if (this.testing && q.get('autostart') === '1') this.startRace();
+    else this.goStart();
+    requestAnimationFrame(this.frame);
+  }
+
+  private fatal(title: string, text: string): void {
+    this.hud.hide();
+    this.router.show(messageScreen(title, text, 'Reload', () => location.reload()));
+  }
+
+  // Navigation
+
+  goStart(): void {
+    this.endRace();
+    this.showroom?.dispose();
+    this.showroom = null;
+    this.useWorld('neon-city');
+    this.stage = 'menu';
+    this.audio.music('city');
+    this.router.show(startScreen(this));
+  }
+
+  goTracks(mode = this.mode): void {
+    this.mode = mode;
+    this.endRace();
+    this.stage = 'menu';
+    this.audio.music('city');
+    this.router.show(trackScreen(this));
+  }
+
+  goCars(): void {
+    this.showroom ??= new Showroom(this.models, this.renderer);
+    this.stage = 'showroom';
+    this.router.show(carScreen(this));
+  }
+
+  previewCar(id: CarId): void {
+    this.showroom?.show(id);
+  }
+
+  chooseTrack(id: TrackId): void {
+    this.store.data.last.track = id;
+    this.store.save();
+  }
+
+  private useWorld(id: TrackId): void {
+    if (this.world?.def.id === id) return;
+    this.world?.dispose();
+    this.world = new World(trackById(id), this.models, this.renderer, this.emblem);
+    this.renderer.gl.renderLists.dispose();
+  }
+
+  startRace(): void {
+    const { track, car, difficulty } = this.store.data.last, q = this.query;
+    this.endRace();
+    this.showroom?.dispose();
+    this.showroom = null;
+    this.useWorld(track);
+    const world = this.world!, def = trackById(track);
+    const laps = this.testing && q.has('laps') ? Number(q.get('laps')) : undefined;
+    this.race = new Race({ track: def, mode: this.mode, playerCar: car, difficulty, seed: this.seed++, laps, bot: this.testing && q.get('bot') === '1' }, world.track);
+    const saved = this.store.data.records[track]?.ghost;
+    this.ghost = this.mode === 'trial' && saved ? new GhostPlayer(saved) : null;
+    world.setRace(this.race, this.ghost?.ghost.car ?? null);
+    this.stage = 'race';
+    this.paused = false;
+    this.accumulator = this.resultsIn = this.laps = 0;
+    this.lastCount = 4;
+    this.startedLap = this.record = false;
+    this.recorder.reset();
+    this.router.clear();
+    this.hud.begin(this.race);
+    this.input.mute();
+    this.audio.music(def.theme);
+    this.audio.startRace(this.race);
+    this.race.start();
+    world.update(this.race, 1, 0, { lookBack: false, streaks: false, ghost: null });
+    this.lastFrame = 0;
+    this.frameTimes.length = 0;
+  }
+
+  private endRace(): void {
+    this.audio.stopRace();
+    this.hud.hide();
+    this.world?.clearCars();
+    this.race = null;
+    this.paused = false;
+  }
+
+  private pause(notice: string | null): void {
+    if (this.stage !== 'race' || this.paused || this.resultsIn < 0) return;
+    this.paused = true;
+    this.input.mute();
+    if (this.race) this.audio.updateRace(this.race, SIM_DT, false, 0);
+    this.hud.hide();
+    this.router.show(pauseScreen(this, notice), false);
+  }
+
+  resume(): void {
+    this.paused = false;
+    this.hud.root.hidden = false;
+    this.router.clear();
+    this.input.mute();
+    this.lastFrame = 0;
+  }
+
+  settingsChanged(): void {
+    this.audio.setVolumes(this.store.data.settings);
+    this.applyQuality();
+  }
+
+  private applyQuality(): void {
+    const forced = this.testing ? this.query.get('quality') : null, want = forced ?? this.store.data.settings.quality;
+    this.frameTimes.length = 0;
+    this.autoLocked = false;
+    this.setLevel(want === 'auto' ? 'medium' : (want as QualityLevel));
+  }
+
+  private setLevel(l: QualityLevel): void {
+    if (this.renderer.level === l && this.world) return;
+    this.renderer.setQuality(l);
+    this.world?.applyQuality(this.renderer.preset);
+  }
+
+  /** Auto quality: judge three seconds of frames, step once, and never bounce back up after a drop. */
+  private judge(dt: number): void {
+    if (this.store.data.settings.quality !== 'auto' || this.autoLocked || this.manual || (this.testing && this.query.has('quality')) || dt > 0.25) return;
+    this.frameTimes.push(dt);
+    const total = this.frameTimes.reduce((a, b) => a + b, 0);
+    if (total < 3) return;
+    const sorted = [...this.frameTimes].sort((a, b) => a - b), slow = sorted[Math.floor(sorted.length * 0.8)]!, l = this.renderer.level;
+    this.frameTimes.length = 0;
+    if (slow > 0.0195) {
+      if (l !== 'low') this.setLevel(l === 'high' ? 'medium' : 'low');
+      if (l === 'high' || l === 'low') this.autoLocked = true;
+    } else if (l === 'medium') this.setLevel('high');
+    else this.autoLocked = true;
+  }
+
+  // Loop
+
+  private readonly frame = (now: number): void => {
+    requestAnimationFrame(this.frame);
+    const dt = this.lastFrame ? Math.min(0.25, (now - this.lastFrame) / 1000) : 1 / 60;
+    this.lastFrame = now;
+    if (document.hidden) return;
+    if (this.manual) {
+      // Tests own the clock. Keep menus responsive but do not move the race or draw.
+      this.input.pads.poll(dt);
+      this.handleInput();
+      return;
+    }
+    if (this.stage === 'race' && !this.paused) this.judge(dt);
+    this.tick(dt);
+    this.draw();
+  };
+
+  private handleInput(): void {
+    if (this.router.current) {
+      this.input.race();
+      this.router.handle(this.input.menu());
+      return;
+    }
+    this.input.menu();
+    for (const b of this.input.race()) {
+      if (this.stage !== 'race' || !this.race) break;
+      if (b === 'pause') { this.pause(null); break; }
+      if (b === 'camera') {
+        const cam = this.world!.camera;
+        cam.mode = CAMERA_MODES[(CAMERA_MODES.indexOf(cam.mode) + 1) % CAMERA_MODES.length]!;
+        cam.snap();
+      }
+      if (b === 'reset' && this.race.phase === 'racing') { this.race.reset(this.race.player); this.world!.camera.snap(); }
+    }
+  }
+
+  private tick(dt: number): void {
+    const input = this.input.poll(dt);
+    this.handleInput();
+    if (this.stage === 'race' && this.race) this.runRace(dt, this.forced ?? input);
+    else if (this.stage === 'showroom') this.showroom!.update(dt);
+    else this.world?.cruise(dt);
+  }
+
+  private runRace(dt: number, input: CarInput): void {
+    const race = this.race!, world = this.world!, p = race.player;
+    if (this.paused) {
+      world.update(race, 1, 0, { lookBack: false, streaks: false, ghost: null });
+      return;
+    }
+    this.lastInput = input;
+    this.accumulator += dt;
+    let steps = 0, impact = 0;
+    while (this.accumulator >= SIM_DT - 1e-9 && steps < MAX_STEPS_PER_FRAME) {
+      race.step(SIM_DT, input);
+      this.accumulator -= SIM_DT;
+      steps++;
+      impact = Math.max(impact, p.car.impact);
+      this.afterStep(race);
+    }
+    if (steps === MAX_STEPS_PER_FRAME) this.accumulator = 0;
+
+    if (race.phase === 'countdown') {
+      const n = Math.ceil(race.countdown);
+      if (n !== this.lastCount && n > 0) { this.lastCount = n; this.hud.setCount(String(n)); this.audio.beep(false); }
+    } else if (this.lastCount > 0) {
+      this.lastCount = 0;
+      this.hud.setCount('GO');
+      this.audio.beep(true);
+    }
+
+    this.feedback(impact, p.bump, dt);
+    p.car.impact = impact;
+    p.bump = 0;
+    const settings = this.store.data.settings;
+    const g = this.ghost && this.startedLap ? this.ghost.at(race.time - p.lapStart) : null;
+    world.viewport = this.renderer.height;
+    world.camera.shakeAmount = settings.shake && !this.calm.matches ? 1 : 0;
+    world.update(race, this.accumulator / SIM_DT, dt, { lookBack: this.input.lookBack, streaks: !this.calm.matches, ghost: g ? { ...g, u: this.nearest(g.x, g.z) } : null });
+    this.hud.update(race, this.store.data.records[race.def.id]?.lap ?? 0, settings.units, dt);
+    this.audio.updateRace(race, dt, true, race.phase === 'countdown' ? input.throttle : p.input.throttle);
+
+    if (this.resultsIn > 0) {
+      this.resultsIn -= dt;
+      if (this.resultsIn <= 0) {
+        this.resultsIn = -1;
+        this.hud.hide();
+        this.input.mute();
+        this.router.show(resultsScreen(this, { race, record: this.record, best: p.bestLap }), false);
+      }
+    }
+  }
+
+  private ghostHint = -1;
+  private nearest(x: number, z: number): number {
+    const s = this.world!.track.samples, n = s.length;
+    let best = 0, d = Infinity;
+    const from = this.ghostHint < 0 ? 0 : this.ghostHint - 30, to = this.ghostHint < 0 ? n - 1 : this.ghostHint + 30;
+    for (let q = from; q <= to; q++) {
+      const i = (q + n) % n, e = (s[i]!.x - x) ** 2 + (s[i]!.z - z) ** 2;
+      if (e < d) { d = e; best = i; }
+    }
+    this.ghostHint = d > 900 ? -1 : best;
+    const a = s[best]!;
+    return best + ((x - a.x) * a.tx + (z - a.z) * a.tz) / this.world!.track.ds;
+  }
+
+  /** Lap bookkeeping, checked after every sim step so times are exact. */
+  private afterStep(race: Race): void {
+    const p = race.player;
+    if (!this.startedLap) {
+      if (p.nextCheckpoint === 0) return;
+      this.startedLap = true;
+    }
+    if (p.lapsDone > this.laps) {
+      this.laps = p.lapsDone;
+      const lap = p.lastLap, old = this.store.data.records[race.def.id]?.lap;
+      const ghost = this.recorder.finish(p.def.id, lap);
+      this.recorder.reset();
+      this.ghostHint = -1;
+      const record = this.store.submitLap(race.def.id, p.def.id, lap, ghost);
+      this.record ||= record;
+      if (race.mode === 'trial' && record && ghost) {
+        this.ghost = new GhostPlayer(ghost);
+        this.world!.setGhost(ghost.car);
+      }
+      const delta = old ? ` (${lap < old ? '-' : '+'}${Math.abs(lap - old).toFixed(3)})` : '';
+      if (race.phase === 'finished') {
+        this.hud.say(`Finished ${ordinal(p.position)}`, 'good', RESULTS_DELAY);
+        this.resultsIn = RESULTS_DELAY;
+        this.audio.chime(true);
+      } else {
+        this.hud.say(`${record ? 'New best lap' : `Lap ${this.laps}`}  ${formatTime(lap)}${delta}${this.laps === race.laps - 1 ? '  Final lap' : ''}`, record ? 'good' : 'info', 3);
+        this.audio.chime(record);
+      }
+    }
+    if (race.phase === 'racing') this.recorder.record(race.time - p.lapStart, p.car.x, p.car.z, p.car.yaw);
+  }
+
+  /** Sound and vibration for hits, drifting and boost. */
+  private feedback(wall: number, bump: number, dt: number): void {
+    const c = this.race!.player.car, on = this.store.data.settings.vibration && this.input.kind !== 'keyboard';
+    const hit = Math.max(wall, bump);
+    if (hit > 2.5) {
+      this.audio.thud(hit);
+      if (on) this.input.pads.rumble(hit * 0.06, hit * 0.04, 160);
+      this.rumbleIn = 0.16;
+      if (bump > 3) this.world!.camera.bump(bump * 0.04);
+    }
+    this.rumbleIn -= dt;
+    if (on && this.rumbleIn <= 0 && (c.boosting || c.drifting)) {
+      this.input.pads.rumble(c.boosting ? 0.3 : 0.05, c.boosting ? 0.35 : 0.12 + c.slip * 0.4, 120);
+      this.rumbleIn = 0.1;
+    }
+  }
+
+  private draw(): void {
+    if (this.stage === 'showroom') {
+      const s = this.showroom!;
+      s.camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      s.camera.updateProjectionMatrix();
+      this.renderer.render(s.scene, s.camera);
+    } else if (this.world) {
+      const cam = this.world.camera.camera, aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      if (cam.aspect !== aspect) { cam.aspect = aspect; cam.updateProjectionMatrix(); }
+      this.renderer.render(this.world.scene, cam);
+    }
+  }
+
+  private hooks(): void {
+    const w = window as unknown as { __overdrive: object };
+    w.__overdrive = {
+      getState: () => ({
+        stage: this.stage, screen: this.router.current?.name ?? null, focus: this.router.focus.current?.dataset.nav ?? null, paused: this.paused, device: this.input.kind,
+        camera: this.world?.camera.mode, missing: this.models.missing, ghost: this.ghost?.ghost.lap ?? null,
+        fx: this.world ? { smoke: this.world.smoke.alive, sparks: this.world.sparks.alive, skid: this.world.skid.laid, streaks: this.world.streaks.strength, fov: this.world.camera.camera.fov } : null,
+        input: { ...this.lastInput },
+        race: this.race && {
+          track: this.race.def.id, mode: this.race.mode, phase: this.race.phase, time: this.race.time, countdown: this.race.countdown, n: this.race.track.n,
+          cars: this.race.cars.map((r) => ({ name: r.name, car: r.def.id, original: this.models.cars[r.def.id].original, ...r.car, progress: r.progress, laps: r.lapsDone, position: r.position, best: r.bestLap, finish: r.finishTime, resets: r.resets })),
+        },
+      }),
+      /** Steps input, sim, effects and HUD in 1/60 s frames without waiting or drawing. */
+      advance: (seconds: number) => { this.manual = true; for (let t = 0; t < seconds - 1e-6; t += 1 / 60) this.tick(1 / 60); },
+      setInput: (i: Partial<CarInput> | null) => { this.forced = i ? { ...idleInput(), ...i } : null; },
+      setCar: (i: Partial<Race['player']['car']>) => { const r = this.race!.player; Object.assign(r.car, i); r.px = r.car.x; r.pz = r.car.z; r.pyaw = r.car.yaw; },
+      setCamera: (m: 'chase' | 'far' | 'hood') => { this.world!.camera.mode = m; this.world!.camera.snap(); },
+      free: (p: [number, number, number], t: [number, number, number]) => { const c = this.world!.camera.camera; c.position.set(...p); c.lookAt(...t); this.draw(); },
+      angle: (a: number) => { this.showroom?.setAngle(a); this.showroom?.update(0); },
+      renderOnce: () => this.draw(),
+      realtime: () => { this.manual = false; this.lastFrame = 0; },
+      info: () => ({ ...this.renderer.info(), audio: this.audio.info() }),
+    };
+  }
+}
+
+const nextPaint = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)));

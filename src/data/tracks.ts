@@ -25,7 +25,7 @@ export const TRACKS: TrackDef[] = [
   },
   {
     id: 'overdrive-oval', name: 'Overdrive Oval', theme: 'stadium', laps: 3,
-    blurb: 'Floodlit stadium. Wide, banked in light and flat-out.',
+    blurb: 'Floodlit stadium. Wide, fast and flat-out.',
     points: [[0, -250, 0, 24], [0, 0, 0, 24], [0, 250, 0, 24], [55, 390, 0, 25], [180, 450, 0, 26], [305, 390, 0, 25], [360, 250, 0, 24], [360, 0, 0, 24], [360, -250, 0, 24], [305, -390, 0, 25], [180, -450, 0, 26], [55, -390, 0, 25]],
   },
 ];
