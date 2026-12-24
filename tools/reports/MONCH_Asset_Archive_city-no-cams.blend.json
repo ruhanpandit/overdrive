@@ -1,0 +1,414 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/city-no-cams.blend",
+ "objects": [
+  {
+   "name": "Area",
+   "type": "LIGHT",
+   "loc": [
+    -22.693,
+    3.986,
+    13.295
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Plane.008",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    1.664
+   ],
+   "dim": [
+    113.739,
+    113.739,
+    8.399
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.006",
+    "Building",
+    "Window 2.002",
+    "Window1.002",
+    "Building.004",
+    "Window 2.004",
+    "Window1.004",
+    "Building.005",
+    "Window1.005",
+    "Window 2.005",
+    "Material.004",
+    "Material.011",
+    "Material.015",
+    "Building.002",
+    "Building.003",
+    "Window 2.003",
+    "Window1.003"
+   ],
+   "tris": 51010,
+   "min": [
+    -56.869,
+    -56.869,
+    1.395
+   ],
+   "max": [
+    56.869,
+    56.869,
+    9.793
+   ]
+  },
+  {
+   "name": "Area.001",
+   "type": "LIGHT",
+   "loc": [
+    -4.706,
+    29.817,
+    12.406
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Area.002",
+   "type": "LIGHT",
+   "loc": [
+    -5.151,
+    -18.388,
+    10.221
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  }
+ ],
+ "materials": [
+  {
+   "name": "Building",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 0.12,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Building.002",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 0.12,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Building.003",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 0.12,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Building.004",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Building.005",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 0.12,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.004",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.013,
+    0.015,
+    0.013
+   ],
+   "metal": 0.08,
+   "rough": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.006",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.011",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.015",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Window 2.002",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.257,
+    0.681,
+    1.0
+   ],
+   "strength": 3.7
+  },
+  {
+   "name": "Window 2.003",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.257,
+    0.681,
+    1.0
+   ],
+   "strength": 10.1
+  },
+  {
+   "name": "Window 2.004",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.257,
+    0.681,
+    1.0
+   ],
+   "strength": 10.1
+  },
+  {
+   "name": "Window 2.005",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.257,
+    0.681,
+    1.0
+   ],
+   "strength": 10.1
+  },
+  {
+   "name": "Window1.002",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.124,
+    0.703
+   ],
+   "strength": 1.2
+  },
+  {
+   "name": "Window1.003",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.124,
+    0.703
+   ],
+   "strength": 2.5
+  },
+  {
+   "name": "Window1.004",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.124,
+    0.703
+   ],
+   "strength": 2.5
+  },
+  {
+   "name": "Window1.005",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.124,
+    0.703
+   ],
+   "strength": 2.5
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 51010
+}

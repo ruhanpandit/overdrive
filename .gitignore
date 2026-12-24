@@ -1,0 +1,10 @@
+node_modules
+dist
+assets-raw
+test-results
+playwright-report
+tools/reports/*.log
+tools/reports/*.jpg
+tools/reports/*.png
+.assets-tmp
+*.tmp

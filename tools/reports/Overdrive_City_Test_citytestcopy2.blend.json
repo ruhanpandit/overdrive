@@ -1,0 +1,399 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/Overdrive/City Test/citytestcopy2.blend",
+ "objects": [
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    7.359,
+    -6.926,
+    4.958
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Plane.016",
+   "type": "MESH",
+   "loc": [
+    1.655,
+    1.499,
+    -0.337
+   ],
+   "dim": [
+    74.569,
+    74.569,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 2,
+   "min": [
+    -35.629,
+    -35.786,
+    -0.337
+   ],
+   "max": [
+    38.94,
+    38.783,
+    -0.337
+   ]
+  },
+  {
+   "name": "Plane.017",
+   "type": "MESH",
+   "loc": [
+    -1.834,
+    21.304,
+    -0.015
+   ],
+   "dim": [
+    2.109,
+    2.109,
+    6.037
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.018",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 50688,
+   "min": [
+    -2.889,
+    20.25,
+    -0.021
+   ],
+   "max": [
+    -0.779,
+    22.359,
+    6.016
+   ]
+  },
+  {
+   "name": "Plane.018",
+   "type": "MESH",
+   "loc": [
+    -1.834,
+    21.304,
+    -0.249
+   ],
+   "dim": [
+    2.238,
+    2.238,
+    0.336
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 650,
+   "min": [
+    -2.953,
+    20.185,
+    -0.351
+   ],
+   "max": [
+    -0.715,
+    22.423,
+    -0.015
+   ]
+  },
+  {
+   "name": "Plane",
+   "type": "MESH",
+   "loc": [
+    -1.834,
+    21.299,
+    6.017
+   ],
+   "dim": [
+    2.185,
+    2.185,
+    0.281
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.018",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 108,
+   "min": [
+    -2.927,
+    20.206,
+    6.017
+   ],
+   "max": [
+    -0.741,
+    22.392,
+    6.298
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Main Body",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.426,
+    0.005,
+    0.0
+   ],
+   "metal": 1.0,
+   "rough": 0.42,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.001",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.168,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.391,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.002",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.081,
+    0.081,
+    0.081
+   ],
+   "metal": 0.59,
+   "rough": 0.28,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.003",
+   "users": 0,
+   "nodes": [
+    "BSDF_GLOSSY",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "Material.004",
+   "users": 0,
+   "nodes": [
+    "BSDF_GLASS",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "Material.005",
+   "users": 0,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.023,
+    0.0
+   ],
+   "strength": 1.1
+  },
+  {
+   "name": "Material.006",
+   "users": 0,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "strength": 14.6
+  },
+  {
+   "name": "Material.007",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Tire/Rubber",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 1.0,
+   "rough": 0.83,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Building.002",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.084,
+    0.084,
+    0.084
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Window.001",
+   "users": 0,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.314,
+    0.0,
+    1.0
+   ],
+   "strength": 1.1
+  },
+  {
+   "name": "Building",
+   "users": 3,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.496,
+    0.496,
+    0.496
+   ],
+   "metal": 0.8,
+   "rough": 0.44,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Window.002",
+   "users": 3,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.0,
+    0.645,
+    1.0
+   ],
+   "strength": 1.0
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 51448
+}

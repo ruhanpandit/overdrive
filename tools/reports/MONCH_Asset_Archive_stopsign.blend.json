@@ -1,0 +1,300 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/stopsign.blend",
+ "objects": [
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "loc": [
+    4.076,
+    1.005,
+    5.904
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    7.359,
+    -6.926,
+    4.958
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Circle",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    1.358,
+    0.0
+   ],
+   "dim": [
+    2.122,
+    2.122,
+    0.064
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.001"
+   ],
+   "tris": 28,
+   "min": [
+    -1.391,
+    -0.034,
+    0.0
+   ],
+   "max": [
+    1.391,
+    2.749,
+    0.064
+   ]
+  },
+  {
+   "name": "Circle.001",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    1.358,
+    0.053
+   ],
+   "dim": [
+    1.814,
+    1.814,
+    0.034
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.003"
+   ],
+   "tris": 28,
+   "min": [
+    -1.189,
+    0.168,
+    0.053
+   ],
+   "max": [
+    1.189,
+    2.547,
+    0.087
+   ]
+  },
+  {
+   "name": "Cylinder",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.384,
+    0.034
+   ],
+   "dim": [
+    0.1,
+    0.059,
+    2.694
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.004"
+   ],
+   "tris": 188,
+   "min": [
+    -0.05,
+    -2.26,
+    0.004
+   ],
+   "max": [
+    0.05,
+    0.434,
+    0.063
+   ]
+  },
+  {
+   "name": "Text",
+   "type": "FONT",
+   "loc": [
+    0.022,
+    1.324,
+    0.086
+   ],
+   "dim": [
+    1.419,
+    0.424,
+    0.061
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.002"
+   ],
+   "tris": 1120,
+   "min": [
+    -0.687,
+    1.112,
+    0.086
+   ],
+   "max": [
+    0.732,
+    1.536,
+    0.086
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.001",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.5,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.002",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.5,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.003",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.5,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.004",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.133,
+    0.133,
+    0.133
+   ],
+   "metal": 1.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 1364
+}

@@ -1,0 +1,1265 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/MONCH-Racing-Game-Prototype.blend",
+ "objects": [
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    20.648,
+    -18.715,
+    19.803
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera.001",
+   "type": "CAMERA",
+   "loc": [
+    197.229,
+    -18.715,
+    19.803
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Area",
+   "type": "LIGHT",
+   "loc": [
+    -22.693,
+    3.986,
+    13.295
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Plane.008",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    1.664
+   ],
+   "dim": [
+    113.739,
+    113.739,
+    8.399
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.006",
+    "Building",
+    "Window 2.002",
+    "Window1.002",
+    "Building.004",
+    "Window 2.004",
+    "Window1.004",
+    "Building.005",
+    "Window1.005",
+    "Window 2.005",
+    "Material.004",
+    "Material.011",
+    "Material.015",
+    "Building.002",
+    "Building.003",
+    "Window 2.003",
+    "Window1.003"
+   ],
+   "tris": 51010,
+   "min": [
+    -56.869,
+    -56.869,
+    1.395
+   ],
+   "max": [
+    56.869,
+    56.869,
+    9.793
+   ]
+  },
+  {
+   "name": "Area.001",
+   "type": "LIGHT",
+   "loc": [
+    -4.706,
+    29.817,
+    12.406
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Area.002",
+   "type": "LIGHT",
+   "loc": [
+    -5.151,
+    -18.388,
+    10.221
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Circle.009",
+   "type": "MESH",
+   "loc": [
+    179.304,
+    3.976,
+    2.366
+   ],
+   "dim": [
+    2.135,
+    3.119,
+    0.516
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building"
+   ],
+   "tris": 316,
+   "min": [
+    178.236,
+    2.416,
+    2.366
+   ],
+   "max": [
+    180.372,
+    5.535,
+    2.882
+   ]
+  },
+  {
+   "name": "Circle.010",
+   "type": "MESH",
+   "loc": [
+    179.304,
+    3.976,
+    2.879
+   ],
+   "dim": [
+    2.104,
+    3.073,
+    4.13
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window 2.002",
+    "Window1.002"
+   ],
+   "tris": 7136,
+   "min": [
+    178.252,
+    2.439,
+    2.879
+   ],
+   "max": [
+    180.356,
+    5.512,
+    7.009
+   ]
+  },
+  {
+   "name": "Circle.011",
+   "type": "MESH",
+   "loc": [
+    179.304,
+    3.976,
+    6.85
+   ],
+   "dim": [
+    2.0,
+    2.921,
+    0.251
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building"
+   ],
+   "tris": 316,
+   "min": [
+    178.304,
+    2.515,
+    7.002
+   ],
+   "max": [
+    180.304,
+    5.436,
+    7.253
+   ]
+  },
+  {
+   "name": "Circle.012",
+   "type": "MESH",
+   "loc": [
+    179.73,
+    -5.588,
+    2.366
+   ],
+   "dim": [
+    2.135,
+    3.119,
+    0.516
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.004"
+   ],
+   "tris": 316,
+   "min": [
+    178.146,
+    -6.692,
+    2.366
+   ],
+   "max": [
+    181.314,
+    -4.484,
+    2.882
+   ]
+  },
+  {
+   "name": "Circle.013",
+   "type": "MESH",
+   "loc": [
+    179.73,
+    -5.588,
+    2.879
+   ],
+   "dim": [
+    2.104,
+    3.073,
+    4.13
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.004",
+    "Window 2.004",
+    "Window1.004"
+   ],
+   "tris": 7136,
+   "min": [
+    178.169,
+    -6.675,
+    2.879
+   ],
+   "max": [
+    181.29,
+    -4.501,
+    7.009
+   ]
+  },
+  {
+   "name": "Circle.014",
+   "type": "MESH",
+   "loc": [
+    179.73,
+    -5.588,
+    6.85
+   ],
+   "dim": [
+    2.0,
+    2.921,
+    0.251
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.004"
+   ],
+   "tris": 316,
+   "min": [
+    178.246,
+    -6.622,
+    7.002
+   ],
+   "max": [
+    181.213,
+    -4.554,
+    7.253
+   ]
+  },
+  {
+   "name": "Plane.007",
+   "type": "MESH",
+   "loc": [
+    172.745,
+    -6.373,
+    2.366
+   ],
+   "dim": [
+    2.121,
+    2.121,
+    0.529
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.005"
+   ],
+   "tris": 220,
+   "min": [
+    171.684,
+    -7.434,
+    2.366
+   ],
+   "max": [
+    173.805,
+    -5.312,
+    2.894
+   ]
+  },
+  {
+   "name": "Plane.009",
+   "type": "MESH",
+   "loc": [
+    172.745,
+    -6.373,
+    2.894
+   ],
+   "dim": [
+    2.152,
+    2.152,
+    1.923
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.005",
+    "Window1.005",
+    "Window 2.005"
+   ],
+   "tris": 5040,
+   "min": [
+    171.669,
+    -7.449,
+    2.895
+   ],
+   "max": [
+    173.821,
+    -5.297,
+    4.818
+   ]
+  },
+  {
+   "name": "Plane.014",
+   "type": "MESH",
+   "loc": [
+    172.745,
+    -6.373,
+    4.817
+   ],
+   "dim": [
+    2.0,
+    2.0,
+    0.176
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.005"
+   ],
+   "tris": 584,
+   "min": [
+    171.745,
+    -7.373,
+    4.817
+   ],
+   "max": [
+    173.745,
+    -5.373,
+    4.992
+   ]
+  },
+  {
+   "name": "Plane.015",
+   "type": "MESH",
+   "loc": [
+    176.324,
+    -1.509,
+    2.345
+   ],
+   "dim": [
+    16.024,
+    16.024,
+    0.951
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.004"
+   ],
+   "tris": 20,
+   "min": [
+    168.312,
+    -9.521,
+    1.395
+   ],
+   "max": [
+    184.336,
+    6.503,
+    2.346
+   ]
+  },
+  {
+   "name": "Area.003",
+   "type": "LIGHT",
+   "loc": [
+    153.889,
+    3.986,
+    13.295
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Plane.016",
+   "type": "MESH",
+   "loc": [
+    176.582,
+    0.0,
+    1.664
+   ],
+   "dim": [
+    113.739,
+    113.739,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.006"
+   ],
+   "tris": 2,
+   "min": [
+    119.712,
+    -56.869,
+    1.664
+   ],
+   "max": [
+    233.451,
+    56.869,
+    1.664
+   ]
+  },
+  {
+   "name": "Area.004",
+   "type": "LIGHT",
+   "loc": [
+    171.876,
+    29.817,
+    12.406
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Area.005",
+   "type": "LIGHT",
+   "loc": [
+    171.431,
+    -18.388,
+    10.221
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Plane.017",
+   "type": "MESH",
+   "loc": [
+    176.582,
+    -1.515,
+    2.334
+   ],
+   "dim": [
+    2.001,
+    16.089,
+    0.029
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.011",
+    "Material.015"
+   ],
+   "tris": 228,
+   "min": [
+    175.581,
+    -9.584,
+    2.334
+   ],
+   "max": [
+    177.582,
+    6.506,
+    2.363
+   ]
+  },
+  {
+   "name": "Plane.018",
+   "type": "MESH",
+   "loc": [
+    172.737,
+    2.011,
+    2.366
+   ],
+   "dim": [
+    2.121,
+    2.121,
+    0.529
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.002"
+   ],
+   "tris": 220,
+   "min": [
+    171.676,
+    0.951,
+    2.366
+   ],
+   "max": [
+    173.797,
+    3.072,
+    2.894
+   ]
+  },
+  {
+   "name": "Plane.019",
+   "type": "MESH",
+   "loc": [
+    172.737,
+    2.011,
+    2.894
+   ],
+   "dim": [
+    2.152,
+    2.152,
+    6.729
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.002",
+    "Window1.002",
+    "Window 2.002"
+   ],
+   "tris": 17640,
+   "min": [
+    171.661,
+    0.935,
+    2.895
+   ],
+   "max": [
+    173.813,
+    3.087,
+    9.624
+   ]
+  },
+  {
+   "name": "Plane.020",
+   "type": "MESH",
+   "loc": [
+    172.737,
+    2.011,
+    9.618
+   ],
+   "dim": [
+    2.0,
+    2.0,
+    0.176
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.002"
+   ],
+   "tris": 584,
+   "min": [
+    171.737,
+    1.011,
+    9.618
+   ],
+   "max": [
+    173.737,
+    3.011,
+    9.793
+   ]
+  },
+  {
+   "name": "Plane.021",
+   "type": "MESH",
+   "loc": [
+    179.803,
+    -0.891,
+    2.366
+   ],
+   "dim": [
+    2.121,
+    2.121,
+    0.529
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building"
+   ],
+   "tris": 220,
+   "min": [
+    178.742,
+    -1.951,
+    2.366
+   ],
+   "max": [
+    180.864,
+    0.17,
+    2.894
+   ]
+  },
+  {
+   "name": "Plane.022",
+   "type": "MESH",
+   "loc": [
+    179.803,
+    -0.891,
+    2.894
+   ],
+   "dim": [
+    2.152,
+    2.152,
+    1.923
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window1.002",
+    "Window 2.002"
+   ],
+   "tris": 5040,
+   "min": [
+    178.727,
+    -1.967,
+    2.895
+   ],
+   "max": [
+    180.879,
+    0.185,
+    4.818
+   ]
+  },
+  {
+   "name": "Plane.023",
+   "type": "MESH",
+   "loc": [
+    179.803,
+    -0.891,
+    4.817
+   ],
+   "dim": [
+    2.0,
+    2.0,
+    0.176
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building"
+   ],
+   "tris": 584,
+   "min": [
+    178.803,
+    -1.891,
+    4.817
+   ],
+   "max": [
+    180.803,
+    0.109,
+    4.992
+   ]
+  },
+  {
+   "name": "Circle.015",
+   "type": "MESH",
+   "loc": [
+    172.972,
+    -1.451,
+    2.345
+   ],
+   "dim": [
+    2.135,
+    3.119,
+    0.516
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.003"
+   ],
+   "tris": 316,
+   "min": [
+    171.412,
+    -2.519,
+    2.345
+   ],
+   "max": [
+    174.531,
+    -0.383,
+    2.861
+   ]
+  },
+  {
+   "name": "Circle.016",
+   "type": "MESH",
+   "loc": [
+    172.972,
+    -1.451,
+    2.858
+   ],
+   "dim": [
+    2.104,
+    3.073,
+    2.581
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.003",
+    "Window 2.003",
+    "Window1.003"
+   ],
+   "tris": 4460,
+   "min": [
+    171.435,
+    -2.503,
+    2.858
+   ],
+   "max": [
+    174.508,
+    -0.399,
+    5.44
+   ]
+  },
+  {
+   "name": "Circle.017",
+   "type": "MESH",
+   "loc": [
+    172.972,
+    -1.451,
+    5.255
+   ],
+   "dim": [
+    2.0,
+    2.921,
+    0.251
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building.003"
+   ],
+   "tris": 316,
+   "min": [
+    171.511,
+    -2.451,
+    5.407
+   ],
+   "max": [
+    174.432,
+    -0.451,
+    5.658
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Building",
+   "users": 7,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 0.12,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Building.002",
+   "users": 4,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 0.12,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Building.003",
+   "users": 4,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 0.12,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Building.004",
+   "users": 4,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Building.005",
+   "users": 4,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "metal": 0.0,
+   "rough": 0.12,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Fog",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL",
+    "PRINCIPLED_VOLUME"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.003",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.044,
+    0.044,
+    0.044
+   ],
+   "metal": 0.1,
+   "rough": 0.49,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.004",
+   "users": 2,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.013,
+    0.015,
+    0.013
+   ],
+   "metal": 0.08,
+   "rough": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.006",
+   "users": 2,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.009",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.011",
+   "users": 2,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.015",
+   "users": 2,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.016",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.044,
+    0.044,
+    0.044
+   ],
+   "metal": 0.1,
+   "rough": 0.49,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Window 2.002",
+   "users": 4,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.257,
+    0.681,
+    1.0
+   ],
+   "strength": 3.7
+  },
+  {
+   "name": "Window 2.003",
+   "users": 2,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.257,
+    0.681,
+    1.0
+   ],
+   "strength": 10.1
+  },
+  {
+   "name": "Window 2.004",
+   "users": 2,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.257,
+    0.681,
+    1.0
+   ],
+   "strength": 10.1
+  },
+  {
+   "name": "Window 2.005",
+   "users": 2,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.257,
+    0.681,
+    1.0
+   ],
+   "strength": 10.1
+  },
+  {
+   "name": "Window1.002",
+   "users": 4,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.124,
+    0.703
+   ],
+   "strength": 1.2
+  },
+  {
+   "name": "Window1.003",
+   "users": 2,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.124,
+    0.703
+   ],
+   "strength": 2.5
+  },
+  {
+   "name": "Window1.004",
+   "users": 2,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.124,
+    0.703
+   ],
+   "strength": 2.5
+  },
+  {
+   "name": "Window1.005",
+   "users": 2,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.124,
+    0.703
+   ],
+   "strength": 2.5
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 102020
+}

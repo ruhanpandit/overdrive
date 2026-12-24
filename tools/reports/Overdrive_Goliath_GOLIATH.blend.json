@@ -1,0 +1,167 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/Overdrive/Goliath/GOLIATH.blend",
+ "objects": [
+  {
+   "name": "Cube",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    2.116,
+    4.75,
+    1.366
+   ],
+   "mods": [
+    "MIRROR"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material",
+    "Material.001"
+   ],
+   "tris": 2010,
+   "min": [
+    -1.058,
+    -2.384,
+    0.268
+   ],
+   "max": [
+    1.058,
+    2.366,
+    1.633
+   ]
+  },
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "loc": [
+    4.076,
+    1.005,
+    5.904
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    7.359,
+    -6.926,
+    4.958
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Empty",
+   "type": "EMPTY",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.001",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.42,
+    0.42,
+    0.42
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [
+  "//..\\..\\Downloads\\truck_refrence.png"
+ ],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 2010
+}

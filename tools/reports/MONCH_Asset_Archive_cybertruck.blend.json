@@ -1,0 +1,145 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/cybertruck.blend",
+ "objects": [
+  {
+   "name": "Cube",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    4.253,
+    1.868,
+    0.974
+   ],
+   "mods": [
+    "MIRROR"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material"
+   ],
+   "tris": 1402,
+   "min": [
+    -2.154,
+    -0.934,
+    -0.712
+   ],
+   "max": [
+    2.099,
+    0.934,
+    0.263
+   ]
+  },
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "loc": [
+    -4.145,
+    -10.006,
+    4.874
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    7.359,
+    -6.926,
+    4.958
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Empty",
+   "type": "EMPTY",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [
+  "//..\\Pictures\\Funkyyy\\Cybertruckthing.jpg"
+ ],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 1402
+}

@@ -1,0 +1,769 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/QUINQUE_Nascar.blend",
+ "objects": [
+  {
+   "name": "Cube",
+   "type": "MESH",
+   "loc": [
+    22.985,
+    0.0,
+    1.99
+   ],
+   "dim": [
+    2.549,
+    5.586,
+    1.369
+   ],
+   "mods": [
+    "MIRROR"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "main color",
+    "window",
+    "grey area",
+    "wing/sidelines",
+    "tailights",
+    "lens",
+    "lights",
+    "secondary taillights",
+    "secondary colors",
+    "mirrors",
+    "stripes",
+    "Material.009",
+    "Material.010"
+   ],
+   "tris": 11418,
+   "min": [
+    21.71,
+    -2.813,
+    1.158
+   ],
+   "max": [
+    24.26,
+    2.774,
+    2.527
+   ]
+  },
+  {
+   "name": "Empty",
+   "type": "EMPTY",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Empty.001",
+   "type": "EMPTY",
+   "loc": [
+    0.0,
+    -0.254,
+    -0.725
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Cube.004",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    -46.0,
+    0.0
+   ],
+   "dim": [
+    53.0,
+    100.0,
+    0.6
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 176,
+   "min": [
+    -26.5,
+    -50.0,
+    -0.3
+   ],
+   "max": [
+    26.5,
+    50.0,
+    0.3
+   ]
+  },
+  {
+   "name": "Cylinder",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    -1.691
+   ],
+   "dim": [
+    148.0,
+    190.0,
+    2.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 124,
+   "min": [
+    -74.0,
+    -95.0,
+    -2.691
+   ],
+   "max": [
+    74.0,
+    95.0,
+    -0.691
+   ]
+  },
+  {
+   "name": "Torus",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    7.643
+   ],
+   "dim": [
+    145.0,
+    199.144,
+    20.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 1146,
+   "min": [
+    -72.5,
+    -99.144,
+    -2.357
+   ],
+   "max": [
+    72.5,
+    100.0,
+    17.643
+   ]
+  },
+  {
+   "name": "Cube.002",
+   "type": "MESH",
+   "loc": [
+    38.0,
+    0.0,
+    9.0
+   ],
+   "dim": [
+    14.0,
+    114.0,
+    10.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 12,
+   "min": [
+    31.0,
+    -57.0,
+    4.0
+   ],
+   "max": [
+    45.0,
+    57.0,
+    14.0
+   ]
+  },
+  {
+   "name": "Cube.001",
+   "type": "MESH",
+   "loc": [
+    -38.0,
+    0.0,
+    9.0
+   ],
+   "dim": [
+    14.0,
+    103.495,
+    10.088
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 36,
+   "min": [
+    -45.0,
+    -57.0,
+    3.912
+   ],
+   "max": [
+    -31.0,
+    46.495,
+    14.0
+   ]
+  },
+  {
+   "name": "Cube.003",
+   "type": "MESH",
+   "loc": [
+    -29.014,
+    55.331,
+    13.09
+   ],
+   "dim": [
+    8.0,
+    51.812,
+    0.6
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 20,
+   "min": [
+    -49.211,
+    41.533,
+    0.004
+   ],
+   "max": [
+    -15.216,
+    75.528,
+    33.768
+   ]
+  },
+  {
+   "name": "Cylinder.001",
+   "type": "MESH",
+   "loc": [
+    -36.075,
+    62.423,
+    15.514
+   ],
+   "dim": [
+    2.0,
+    1.82,
+    9.472
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 124,
+   "min": [
+    -39.605,
+    58.893,
+    11.522
+   ],
+   "max": [
+    -32.545,
+    65.953,
+    19.507
+   ]
+  },
+  {
+   "name": "Cube.005",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    40.0,
+    1.4
+   ],
+   "dim": [
+    36.0,
+    2.4,
+    3.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 20,
+   "min": [
+    -18.0,
+    38.8,
+    -0.1
+   ],
+   "max": [
+    18.0,
+    41.2,
+    2.9
+   ]
+  },
+  {
+   "name": "Cube.006",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    -40.0,
+    1.4
+   ],
+   "dim": [
+    36.0,
+    2.4,
+    3.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 20,
+   "min": [
+    -18.0,
+    -41.2,
+    -0.1
+   ],
+   "max": [
+    18.0,
+    -38.8,
+    2.9
+   ]
+  },
+  {
+   "name": "Cylinder.002",
+   "type": "MESH",
+   "loc": [
+    -32.0,
+    29.0,
+    2.0
+   ],
+   "dim": [
+    2.0,
+    2.0,
+    7.308
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 124,
+   "min": [
+    -33.0,
+    28.0,
+    -1.654
+   ],
+   "max": [
+    -31.0,
+    30.0,
+    5.654
+   ]
+  },
+  {
+   "name": "Cylinder.003",
+   "type": "MESH",
+   "loc": [
+    -32.0,
+    -29.0,
+    2.0
+   ],
+   "dim": [
+    2.0,
+    2.0,
+    7.308
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 124,
+   "min": [
+    -33.0,
+    -30.0,
+    -1.654
+   ],
+   "max": [
+    -31.0,
+    -28.0,
+    5.654
+   ]
+  },
+  {
+   "name": "Cube.007",
+   "type": "MESH",
+   "loc": [
+    16.5,
+    0.0,
+    1.4
+   ],
+   "dim": [
+    80.0,
+    2.4,
+    3.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 20,
+   "min": [
+    15.3,
+    -40.0,
+    -0.1
+   ],
+   "max": [
+    17.7,
+    40.0,
+    2.9
+   ]
+  },
+  {
+   "name": "Cube.008",
+   "type": "MESH",
+   "loc": [
+    -16.5,
+    0.0,
+    1.4
+   ],
+   "dim": [
+    80.0,
+    2.4,
+    3.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 20,
+   "min": [
+    -17.7,
+    -40.0,
+    -0.1
+   ],
+   "max": [
+    -15.3,
+    40.0,
+    2.9
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "grey area",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.196,
+    0.196,
+    0.196
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "lens",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "lights",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    0.446,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.366,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "main color",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.009",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.010",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    0.186,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.28,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "mirrors",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.911,
+    0.879,
+    1.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "secondary colors",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "secondary taillights",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    0.321,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.242,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "stripes",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    0.482,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.365,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "tailights",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    0.0,
+    0.002
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.002,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "window",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "wing/sidelines",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [
+  "//..\\..\\Downloads\\actual evija side view.jpg",
+  "C:\\Users\\abhi\\Downloads\\evija top view.jpg"
+ ],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 13384
+}

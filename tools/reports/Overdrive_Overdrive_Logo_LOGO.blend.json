@@ -1,0 +1,145 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/Overdrive/Overdrive Logo/LOGO.blend",
+ "objects": [
+  {
+   "name": "Cube",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    -1.421,
+    0.0
+   ],
+   "dim": [
+    15.281,
+    2.0,
+    4.852
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material",
+    "Material.001"
+   ],
+   "tris": 136,
+   "min": [
+    -2.276,
+    -2.421,
+    -1.997
+   ],
+   "max": [
+    13.005,
+    -0.421,
+    2.856
+   ]
+  },
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "loc": [
+    4.076,
+    1.005,
+    11.744
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    5.805,
+    21.085,
+    1.2
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.489,
+    0.0,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.169,
+    0.0,
+    1.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.001",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.168,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.131,
+    0.0
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 136
+}

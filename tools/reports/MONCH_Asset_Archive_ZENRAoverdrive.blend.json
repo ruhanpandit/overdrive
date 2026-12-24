@@ -1,0 +1,387 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/ZENRAoverdrive.blend",
+ "objects": [
+  {
+   "name": "Cube",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    2.94,
+    5.928,
+    1.301
+   ],
+   "mods": [
+    "MIRROR"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material",
+    "Material.001",
+    "Material.002",
+    "Material.003",
+    "Material.005",
+    "Material.007"
+   ],
+   "tris": 4900,
+   "min": [
+    -1.47,
+    -3.025,
+    -0.63
+   ],
+   "max": [
+    1.47,
+    2.903,
+    0.671
+   ]
+  },
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "loc": [
+    4.076,
+    1.005,
+    5.904
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    7.359,
+    -6.926,
+    4.958
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Empty",
+   "type": "EMPTY",
+   "loc": [
+    0.0,
+    0.0,
+    0.139
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Empty.001",
+   "type": "EMPTY",
+   "loc": [
+    0.0,
+    -0.044,
+    -0.64
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Circle",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    -1.719,
+    -0.335
+   ],
+   "dim": [
+    1.012,
+    4.673,
+    3.166
+   ],
+   "mods": [
+    "MIRROR"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.004",
+    "Material.006",
+    "Material.008",
+    "Material.009"
+   ],
+   "tris": 1520,
+   "min": [
+    -1.583,
+    -2.218,
+    -0.797
+   ],
+   "max": [
+    1.583,
+    2.454,
+    0.215
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.001",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.799,
+    0.004,
+    0.0
+   ],
+   "strength": 1.0
+  },
+  {
+   "name": "Material.002",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.003",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.148,
+    0.8,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.031,
+    1.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.004",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.005",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.407,
+    0.014,
+    0.982
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.407,
+    0.014,
+    0.982
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.006",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.234,
+    1.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.271,
+    1.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.007",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.008",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.407,
+    0.014,
+    0.982
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.407,
+    0.014,
+    0.982
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.009",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [
+  "//..\\..\\Downloads\\2011-278656-pagani-huayra-side-view1.jpg",
+  "//..\\..\\Downloads\\paganihuayratopview.jpg"
+ ],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 6420
+}

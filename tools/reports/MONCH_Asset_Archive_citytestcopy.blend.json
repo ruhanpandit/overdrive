@@ -1,0 +1,1339 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/citytestcopy.blend",
+ "objects": [
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "loc": [
+    13.354,
+    29.403,
+    18.948
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    7.359,
+    -6.926,
+    4.958
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Skysphere",
+   "type": "MESH",
+   "loc": [
+    0.928,
+    30.919,
+    -0.179
+   ],
+   "dim": [
+    0.46,
+    1.144,
+    0.303
+   ],
+   "mods": [
+    "MIRROR"
+   ],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Main Body",
+    "Material.001",
+    "Tire/Rubber",
+    "Material.002",
+    "Material.003",
+    "Material.004",
+    "Material.005",
+    "Material.006",
+    "Material.007"
+   ],
+   "tris": 4074,
+   "min": [
+    0.697,
+    30.332,
+    -0.342
+   ],
+   "max": [
+    1.158,
+    31.476,
+    -0.038
+   ]
+  },
+  {
+   "name": "Plane.001",
+   "type": "MESH",
+   "loc": [
+    -1.041,
+    -0.221,
+    -0.337
+   ],
+   "dim": [
+    2.091,
+    2.091,
+    0.411
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 868,
+   "min": [
+    -2.087,
+    -1.267,
+    -0.337
+   ],
+   "max": [
+    0.005,
+    0.824,
+    0.074
+   ]
+  },
+  {
+   "name": "Plane.002",
+   "type": "MESH",
+   "loc": [
+    -1.041,
+    -0.221,
+    0.071
+   ],
+   "dim": [
+    2.088,
+    2.088,
+    3.206
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.001",
+   "mats": [
+    "Building.002",
+    "Window.001"
+   ],
+   "tris": 8192,
+   "min": [
+    -2.085,
+    -1.265,
+    0.071
+   ],
+   "max": [
+    0.003,
+    0.823,
+    3.277
+   ]
+  },
+  {
+   "name": "Plane.003",
+   "type": "MESH",
+   "loc": [
+    -1.041,
+    -0.221,
+    3.269
+   ],
+   "dim": [
+    2.087,
+    2.087,
+    0.286
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.001",
+   "mats": [],
+   "tris": 320,
+   "min": [
+    -2.084,
+    -1.265,
+    3.265
+   ],
+   "max": [
+    0.002,
+    0.822,
+    3.551
+   ]
+  },
+  {
+   "name": "Plane.004",
+   "type": "MESH",
+   "loc": [
+    -3.41,
+    3.001,
+    -0.332
+   ],
+   "dim": [
+    2.091,
+    2.091,
+    0.411
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 868,
+   "min": [
+    -4.455,
+    1.955,
+    -0.332
+   ],
+   "max": [
+    -2.364,
+    4.046,
+    0.079
+   ]
+  },
+  {
+   "name": "Plane.005",
+   "type": "MESH",
+   "loc": [
+    -3.41,
+    3.001,
+    0.077
+   ],
+   "dim": [
+    2.088,
+    2.088,
+    5.21
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.004",
+   "mats": [
+    "Building.002",
+    "Window.001"
+   ],
+   "tris": 13312,
+   "min": [
+    -4.454,
+    1.957,
+    0.077
+   ],
+   "max": [
+    -2.366,
+    4.045,
+    5.286
+   ]
+  },
+  {
+   "name": "Plane.006",
+   "type": "MESH",
+   "loc": [
+    -3.41,
+    3.001,
+    5.289
+   ],
+   "dim": [
+    2.087,
+    2.087,
+    0.286
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.004",
+   "mats": [],
+   "tris": 320,
+   "min": [
+    -4.453,
+    1.957,
+    5.285
+   ],
+   "max": [
+    -2.366,
+    4.044,
+    5.571
+   ]
+  },
+  {
+   "name": "Plane.007",
+   "type": "MESH",
+   "loc": [
+    2.191,
+    -4.618,
+    -0.341
+   ],
+   "dim": [
+    2.091,
+    2.091,
+    0.411
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 868,
+   "min": [
+    1.146,
+    -5.664,
+    -0.341
+   ],
+   "max": [
+    3.237,
+    -3.573,
+    0.07
+   ]
+  },
+  {
+   "name": "Plane.008",
+   "type": "MESH",
+   "loc": [
+    2.191,
+    -4.618,
+    0.067
+   ],
+   "dim": [
+    2.088,
+    2.088,
+    5.21
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.007",
+   "mats": [
+    "Building.002",
+    "Window.001"
+   ],
+   "tris": 13312,
+   "min": [
+    1.148,
+    -5.662,
+    0.067
+   ],
+   "max": [
+    3.235,
+    -3.574,
+    5.277
+   ]
+  },
+  {
+   "name": "Plane.009",
+   "type": "MESH",
+   "loc": [
+    2.191,
+    -4.618,
+    5.279
+   ],
+   "dim": [
+    2.087,
+    2.087,
+    0.286
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.007",
+   "mats": [],
+   "tris": 320,
+   "min": [
+    1.148,
+    -5.662,
+    5.276
+   ],
+   "max": [
+    3.235,
+    -3.575,
+    5.561
+   ]
+  },
+  {
+   "name": "Plane.010",
+   "type": "MESH",
+   "loc": [
+    0.973,
+    11.799,
+    -0.353
+   ],
+   "dim": [
+    2.091,
+    2.091,
+    0.411
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 868,
+   "min": [
+    -0.072,
+    10.753,
+    -0.353
+   ],
+   "max": [
+    2.019,
+    12.844,
+    0.058
+   ]
+  },
+  {
+   "name": "Plane.011",
+   "type": "MESH",
+   "loc": [
+    0.973,
+    11.799,
+    0.056
+   ],
+   "dim": [
+    2.088,
+    2.088,
+    7.614
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.010",
+   "mats": [
+    "Building.002",
+    "Window.001"
+   ],
+   "tris": 19456,
+   "min": [
+    -0.071,
+    10.755,
+    0.056
+   ],
+   "max": [
+    2.017,
+    12.843,
+    7.67
+   ]
+  },
+  {
+   "name": "Plane.012",
+   "type": "MESH",
+   "loc": [
+    0.973,
+    11.799,
+    7.669
+   ],
+   "dim": [
+    2.087,
+    2.087,
+    0.286
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.010",
+   "mats": [],
+   "tris": 320,
+   "min": [
+    -0.07,
+    10.756,
+    7.665
+   ],
+   "max": [
+    2.017,
+    12.842,
+    7.951
+   ]
+  },
+  {
+   "name": "Plane.013",
+   "type": "MESH",
+   "loc": [
+    5.415,
+    5.877,
+    -0.325
+   ],
+   "dim": [
+    2.091,
+    2.091,
+    0.411
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 868,
+   "min": [
+    4.37,
+    4.832,
+    -0.325
+   ],
+   "max": [
+    6.461,
+    6.923,
+    0.086
+   ]
+  },
+  {
+   "name": "Plane.014",
+   "type": "MESH",
+   "loc": [
+    5.415,
+    5.877,
+    0.084
+   ],
+   "dim": [
+    2.088,
+    2.088,
+    6.011
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.013",
+   "mats": [
+    "Building.002",
+    "Window.001"
+   ],
+   "tris": 15360,
+   "min": [
+    4.371,
+    4.833,
+    0.084
+   ],
+   "max": [
+    6.459,
+    6.921,
+    6.095
+   ]
+  },
+  {
+   "name": "Plane.015",
+   "type": "MESH",
+   "loc": [
+    5.415,
+    5.877,
+    6.089
+   ],
+   "dim": [
+    2.087,
+    2.087,
+    0.286
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.013",
+   "mats": [],
+   "tris": 320,
+   "min": [
+    4.372,
+    4.834,
+    6.085
+   ],
+   "max": [
+    6.458,
+    6.92,
+    6.371
+   ]
+  },
+  {
+   "name": "Plane.016",
+   "type": "MESH",
+   "loc": [
+    1.655,
+    1.499,
+    -0.337
+   ],
+   "dim": [
+    74.569,
+    74.569,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 2,
+   "min": [
+    -35.629,
+    -35.786,
+    -0.337
+   ],
+   "max": [
+    38.94,
+    38.783,
+    -0.337
+   ]
+  },
+  {
+   "name": "Plane.017",
+   "type": "MESH",
+   "loc": [
+    -1.834,
+    21.304,
+    -0.015
+   ],
+   "dim": [
+    2.109,
+    2.109,
+    6.037
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.018",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 50688,
+   "min": [
+    -2.889,
+    20.25,
+    -0.021
+   ],
+   "max": [
+    -0.779,
+    22.359,
+    6.016
+   ]
+  },
+  {
+   "name": "Plane.018",
+   "type": "MESH",
+   "loc": [
+    -1.834,
+    21.304,
+    -0.249
+   ],
+   "dim": [
+    2.238,
+    2.238,
+    0.336
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 650,
+   "min": [
+    -2.953,
+    20.185,
+    -0.351
+   ],
+   "max": [
+    -0.715,
+    22.423,
+    -0.015
+   ]
+  },
+  {
+   "name": "Plane",
+   "type": "MESH",
+   "loc": [
+    -1.834,
+    21.299,
+    6.017
+   ],
+   "dim": [
+    2.185,
+    2.185,
+    0.281
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.018",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 108,
+   "min": [
+    -2.927,
+    20.206,
+    6.017
+   ],
+   "max": [
+    -0.741,
+    22.392,
+    6.298
+   ]
+  },
+  {
+   "name": "Plane.019",
+   "type": "MESH",
+   "loc": [
+    4.668,
+    19.736,
+    0.127
+   ],
+   "dim": [
+    2.109,
+    2.109,
+    6.037
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.020",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 50688,
+   "min": [
+    3.613,
+    18.681,
+    0.121
+   ],
+   "max": [
+    5.722,
+    20.79,
+    6.158
+   ]
+  },
+  {
+   "name": "Plane.020",
+   "type": "MESH",
+   "loc": [
+    4.668,
+    19.736,
+    -0.107
+   ],
+   "dim": [
+    2.238,
+    2.238,
+    0.336
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 650,
+   "min": [
+    3.548,
+    18.616,
+    -0.209
+   ],
+   "max": [
+    5.787,
+    20.855,
+    0.127
+   ]
+  },
+  {
+   "name": "Plane.021",
+   "type": "MESH",
+   "loc": [
+    4.668,
+    19.73,
+    6.159
+   ],
+   "dim": [
+    2.185,
+    2.185,
+    0.281
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.020",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 108,
+   "min": [
+    3.575,
+    18.638,
+    6.159
+   ],
+   "max": [
+    5.76,
+    20.823,
+    6.44
+   ]
+  },
+  {
+   "name": "Plane.022",
+   "type": "MESH",
+   "loc": [
+    8.891,
+    30.356,
+    0.111
+   ],
+   "dim": [
+    2.109,
+    2.109,
+    6.037
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.023",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 50688,
+   "min": [
+    7.836,
+    29.301,
+    0.105
+   ],
+   "max": [
+    9.946,
+    31.41,
+    6.142
+   ]
+  },
+  {
+   "name": "Plane.023",
+   "type": "MESH",
+   "loc": [
+    8.891,
+    30.356,
+    -0.123
+   ],
+   "dim": [
+    2.238,
+    2.238,
+    0.336
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 650,
+   "min": [
+    7.772,
+    29.237,
+    -0.225
+   ],
+   "max": [
+    10.01,
+    31.475,
+    0.111
+   ]
+  },
+  {
+   "name": "Plane.024",
+   "type": "MESH",
+   "loc": [
+    8.891,
+    30.35,
+    6.143
+   ],
+   "dim": [
+    2.185,
+    2.185,
+    0.281
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.023",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 108,
+   "min": [
+    7.798,
+    29.258,
+    6.143
+   ],
+   "max": [
+    9.984,
+    31.443,
+    6.424
+   ]
+  },
+  {
+   "name": "Plane.025",
+   "type": "MESH",
+   "loc": [
+    4.635,
+    27.858,
+    0.143
+   ],
+   "dim": [
+    2.109,
+    2.109,
+    6.037
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.026",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 50688,
+   "min": [
+    3.581,
+    26.804,
+    0.137
+   ],
+   "max": [
+    5.69,
+    28.913,
+    6.174
+   ]
+  },
+  {
+   "name": "Plane.026",
+   "type": "MESH",
+   "loc": [
+    4.635,
+    27.858,
+    -0.091
+   ],
+   "dim": [
+    2.238,
+    2.238,
+    0.336
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 650,
+   "min": [
+    3.516,
+    26.739,
+    -0.193
+   ],
+   "max": [
+    5.755,
+    28.978,
+    0.143
+   ]
+  },
+  {
+   "name": "Plane.027",
+   "type": "MESH",
+   "loc": [
+    4.635,
+    27.853,
+    6.175
+   ],
+   "dim": [
+    2.185,
+    2.185,
+    0.281
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.026",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 108,
+   "min": [
+    3.543,
+    26.76,
+    6.175
+   ],
+   "max": [
+    5.728,
+    28.946,
+    6.456
+   ]
+  },
+  {
+   "name": "Plane.028",
+   "type": "MESH",
+   "loc": [
+    -5.206,
+    27.928,
+    0.272
+   ],
+   "dim": [
+    2.109,
+    2.109,
+    6.037
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.029",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 50688,
+   "min": [
+    -6.26,
+    26.874,
+    0.266
+   ],
+   "max": [
+    -4.151,
+    28.983,
+    6.302
+   ]
+  },
+  {
+   "name": "Plane.029",
+   "type": "MESH",
+   "loc": [
+    -5.206,
+    27.928,
+    0.038
+   ],
+   "dim": [
+    2.238,
+    2.238,
+    0.336
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 650,
+   "min": [
+    -6.325,
+    26.809,
+    -0.064
+   ],
+   "max": [
+    -4.086,
+    29.048,
+    0.272
+   ]
+  },
+  {
+   "name": "Plane.030",
+   "type": "MESH",
+   "loc": [
+    -5.206,
+    27.923,
+    6.304
+   ],
+   "dim": [
+    2.185,
+    2.185,
+    0.281
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": "Plane.029",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 108,
+   "min": [
+    -6.298,
+    26.83,
+    6.304
+   ],
+   "max": [
+    -4.113,
+    29.016,
+    6.585
+   ]
+  },
+  {
+   "name": "Plane.031",
+   "type": "MESH",
+   "loc": [
+    -3.397,
+    15.963,
+    8.688
+   ],
+   "dim": [
+    44.72,
+    44.72,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 2,
+   "min": [
+    -25.757,
+    15.963,
+    -13.672
+   ],
+   "max": [
+    18.963,
+    15.963,
+    31.048
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Main Body",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.426,
+    0.005,
+    0.0
+   ],
+   "metal": 1.0,
+   "rough": 0.42,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.001",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.168,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.391,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.002",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.081,
+    0.081,
+    0.081
+   ],
+   "metal": 0.59,
+   "rough": 0.28,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.003",
+   "users": 1,
+   "nodes": [
+    "BSDF_GLOSSY",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "Material.004",
+   "users": 1,
+   "nodes": [
+    "BSDF_GLASS",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "Material.005",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    1.0,
+    0.023,
+    0.0
+   ],
+   "strength": 1.1
+  },
+  {
+   "name": "Material.006",
+   "users": 1,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "strength": 14.6
+  },
+  {
+   "name": "Material.007",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Tire/Rubber",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 1.0,
+   "rough": 0.83,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Building.002",
+   "users": 5,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.084,
+    0.084,
+    0.084
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Window.001",
+   "users": 5,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.314,
+    0.0,
+    1.0
+   ],
+   "strength": 1.1
+  },
+  {
+   "name": "Building",
+   "users": 15,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.496,
+    0.496,
+    0.496
+   ],
+   "metal": 0.8,
+   "rough": 0.44,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Window.002",
+   "users": 15,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.0,
+    0.645,
+    1.0
+   ],
+   "strength": 1.0
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 336880
+}

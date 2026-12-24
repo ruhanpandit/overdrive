@@ -1,0 +1,225 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/buildingthing.blend",
+ "objects": [
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "loc": [
+    4.076,
+    1.005,
+    5.904
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    7.359,
+    -6.926,
+    4.958
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Plane.017",
+   "type": "MESH",
+   "loc": [
+    -0.0,
+    0.0,
+    0.234
+   ],
+   "dim": [
+    2.109,
+    2.109,
+    6.037
+   ],
+   "mods": [
+    "ARRAY"
+   ],
+   "hide": false,
+   "parent": "Plane.001",
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 50688,
+   "min": [
+    -1.055,
+    -1.055,
+    0.228
+   ],
+   "max": [
+    1.055,
+    1.055,
+    6.265
+   ]
+  },
+  {
+   "name": "Plane.001",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    2.238,
+    2.238,
+    0.336
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 650,
+   "min": [
+    -1.119,
+    -1.119,
+    -0.102
+   ],
+   "max": [
+    1.119,
+    1.119,
+    0.234
+   ]
+  },
+  {
+   "name": "Plane",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    6.241
+   ],
+   "dim": [
+    2.185,
+    2.185,
+    0.281
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Building",
+    "Window.002"
+   ],
+   "tris": 108,
+   "min": [
+    -1.093,
+    -1.093,
+    6.241
+   ],
+   "max": [
+    1.093,
+    1.093,
+    6.522
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Building",
+   "users": 3,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.496,
+    0.496,
+    0.496
+   ],
+   "metal": 0.8,
+   "rough": 0.44,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material",
+   "users": 0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Window.002",
+   "users": 3,
+   "nodes": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ],
+   "emission": [
+    0.0,
+    0.645,
+    1.0
+   ],
+   "strength": 1.0
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 51446
+}

@@ -1,0 +1,71 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/Barrel_01_2k.fbx",
+ "objects": [
+  {
+   "name": "Barrel_01",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    0.563,
+    0.563,
+    0.88
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Barrel_01"
+   ],
+   "tris": 2682,
+   "min": [
+    -0.282,
+    -0.282,
+    -0.007
+   ],
+   "max": [
+    0.282,
+    0.282,
+    0.873
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Barrel_01",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL",
+    "TEX_IMAGE"
+   ],
+   "base": [
+    0.588,
+    0.588,
+    0.588
+   ],
+   "metal": 1.0,
+   "rough": 0.0,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [
+  "C:\\Users\\ruhan\\Downloads\\overdrive\\assets-raw\\MONCH Asset Archive\\Unknown-7\\textures\\Barrel_01_explosive_diff_2k.png",
+  "C:\\Users\\ruhan\\Downloads\\overdrive\\assets-raw\\MONCH Asset Archive\\Unknown-7\\textures\\Barrel_01_explosive_metallic_2k.png",
+  "C:\\Users\\ruhan\\Downloads\\overdrive\\assets-raw\\MONCH Asset Archive\\Unknown-7\\textures\\Barrel_01_explosive_nor_gl_2k.png",
+  "C:\\Users\\ruhan\\Downloads\\overdrive\\assets-raw\\MONCH Asset Archive\\Unknown-7\\textures\\Barrel_01_explosive_roughness_2k.png"
+ ],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 2682
+}

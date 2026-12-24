@@ -1,0 +1,766 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/overdrivemap244.fbx",
+ "objects": [
+  {
+   "name": "Main Curve",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    7.012
+   ],
+   "dim": [
+    80.614,
+    39.802,
+    0.066
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 0,
+   "min": [
+    -26.041,
+    -0.216,
+    6.946
+   ],
+   "max": [
+    54.574,
+    39.586,
+    7.012
+   ]
+  },
+  {
+   "name": "Track",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    -0.447
+   ],
+   "dim": [
+    84.313,
+    43.755,
+    1.067
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.010"
+   ],
+   "tris": 1452,
+   "min": [
+    -27.757,
+    -2.203,
+    -1.014
+   ],
+   "max": [
+    56.556,
+    41.552,
+    0.053
+   ]
+  },
+  {
+   "name": "Ground",
+   "type": "MESH",
+   "loc": [
+    19.071,
+    16.027,
+    -0.532
+   ],
+   "dim": [
+    123.896,
+    95.171,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 2,
+   "min": [
+    -42.878,
+    -31.663,
+    -0.532
+   ],
+   "max": [
+    81.019,
+    63.508,
+    -0.532
+   ]
+  },
+  {
+   "name": "Car",
+   "type": "MESH",
+   "loc": [
+    -19.742,
+    19.281,
+    0.3
+   ],
+   "dim": [
+    1.099,
+    2.058,
+    0.509
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material",
+    "Material.001",
+    "Material.002",
+    "Material.003",
+    "Material.004",
+    "Material.006"
+   ],
+   "tris": 6420,
+   "min": [
+    -20.62,
+    18.106,
+    0.023
+   ],
+   "max": [
+    -18.879,
+    20.417,
+    0.533
+   ]
+  },
+  {
+   "name": "Barriers",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    -2.17,
+    0.315
+   ],
+   "dim": [
+    85.193,
+    44.384,
+    1.755
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.005",
+    "Material.007",
+    "Material.008",
+    "Material.009"
+   ],
+   "tris": 45120,
+   "min": [
+    -28.322,
+    -2.518,
+    -1.063
+   ],
+   "max": [
+    56.871,
+    41.866,
+    0.692
+   ]
+  },
+  {
+   "name": "BezierCurve",
+   "type": "MESH",
+   "loc": [
+    -6.784,
+    41.446,
+    8.653
+   ],
+   "dim": [
+    86.362,
+    44.681,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 0,
+   "min": [
+    -28.801,
+    -3.118,
+    8.653
+   ],
+   "max": [
+    57.561,
+    41.563,
+    8.653
+   ]
+  },
+  {
+   "name": "Render Light",
+   "type": "LIGHT",
+   "loc": [
+    18.486,
+    12.016,
+    25.0
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Barriers.001",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    2.128,
+    0.315
+   ],
+   "dim": [
+    76.601,
+    35.788,
+    1.592
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.005",
+    "Material.007",
+    "Material.008",
+    "Material.009"
+   ],
+   "tris": 45120,
+   "min": [
+    -24.024,
+    1.78,
+    -0.899
+   ],
+   "max": [
+    52.577,
+    37.568,
+    0.693
+   ]
+  },
+  {
+   "name": "Track.001",
+   "type": "MESH",
+   "loc": [
+    52.072,
+    8.611,
+    -0.447
+   ],
+   "dim": [
+    40.0,
+    4.0,
+    1.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.010"
+   ],
+   "tris": 240,
+   "min": [
+    39.734,
+    -29.508,
+    -0.947
+   ],
+   "max": [
+    54.266,
+    10.109,
+    0.053
+   ]
+  },
+  {
+   "name": "Track.002",
+   "type": "MESH",
+   "loc": [
+    10.083,
+    31.474,
+    -0.447
+   ],
+   "dim": [
+    12.0,
+    4.0,
+    1.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.010"
+   ],
+   "tris": 72,
+   "min": [
+    -0.74,
+    29.238,
+    -0.947
+   ],
+   "max": [
+    11.83,
+    37.909,
+    0.053
+   ]
+  },
+  {
+   "name": "Track.003",
+   "type": "MESH",
+   "loc": [
+    -18.907,
+    21.653,
+    -0.447
+   ],
+   "dim": [
+    46.0,
+    4.0,
+    1.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.010"
+   ],
+   "tris": 276,
+   "min": [
+    -21.139,
+    19.953,
+    -0.947
+   ],
+   "max": [
+    0.457,
+    63.88,
+    0.053
+   ]
+  },
+  {
+   "name": "Track.004",
+   "type": "MESH",
+   "loc": [
+    -23.932,
+    9.402,
+    -0.447
+   ],
+   "dim": [
+    50.0,
+    4.0,
+    1.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.010"
+   ],
+   "tris": 300,
+   "min": [
+    -44.853,
+    -36.51,
+    -0.947
+   ],
+   "max": [
+    -21.701,
+    11.101,
+    0.053
+   ]
+  },
+  {
+   "name": "Track.005",
+   "type": "MESH",
+   "loc": [
+    54.338,
+    24.929,
+    -0.447
+   ],
+   "dim": [
+    40.0,
+    4.0,
+    1.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.010"
+   ],
+   "tris": 240,
+   "min": [
+    49.469,
+    23.784,
+    -0.947
+   ],
+   "max": [
+    56.406,
+    63.97,
+    0.053
+   ]
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    -22.257,
+    13.32,
+    0.725
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Cube",
+   "type": "MESH",
+   "loc": [
+    7.294,
+    10.772,
+    0.0
+   ],
+   "dim": [
+    34.528,
+    4.519,
+    10.964
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.012",
+    "Material.013",
+    "Material.014"
+   ],
+   "tris": 136,
+   "min": [
+    -16.216,
+    2.714,
+    -2.26
+   ],
+   "max": [
+    14.037,
+    36.446,
+    2.26
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Material",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.001",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.004,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.004,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.002",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.003",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.148,
+    0.8,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.031,
+    1.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.004",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.005",
+   "users": 2,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.006",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.234,
+    1.0,
+    0.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.271,
+    1.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.007",
+   "users": 2,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "metal": 1.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.008",
+   "users": 2,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 1.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.009",
+   "users": 2,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    1.0,
+    0.191,
+    0.0
+   ],
+   "metal": 0.44,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.010",
+   "users": 6,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.012",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.489,
+    0.0,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    0.169,
+    0.0,
+    1.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.013",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    1.0,
+    0.131,
+    0.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.014",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "NORMAL_MAP",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 99378
+}

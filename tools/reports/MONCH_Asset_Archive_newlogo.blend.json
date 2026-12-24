@@ -1,0 +1,127 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/newlogo.blend",
+ "objects": [
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    0.0,
+    0.0,
+    28.546
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Cube.005",
+   "type": "MESH",
+   "loc": [
+    0.633,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    16.946,
+    5.154,
+    2.132
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [
+    "Material.005",
+    "Material.006"
+   ],
+   "tris": 60,
+   "min": [
+    -8.6,
+    -3.593,
+    -1.068
+   ],
+   "max": [
+    8.346,
+    1.561,
+    1.063
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dots Stroke",
+   "users": 2,
+   "nodes": [
+    "BSDF_DIFFUSE",
+    "BSDF_PRINCIPLED",
+    "FRAME",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "metal": 0.0,
+   "rough": 0.4,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 0.0
+  },
+  {
+   "name": "Material.005",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "emitS": 1.0
+  },
+  {
+   "name": "Material.006",
+   "users": 1,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ],
+   "base": [
+    0.491,
+    0.0,
+    0.799
+   ],
+   "metal": 0.0,
+   "rough": 0.5,
+   "emit": [
+    0.491,
+    0.0,
+    0.799
+   ],
+   "emitS": 1.0
+  }
+ ],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 60
+}

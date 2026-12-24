@@ -1,0 +1,221 @@
+{
+ "file": "C:/Users/ruhan/Downloads/overdrive/assets-raw/MONCH Asset Archive/TrackThingIDFK.fbx",
+ "objects": [
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "loc": [
+    78.311,
+    86.023,
+    155.613
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "loc": [
+    7.359,
+    -6.926,
+    4.958
+   ],
+   "dim": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": []
+  },
+  {
+   "name": "BezierCurve",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    198.805,
+    222.007,
+    14.6
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 0,
+   "min": [
+    -42.801,
+    -36.467,
+    -0.916
+   ],
+   "max": [
+    156.004,
+    185.541,
+    13.684
+   ]
+  },
+  {
+   "name": "Plane",
+   "type": "MESH",
+   "loc": [
+    67.886,
+    90.76,
+    -1.223
+   ],
+   "dim": [
+    294.896,
+    294.896,
+    0.0
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 32,
+   "min": [
+    -79.561,
+    -56.688,
+    -1.223
+   ],
+   "max": [
+    215.334,
+    238.207,
+    -1.223
+   ]
+  },
+  {
+   "name": "Cube",
+   "type": "MESH",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dim": [
+    197.132,
+    229.562,
+    17.134
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 19720,
+   "min": [
+    -46.352,
+    -39.994,
+    -1.497
+   ],
+   "max": [
+    150.779,
+    189.568,
+    15.636
+   ]
+  },
+  {
+   "name": "Cylinder",
+   "type": "MESH",
+   "loc": [
+    39.602,
+    64.117,
+    0.529
+   ],
+   "dim": [
+    6.0,
+    6.0,
+    9.151
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 124,
+   "min": [
+    36.602,
+    61.117,
+    -4.046
+   ],
+   "max": [
+    42.602,
+    67.117,
+    5.105
+   ]
+  },
+  {
+   "name": "Cylinder.001",
+   "type": "MESH",
+   "loc": [
+    91.574,
+    62.516,
+    6.284
+   ],
+   "dim": [
+    6.0,
+    6.0,
+    17.34
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 188,
+   "min": [
+    88.574,
+    59.516,
+    -4.711
+   ],
+   "max": [
+    94.574,
+    65.516,
+    12.629
+   ]
+  },
+  {
+   "name": "Cylinder.002",
+   "type": "MESH",
+   "loc": [
+    96.716,
+    6.155,
+    -1.621
+   ],
+   "dim": [
+    6.0,
+    6.0,
+    9.151
+   ],
+   "mods": [],
+   "hide": false,
+   "parent": null,
+   "mats": [],
+   "tris": 124,
+   "min": [
+    93.716,
+    3.155,
+    -6.197
+   ],
+   "max": [
+    99.716,
+    9.155,
+    2.954
+   ]
+  }
+ ],
+ "materials": [],
+ "missing_images": [],
+ "scenes": [
+  "Scene"
+ ],
+ "triangles": 20188
+}
