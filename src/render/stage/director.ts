@@ -32,7 +32,7 @@ export interface Stagehand {
   scene: Scene; camera: PerspectiveCamera; track: Track; themeId: ThemeId; theme: Theme; surface: SurfaceMaterial; lights: Lights; smoke: Particles; sparks: Particles;
   car(name: string): CarView;
 }
-interface Ride { car: string | null; person: { name: string; side: number | 'head' | 'back' } | null }
+interface Ride { car: string | null; person: { name: string; side: number | 'head' | 'back' | 'pocket' } | null }
 interface Someone { person: Person; at: Tween; turn: Tween; lift: Tween; ride: string | null; talk: Tween; walk: { t: number; end: number; way: number; then: number | null; from: number } | null; last: Vector3; mute: boolean }
 interface Thing { root: Group; inner: Group; run: ((k: number, t: number) => void)[]; kind: string; at: Tween; turn: Tween; rot: Tween; k: Tween; scale: Tween; arc: number; ride: Ride }
 interface Motor { view: CarView; at: Tween; turn: Tween; y: Tween; steer: Tween; rev: Tween; lights: Tween; spin: Tween; last: Vector3; speed: number; gone: boolean; heard: Heard & { last: number } }
@@ -302,7 +302,7 @@ export class Director {
           break;
         }
         case 'arc': x.arc = a[0]!; break;
-        case 'on': if (arg[0] === '@') x.ride = { car: arg.slice(1), person: null }; else { const [name, part] = arg.split('.') as [string, string]; x.ride = { car: null, person: { name, side: part === 'l' ? 1 : part === 'head' || part === 'back' ? part : -1 } }; } break;
+        case 'on': if (arg[0] === '@') x.ride = { car: arg.slice(1), person: null }; else { const [name, part] = arg.split('.') as [string, string]; x.ride = { car: null, person: { name, side: part === 'l' ? 1 : part === 'head' || part === 'back' || part === 'pocket' ? part : -1 } }; } break;
         case 'rot': x.rot.set(t, a, d ?? 0); break;
         case 'k': x.k.set(t, [a[0]!], d ?? 0); break;
         case 'scale': x.scale.set(t, [a[0]!], d ?? 0); break;
@@ -491,9 +491,9 @@ export class Director {
     if (holder && ride.person) {
       const { side } = ride.person, { rot, off } = heldOf(x.kind);
       let base: Object3D = holder.torso;
-      if (side === 'head') { base = holder.head; holder.head.updateWorldMatrix(true, false); holder.head.localToWorld(root.position.set(0, 0.29, 0)); } else if (side === 'back') holder.torso.localToWorld(root.position.set(-0.12, 0.06, -0.15)); else holder.handAt(side, root.position);
+      if (side === 'head') { base = holder.head; holder.head.updateWorldMatrix(true, false); holder.head.localToWorld(root.position.set(0, 0.29, 0)); } else if (side === 'back') holder.torso.localToWorld(root.position.set(-0.12, 0.06, -0.15)); else if (side === 'pocket') holder.torso.localToWorld(root.position.set(0.1, 0.36, 0.2)); else holder.handAt(side, root.position);
       base.getWorldQuaternion(q);
-      root.quaternion.copy(q).multiply(new Quaternion().setFromEuler(e.set((rx + (side === 'head' || side === 'back' ? 0 : rot[0])) * DEG, (ry + (side === 'head' || side === 'back' ? 0 : rot[1])) * DEG, (rz + (side === 'head' || side === 'back' ? 0 : rot[2])) * DEG, 'YXZ')));
+      root.quaternion.copy(q).multiply(new Quaternion().setFromEuler(e.set((rx + (typeof side === 'string' ? 0 : rot[0])) * DEG, (ry + (typeof side === 'string' ? 0 : rot[1])) * DEG, (rz + (typeof side === 'string' ? 0 : rot[2])) * DEG, 'YXZ')));
       if (typeof side === 'number') root.position.add(v.set(off[0], off[1], off[2]).applyQuaternion(q));
       if (!holder.root.visible) root.visible = false;
       return;

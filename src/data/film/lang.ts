@@ -51,7 +51,7 @@ export type Kind = keyof typeof COMMANDS;
 export const THEMES = ['drive', 'drums', 'studio', 'bay', 'bay2', 'band', 'none'] as const;
 export type Theme = (typeof THEMES)[number];
 export const SOUNDS = [
-  'applause', 'cheer', 'gasp', 'murmur', 'static', 'click', 'clunk', 'tap', 'taps', 'paper', 'tear', 'wrench', 'ratchet', 'dog', 'ring', 'beep', 'buzz', 'drip', 'steps', 'step', 'thump', 'groan', 'creak', 'hose', 'pour', 'hum', 'bird', 'boom', 'bang', 'door', 'gravel', 'wind',
+  'applause', 'cheer', 'gasp', 'murmur', 'static', 'click', 'clunk', 'tap', 'taps', 'paper', 'tear', 'wrench', 'ratchet', 'dog', 'ring', 'beep', 'buzz', 'drip', 'steps', 'step', 'thump', 'groan', 'creak', 'hose', 'pour', 'hum', 'humup', 'bird', 'boom', 'bang', 'door', 'gravel', 'wind',
   'whoosh', 'skid', 'crunch', 'glass', 'clink', 'slurp', 'crackle', 'squeak', 'tick', 'ping', 'laugh', 'breath', 'sniff', 'swish', 'rumble', 'fire', 'horn', 'power', 'zip', 'pass',
 ] as const;
 export type Sound = (typeof SOUNDS)[number];

@@ -113,6 +113,7 @@ export class SceneSounds {
       case 'sniff': hiss(3400, 0.22, 0.14); break;
       case 'laugh': many(4, 0.14, (i) => blip(m, 260 - i * 18, 0.09, 0.05, 'triangle', 200)); break;
       case 'hum': blip(m, 62, 5, 0.3, 'triangle'); break;
+      case 'humup': blip(m, 64, 6.5, 0.4, 'triangle', 73); break;
       case 'bird': blip(m, 2600, 0.12, 0.1, 'sine', 3400); later(0.16, () => blip(m, 2900, 0.1, 0.09, 'sine', 3700)); break;
       default: what satisfies never;
     }

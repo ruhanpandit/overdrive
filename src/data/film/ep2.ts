@@ -7,6 +7,9 @@ const COFFEE = `0 #hanglamp at=3.75,2.12,0.75
 
 const NL = '\n        ';
 
+/** The cave's light swells and sinks like breathing, about once every four seconds. */
+const breathing = (seconds: number): string => Array.from({ length: Math.ceil(seconds / 4) }, (_, i) => `${i * 4}/2 light dim=1.15${NL}${i * 4 + 2}/2 light dim=0.5${NL}${i * 4} sfx hum`).join(NL);
+
 export const ep2: Record<string, Plan[]> = {
   'ep2-open': [
     shot({ gap: { 1: 0.7, 2: 0.9, 3: 0.9 }, tail: 0.45, live: false },
@@ -308,21 +311,134 @@ export const ep2: Record<string, Plan[]> = {
         L2"So it's" cam focus=Vega blur=0.4` }),
     shot({ gap: { 1: 1.1 }, tail: 1 },
       { set: 'garage', light: 'below', play: `
-        0 #trucks at=0.4,0.955,-3.68
-        0 #bottlecap at=0.4,0.988,-3.7
+        0 #trucks at=0.4,0.955,-3.7
+        0 #bottlecap at=0.4,0.988,-3.54
         0 light lamp=0.55,0.98,-3.1
-        0 Vega at=0.42,-2.92,180 lean look=#bottlecap face=tired l=^0.05,1.0,-3.45 r=^0.42,1.04,-3.64 grip=point
-        0.45/0.3 #bottlecap go=0.415,0.988,-3.7
-        0.45/0.3 Vega r=^0.436,1.04,-3.64
+        0 Vega at=0.42,-2.92,180 lean look=#bottlecap face=tired l=^0.05,1.0,-3.45 r=^0.42,1.04,-3.48 grip=point
+        0.45/0.3 #bottlecap go=0.415,0.988,-3.54
+        0.45/0.3 Vega r=^0.436,1.04,-3.48
         0.45 sfx tick
-        L1"Because"-0.9/0.3 #bottlecap go=0.4,0.988,-3.7
-        L1"Because"-0.9/0.3 Vega r=^0.42,1.04,-3.64
+        L1"Because"-0.9/0.3 #bottlecap go=0.4,0.988,-3.54
+        L1"Because"-0.9/0.3 Vega r=^0.42,1.04,-3.48
         L1"Because"-0.9 sfx tick
         L1"I don't know" Vega face=worry
         L1$+0.35/0.05 light dim=0.3
         L1$+0.45/0.05 light dim=1
         L1$+0.55/0.05 light dim=0.2
         L1$+0.35 sfx buzz
-        0 cam at=0.62,1.14,-4.05 to=0.42,1.31,-3.3 f=56 focus=Vega blur=0.3` }),
+        0 cam at=0.62,1.14,-4.05 to=0.42,1.24,-3.35 f=64 focus=Vega blur=0.3` }),
+  ],
+  'ep2-3': [
+    shot({ gap: { 1: 1.6, 2: 0.7 }, tail: 0.3, live: false },
+      { set: 'road', spot: 'straight', play: `
+        0 music play=none
+        ${breathing(16)}
+        0 @Kestrel at=0,-2.5,0 lights=0
+        0 Kestrel at=-0.42,0,14 perch holdl=apple l=0.06,0.34,0.3 hold=knife r=0.02,0.36,0.3 look=0,-26 face=calm
+        0~L1$ #apple k=1
+        0 You at=0.85,2.0,205 look=Kestrel mood=still
+        0.4 Kestrel stir
+        L1"I've done eleven"/0.4 Kestrel look=You tilt
+        L1"I've done eleven"+0.6 Kestrel look=30,-6
+        L1"I've done eleven"+1.0/1.3 You go=0.62,0.35,180
+        L1"I've done eleven"+2.3/0.5 You turn=0
+        L1"I've done eleven"+2.7/0.5 You move=0.62,0.02 perch both=knee
+        L1"I've done eleven"+3.0 sfx creak
+        L1"That's eleven people" Kestrel look=0,-26
+        L1"I go" Kestrel look=You
+        L1"I bring"-0.3 Kestrel nod
+        L1"I bring"-0.2 #slice at=-0.2,1.02,0.42 k=1
+        L1"I bring"-0.2/0.6 #slice go=0.22,1.12,0.42
+        L1"I bring"-0.2/0.6 Kestrel r=^0.1,1.1,0.38
+        L1"I bring"+0.5/0.5 You r=^0.27,1.12,0.42 look=Kestrel
+        L1$+0.15 You hold=slice
+        L1$+0.15 #slice vis=0
+        L1$+0.3/0.6 You r=near look=0,-28
+        L1$+0.3/0.5 Kestrel r=0.02,0.36,0.3
+        L2"Sable" Kestrel look=0,-20 face=sad
+        L2"I had it"/0.5 You look=Kestrel
+        0 cam at=1.65,1.85,3.5 to=0.0,1.4,0 f=34 focus=Kestrel blur=0.4
+        L1"I've done eleven"+1.2~L1"I go" cam at=0.15,1.35,3.3
+        L1"I've done eleven"+1.2~L1"I go" cam to=0.08,1.3,0 blur=0` }),
+    shot({ gap: { 1: 3 }, tail: 2.2, live: false },
+      { set: 'road', spot: 'straight', play: `
+        0/3.2 light dim=0.28
+        L1$+0.2/2 light dim=1.15
+        0 sfx hum
+        4 sfx hum
+        0 @Kestrel at=0,-2.5,0 lights=0
+        0 You at=0.62,0.02,0 perch hold=slice r=near l=knee look=Kestrel
+        0 Kestrel at=-0.42,0,14 perch holdl=apple l=0.06,0.34,0.3 hold=knife r=0.02,0.4,0.32 look=0,-28 face=sad mood=still
+        0.8/0.5 Kestrel r=0.02,0.46,0.3
+        1.6/0.7 Kestrel both=side
+        2.25 Kestrel drop dropl
+        2.25 sfx clunk
+        2.25 #apple at=-0.16,0.76,0.05
+        2.25 #knife at=-0.72,0.75,0.05,90
+        2.3/0.5 Kestrel both=lap
+        L1-0.1 Kestrel look=6,-12
+        L1$+0.6 Kestrel slowBlink
+        0 cam at=0.12,1.6,1.7 to=-0.36,1.64,0 f=30 focus=Kestrel blur=0.5` }),
+    shot({ gap: { 1: 0.7, 2: 0.6, 3: 0.7, 4: 0.9 }, tail: 0.5, live: false },
+      { set: 'road', spot: 'straight', light: 'side', play: `
+        ${breathing(12)}
+        0 @Kestrel at=3.35,0,-90 lights=0
+        0 #apple at=0.95,0.74,0.1
+        0 #knife at=0.95,0.74,0.62
+        0 Kestrel at=0.86,0.36,-90 perch both=lap look=0,-10 face=sad mood=still
+        0 You at=0.88,-0.72,-90 perch hold=slice r=near l=knee look=Vega
+        0 Vega at=-3.3,0.3,90 hold=gauge r=rest grip=fist face=blank look=Kestrel mood=still
+        L1-0.4~L1$+0.3 Vega go=0.1,0.34
+        L1 sfx steps
+        L1"going to hit" Kestrel look=Vega
+        L2 Kestrel nod
+        L2$ You look=Kestrel
+        L3 You look=Vega
+        L3"funeral" Vega face=sad
+        L3"You held my" Vega face=cry tremble
+        L3"umbrella" Vega swallow
+        L3"You held my"+0.4/0.6 Kestrel look=0,-34
+        L4 Kestrel face=sad
+        L4$+0.15/0.6 Kestrel lean look=Vega
+        0 cam at=-0.95,1.4,3.75 to=0.25,1.36,0.2 f=33` }),
+    shot({ gap: { 1: 1.0, 2: 0.4, 3: 0.9 }, tail: 1.5, live: false },
+      { set: 'road', spot: 'straight', play: `
+        0/2 light dim=1.1
+        2/2 light dim=0.6
+        4/2 light dim=1.1
+        6/2 light dim=0.6
+        8/2 light dim=1.1
+        0 sfx hum
+        4 sfx hum
+        L1"they paid me"-3.6 sfx humup
+        0 @Kestrel at=3.35,0,-90 lights=0
+        0 #apple at=0.95,0.74,0.1
+        0 #knife at=0.95,0.74,0.62
+        0 #dad on=Kestrel.pocket rot=0,0,-8 scale=0.8
+        0 Kestrel at=0.86,0.36,-90 perch both=lap look=Vega face=sad
+        0 Vega at=-0.1,0.34,90 hold=gauge r=rest grip=fist face=tight look=Kestrel mood=still
+        0 You at=0.05,-1.2,60 look=Kestrel mood=still
+        0.2/0.8 Kestrel stand
+        0.5 sfx creak
+        L1"It's half before"-0.1/0.4 Kestrel r=0.1,0.5,0.34 grip=two
+        L1"I never"/0.5 Kestrel tinyShake
+        L1"three hundred" Kestrel nod
+        L1"the other half"/0.3 Kestrel grip=point
+        L1"the other half"+0.7/0.5 Kestrel r=rest
+        L2 Vega lean
+        L3"two kids"/0.5 Kestrel r=chest grip=flat look=0,-12
+        L3"If I hand"/0.5 Kestrel r=rest look=Vega
+        L3"in front of" You look=Kestrel
+        L3"Nobody hires" Kestrel shrug
+        L3"Then I've got"-0.4/0.7 Kestrel move=0.47,-0.36 turn=-153 look=You face=kind
+        L3"Then I've got"+0.4/0.7 Kestrel r=^0.24,1.14,-0.8 grip=grip
+        L3$/0.6 You r=^0.27,1.14,-0.76 grip=grip
+        L3$+0.7/0.2 Kestrel r=^0.24,1.07,-0.8
+        L3$+0.7/0.2 You r=^0.27,1.07,-0.76
+        L3$+0.95/0.2 Kestrel r=^0.24,1.15,-0.8
+        L3$+0.95/0.2 You r=^0.27,1.15,-0.76
+        0 cam at=-1.3,1.6,-0.3 to=0.7,1.74,0.36 f=36 focus=Kestrel blur=0.4
+        L1"I never"~L3"Then I've got" cam at=-0.95,1.72,-1.8
+        L3$+0.1/0.7 cam at=1.1,1.32,-1.25 to=0.25,1.1,-0.78 f=30 focus=none blur=0` }),
   ],
 };

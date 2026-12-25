@@ -71,10 +71,10 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 8. ep2-2
 
-- [ ] ep2-2 shot 1: New event tonight. When the clock runs out, whoever's last g
-- [ ] ep2-2 shot 2: LAST CAR OUT
-- [ ] ep2-2 shot 3: The radio went again Tuesday. Eleven seconds. I had the aeri
-- [ ] ep2-2 shot 4: That's what it is. Because if it isn't that, I don't know wh
+- [x] ep2-2 shot 1: New event tonight. When the clock runs out, whoever's last g
+- [x] ep2-2 shot 2: LAST CAR OUT
+- [x] ep2-2 shot 3: The radio went again Tuesday. Eleven seconds. I had the aeri
+- [x] ep2-2 shot 4: That's what it is. Because if it isn't that, I don't know wh
 
 ### 9. ep2-3
 
