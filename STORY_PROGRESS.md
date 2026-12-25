@@ -66,8 +66,8 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 7. ep2-1
 
-- [ ] ep2-1 shot 1: That's loose. Who did this up? That's no good at all.
-- [ ] ep2-1 shot 2: Was Kestrel just doing your belts up?
+- [x] ep2-1 shot 1: That's loose. Who did this up? That's no good at all.
+- [x] ep2-1 shot 2: Was Kestrel just doing your belts up?
 
 ### 8. ep2-2
 
