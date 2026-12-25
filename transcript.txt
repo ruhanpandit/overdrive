@@ -1,0 +1,1867 @@
+================================================================================================
+OVERDRIVE
+Story mode, season one: transcript and storyboard
+================================================================================================
+
+This file covers the whole of story mode: the plot, the characters, and all 30 cutscenes shot by
+shot (108 shots, 103 spoken lines, about 9 minutes if nothing is skipped), plus what is said
+before and after each race. It contains the full ending.
+
+CONTENTS
+  1. The story in short
+  2. The main story, episode by episode
+  3. Characters
+  4. Places
+  5. How to read the storyboard
+  6. Episode 1: Late Entry
+  7. Episode 2: Hard Contact
+  8. Episode 3: On Location
+  9. Episode 4: House Rules
+  10. Episode 5: Two Seats
+  11. Episode 6: Season Finale
+  12. Lines when you do not make the cut
+  13. Threads to follow
+
+================================================================================================
+1. THE STORY IN SHORT
+================================================================================================
+
+Overdrive Live is the biggest racing show on television, and it is fixed. A year ago a driver
+called Sable was seconds from beating the champion when their car exploded on live TV. Sable was
+never found, and nobody explained it.
+
+You are the late entry who is given the empty seat. With your teammate Vega, you find out that
+the show's producer, Vane, blew the car up. The season's champion gets sixty seconds of live air
+that nobody can cut, and Sable had planned to use them to tell the world that Vane chooses who
+wins.
+
+One by one the other drivers turn against Vane and join you, Sable turns out to be alive, and it
+all comes down to the final. Win it, survive it, and hand Sable the microphone.
+
+================================================================================================
+2. THE MAIN STORY, EPISODE BY EPISODE
+================================================================================================
+
+Episode 1: Late Entry
+  The season opens with last year's final, and Sable's car exploding within sight of victory.
+  One year later you take the empty seat. Vega, who was Sable's teammate, tells you it was no
+  accident and that the answer is "upstairs", among the people who run the show. You are allowed
+  to stay only if you keep finishing well. Onyx, the champion, tells you to leave. You win your
+  place on opening night, and then Sable's old radio switches itself on, with a stranger's voice
+  warning you never to accept an easy win.
+
+Episode 2: Hard Contact
+  Vane decides the popular new driver should be put into a wall, and hires Kestrel to do it,
+  just as Kestrel was hired against Sable. Vega traces the radio signal: it moves with the show,
+  so whoever is calling is travelling with you. Before your duel Kestrel admits taking the money
+  last year, but swears the car blew up before they reached it. Beat Kestrel, and you are given
+  the envelope: every payment, signed by Vane.
+
+Episode 3: On Location
+  Vane moves the show to more dangerous places: glass gardens, a bridge above the clouds, and
+  the polar ice. Prism, who records everything, knows that the command that destroyed Sable's
+  car came from the control room, but the files have been stolen. You put on a show for the
+  cameras while Prism steals them back. Halo breaks a long silence to warn you that the bridge
+  is wired. You also learn that Onyx has no idea the titles were fixed. Then the files reveal
+  that the driver's seat was empty, and Sable walks out of the snow, alive.
+
+Episode 4: House Rules
+  Sable explains the plan: the champion's sixty seconds are live and cannot be cut. Win the
+  final, and give Sable the microphone. Vane starts cheating openly, handing new engines to
+  everybody except you and Vega. Prism is ordered to slow you down, and races you honestly
+  instead. Onyx confronts Vane, hears that the four titles were a gift, and quits taking orders.
+  Even Juno, the host, starts to hide things from the producer.
+
+Episode 5: Two Seats
+  One seat is left in the final, and Vane offers it to Vega in exchange for giving up Sable.
+  Vega has something to tell you, and puts it off. Meanwhile Kestrel and Halo dig bombs out from
+  under the ice, and miss one. Before your duel Vega comes clean: they said yes to Vane as a
+  trick, to keep Sable safe, but they will not let you win. You beat your friend fairly. Vane
+  finds out that everybody has been lying, and orders the final track mined.
+
+Episode 6: Season Finale
+  The last night is held on a ring in orbit. Vane's order is the same as last year: if the new
+  driver leads on the last lap, push the button. The team splits up. Prism hunts bombs during
+  the races, Kestrel holds the door, Halo breaks into the control room, and Sable waits under
+  the stage. You and Onyx agree that whoever wins gives Sable the microphone. You lead on the
+  last lap, Vane pushes the button, and nothing happens. You win. Sable tells the world. Vane
+  orders Juno to cut the feed, and Juno says no. The show goes on under new management. In an
+  empty control room, the screens are still running.
+
+
+================================================================================================
+3. CHARACTERS
+================================================================================================
+
+YOU - The late entry
+  Look: White helmet with a glowing cyan visor, pale race suit with cyan stripes.
+  Car: White, in whichever car you last chose. A Zenra at the start.
+  The late entry. You never speak and your face is never seen. The show never quite learns your
+  name, which becomes a running joke. You go from a gap in the grid to champion.
+
+JUNO - Host of Overdrive Live
+  Look: Red jacket with white lapels, dark shirt, white tie, pale swept-up hair, always holding
+    a microphone.
+  Car: None.
+  The host, and the voice of the show. Bright, dry, and reading from cards somebody else writes.
+  Juno starts out not asking questions and ends by refusing Vane on live television with a
+  single word.
+
+VEGA - Your teammate
+  Look: Near-black race suit with glowing green stripes, dark hair in a ponytail.
+  Car: Black Zenra with green lights.
+  Your teammate, and Sable's before that. The brains and heart of the investigation. Spends a
+  year believing Sable is dead. Pretends to betray you in order to protect you both.
+
+SABLE - Had your seat
+  Look: Long silver hair, grey race suit, long grey coat.
+  Car: Pale Zenra, seen only in last year's final.
+  Had your seat. Was about to expose the show when the car was blown up, and jumped out one
+  corner before. Has been hiding inside the travelling show ever since, and is almost certainly
+  the unknown voice on the radio, though nobody says so.
+
+ONYX - Champion, four years running
+  Look: Purple race suit with magenta stripes, purple crest of hair, arms usually folded.
+  Car: Purple Quinque.
+  Champion, four years running. Proud and cold, and as much a victim as anybody: the titles were
+  bought, and nobody ever told them. Ends the season glad to have lost a real race.
+
+KESTREL - Leaves dents
+  Look: Broad, short auburn hair and beard, red race suit with amber stripes, arms folded.
+  Car: Red Goliath.
+  Leaves dents. Paid to cause crashes. Keeps their word once beaten, hands over the evidence,
+  and ends up digging up bombs by night.
+
+PRISM - Records everything
+  Look: The smallest of the cast. Blue race suit, dark bob, glowing cyan glasses.
+  Car: Blue Retura-E.
+  Records everything. Precise and very dry. Holds the proof, loses it, steals it back, and
+  quietly switches off the bombs an hour early.
+
+HALO - Few words
+  Look: Orange race suit and orange helmet with a magenta visor. Never seen without it.
+  Car: Orange Quinque.
+  Few words: only a handful of lines all season, and every one matters.
+
+VANE - The producer. Runs the show
+  Look: Black suit, long black coat, red tie, slicked grey hair, black glasses.
+  Car: None.
+  The producer. Decides who wins, who crashes and what the audience sees. Always filmed in the
+  red light of the control room, and never once seen at a race.
+
+
+================================================================================================
+4. PLACES
+================================================================================================
+
+  The studio: Purple and magenta. Juno's desk with their name on the front, a skyline of lit
+    windows, and the OVERDRIVE LIVE sign.
+  Bay 6: The team garage. Red and blue tool cabinets, cyan screens, neon strips, your car parked
+    behind. Where the truth gets told.
+  The control room: Black and red. Walls of screens at each end, a console of coloured buttons,
+    a red CONTROL sign. Vane's territory, until Halo walks in.
+  The winners' stage: A podium with a glowing 1, a neon arch, and a dark crowd holding up
+    lights.
+  Neon City: Wet night streets, towers of pink and white windows, magenta rails.
+  Desert Run: Red and violet dusk, a huge striped sun, mountains and boulders.
+  Overdrive Oval: A floodlit stadium at night, stands and fencing in blue and magenta.
+  Harbor Nine: A container port at night, cranes and stacks in amber and blue-green.
+  Reactor Loop: A tunnel deep underground, lit by orange arches.
+  Glasshouse: Glowing gardens, giant mushrooms and glass domes in green and violet.
+  Skybridge: A road above pink clouds at sunset, among the tops of towers.
+  Polar Array: Snow, crystals and domes under a green aurora.
+  Orbital Ring: A road in open space, running through great white arches and past solar panels.
+
+================================================================================================
+5. HOW TO READ THE STORYBOARD
+================================================================================================
+
+- Each cutscene is listed in the order you see it. An episode opens with its opening scene. Each
+  event then has its own scene, a briefing, and a line on the results screen. A main event ends
+  with a closing scene, shown the first time you win at least one star.
+- You can choose either of an episode's first two events first. The opening always plays before
+  whichever you pick, on that event's track. This file assumes the usual order.
+- Times are what you get if you let the scene run. Pressing Next moves on early.
+- "Cut to" means the picture changes while the same line is still being spoken. "Voice-over"
+  means the speaker is heard but not seen.
+- Every scene is letterboxed: picture on top, the speaker's name, role and words on black below,
+  and a red LIVE badge in the corner. The badge stays on even in the scenes nobody was meant to
+  see.
+- Dialogue is spoken by a different voice for each character and is word for word what is in the
+  game. Briefing and results lines are text only.
+
+================================================================================================
+6. EPISODE 1: LATE ENTRY
+================================================================================================
+
+Shown on the season screen: "A year ago the leader's car exploded on live television. Tonight
+you get the empty seat."
+
+------------------------------------------------------------------------------------------------
+EPISODE 1 OPENING
+------------------------------------------------------------------------------------------------
+When it plays: the first time you enter the episode.
+Track: Neon City.  Shots: 7.  Running time: 0:37.
+
+  SHOT 1   0:00  (5.3 seconds)
+    Place:     Neon City, on the road.
+    Camera:    Following from behind and to one side; cut to: alongside, low; cut to: driving
+               ahead of the cars, looking back at them.
+    Picture:   Night in Neon City, a year ago. Sable's pale Zenra tears down a wet avenue
+               between towers of pink and white windows, seen from behind and to one side. Cut
+               to a low side-on view: the Zenra fills the frame, wheels glowing, with Onyx's
+               dark car just behind its tail. Cut to the front: Sable's cyan lights lead, Onyx's
+               purple Quinque hangs half a second back, and the start gantry stands behind them.
+               It plays like the closing seconds of a sports broadcast.
+    On screen: Large words: "LAST SEASON".
+    Sound:     Engines at speed. A deep title hit.
+
+        JUNO (voice-over):
+          "Last lap of the final, and Sable leads the champion by half a second!"
+
+  SHOT 2   0:05  (4.6 seconds)
+    Place:     Neon City, on the road.
+    Camera:    Driving ahead of the cars, looking back at them; cut to: fixed at the roadside,
+               very low.
+    Picture:   Still head-on to the two leaders, the camera pulling away a little as they bear
+               down on it. Then a cut to the roadside, very low, looking up the empty avenue:
+               Sable's car is a small shape in the distance, coming straight for us. Juno's
+               voice is rising. Everybody watching thinks they know how this ends.
+    Sound:     Engines at speed.
+
+        JUNO (voice-over):
+          "Four years nobody could do this. Sable is going to win it!"
+
+  SHOT 3   0:09  (3.0 seconds)
+    Place:     Neon City, on the road.
+    Camera:    Fixed at the roadside, very low.
+    Picture:   No commentary now. The same roadside camera holds as Sable's car closes in,
+               alone. A second and a bit in, it blows apart: a ball of white and orange fire
+               swallows it, black panels spin upward, and time drops to slow motion. The words
+               SIGNAL LOST sit over the flames. This is the event the entire season is about.
+    On screen: Large words: "SIGNAL LOST".
+    Sound:     A heavy explosion. Engines at speed. A deep title hit. No dialogue.
+
+  SHOT 4   0:12  (5.6 seconds)
+    Place:     The Overdrive Live studio.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   Hard cut to a calm, glossy television studio. Juno stands behind a wide purple
+               desk trimmed in magenta neon, with their name in white on a red panel across the
+               front, a mug, and a sheet of notes. Behind them is a skyline of little lit
+               windows and the sign OVERDRIVE LIVE. Red jacket, white lapels, pale swept-up
+               hair, microphone in hand: there is no doubt who the host is. A name plate
+               confirms it.
+    On screen: Large words: "ONE YEAR LATER". Name plate: "Juno: Host of Overdrive Live".
+    Sound:     A deep title hit.
+
+        JUNO:
+          "Good evening. I'm Juno, I'm your host, and one year later, this is Overdrive Live!"
+
+  SHOT 5   0:18  (6.6 seconds)
+    Place:     Neon City, on the road.
+    Camera:    Slow glide along an empty road.
+    Picture:   A slow glide down an empty Neon City avenue, just above the road, sinking as it
+               goes. No cars, no people. The episode title appears top left. The emptiness does
+               the work: this is where Sable vanished, and nobody has said why.
+    On screen: Title card: "Episode 1: Late Entry".
+    Sound:     A deep title hit.
+
+        JUNO (voice-over):
+          "Nobody ever explained that explosion. Sable was never found. Tonight, somebody new
+          takes the empty seat."
+
+  SHOT 6   0:25  (6.9 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Two people face to face, side on.
+    Picture:   Bay 6, the team garage: red and blue tool cabinets, cyan screens, a magenta strip
+               light and the BAY 6 sign. You stand beside your car in a pale suit and a white
+               helmet whose cyan visor hides your face. Facing you is Vega, in near-black with
+               glowing green stripes, talking with both hands. Vega is introduced here as your
+               teammate, and drops the secret straight away.
+    On screen: Name plate: "Vega: Your teammate".
+    Sound:     An engine idling. A short whoosh as the name appears.
+
+        VEGA:
+          "I'm Vega. I was Sable's teammate, and now I'm yours. So here is the truth. That was
+          no accident."
+
+  SHOT 7   0:31  (5.3 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Over the shoulder.
+    Picture:   Closer, from behind your helmet, looking over your shoulder into Vega's face.
+               Vega leans on the last words. 'Upstairs' means the people who make the show. You
+               say nothing, and never will: you are the silent centre of the story.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Keep the seat, and we can find out who did it. Trust nobody upstairs."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 1-1: COLD OPEN
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Neon City.  Shots: 3.  Running time: 0:19.
+
+  SHOT 1   0:00  (6.8 seconds)
+    Place:     Neon City, on the road.
+    Camera:    Low angle from knee height, looking up; cut to: low angle from knee height,
+               looking up; cut to: low angle from knee height, looking up; cut to: low angle
+               from knee height, looking up.
+    Picture:   The cast parade, on the street in Neon City, each driver shot from knee height so
+               they tower against the lit windows. Onyx: purple suit, purple crest of hair, arms
+               folded. Cut to Kestrel: broad, bearded, red suit, arms folded, the red Goliath's
+               lights blazing behind. Cut to Prism: small, blue suit, dark bob, glowing cyan
+               glasses. Cut to Halo: orange suit and orange helmet with a solid magenta visor,
+               no face at all. Each cut lands on that driver's name.
+    Sound:     An engine idling.
+
+        JUNO (voice-over):
+          "Onyx, four times champion. Kestrel, who leaves dents. Prism, who records everything.
+          Halo, who says nothing."
+
+  SHOT 2   0:06  (5.6 seconds)
+    Place:     Neon City, on the road.
+    Camera:    Backing away as somebody walks toward it.
+    Picture:   You walk toward the camera down the middle of the road, with your white car on
+               one side and Vega's black and green one on the other. The camera backs away in
+               front of you. Your name plate reads only 'You, The late entry'.
+    On screen: Name plate: "You: The late entry".
+    Sound:     An engine idling. A short whoosh as the name appears.
+
+        JUNO (voice-over):
+          "And at the very back of the grid, a car with no name on it."
+
+  SHOT 3   0:12  (6.3 seconds)
+    Place:     The control room.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The control room: dark, red-lit, a wall of screens behind a long console of
+               coloured buttons. Vane stands in front of it in a black suit, long black coat,
+               red tie and black glasses. Vane speaks quietly, to staff we do not see. First
+               sight of the villain, and the first hint that a crash is something Vane shops
+               for.
+    On screen: Name plate: "Vane: The producer. Runs the show".
+    Sound:     A short whoosh as the name appears.
+
+        VANE:
+          "New driver, same show. Put a camera on them. If they crash, I want it in close-up."
+
+  >> EVENT 1-1: COLD OPEN
+    Type:      Race, Neon City, 2 laps.
+    Rules:     Six cars. First place earns 3 stars, second 2, third 1.
+
+    Briefing:
+      JUNO: "Welcome to Overdrive Live. I'm Juno. Tonight, five names you know, and one we added
+        an hour ago."
+      VEGA: "That seat was my teammate's. Finish in the top three and they'll let you keep it."
+    Results, if you earn a star:
+      JUNO: "The late entry is on the board. Somebody find out how to spell the name."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 1-2: SCREEN TEST
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Overdrive Oval.  Shots: 2.  Running time: 0:15.
+
+  SHOT 1   0:00  (6.9 seconds)
+    Place:     The Overdrive Live studio.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   Back at the desk. Juno sells the hot lap to the audience as if it were an honour.
+               Same framing as the opening, so the studio starts to feel like the show's home
+               base.
+
+        JUNO:
+          "The network wants proof that our new driver can drive. One car, one clock, and nobody
+          to hide behind."
+
+  SHOT 2   0:06  (8.3 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Two people face to face, side on.
+    Picture:   Bay 6 again, you and Vega face to face by the car. Vega hands over the next clue:
+               Sable's lap record was erased overnight. Somebody wanted Sable forgotten, and
+               beating the clock becomes a small act of revenge.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Sable had the fastest lap here. It was wiped from the records the next morning. Give
+          them a new one to worry about."
+
+  >> EVENT 1-2: SCREEN TEST
+    Type:      Hot Lap, Overdrive Oval, 2 laps.
+    Rules:     You alone against the clock. Best lap counts, with a target time for each star.
+
+    Briefing:
+      JUNO: "Empty stadium, two laps, every camera on you. Your best one goes on the board."
+    Results, if you earn a star:
+      VEGA: "I watched the timing screen. So did Onyx."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 1-3: OPENING NIGHT
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Harbor Nine.  Shots: 3.  Running time: 0:18.
+
+  SHOT 1   0:00  (5.6 seconds)
+    Place:     Harbor Nine, on the road.
+    Camera:    Slow glide along an empty road.
+    Picture:   Harbor Nine at night: a container port in blue-green dark, with cranes and
+               stacked containers strung with amber light. The camera drifts along the empty
+               road. As Juno lists what could go wrong, a fireball goes up beside the road ahead
+               and floods the frame orange. It is the show's own fireworks, and also a promise
+               that this place is rigged.
+    Sound:     A heavy explosion.
+
+        JUNO (voice-over):
+          "The whole port is wired for tonight. Cranes, fuel, fireworks. What could possibly go
+          wrong?"
+
+  SHOT 2   0:05  (4.9 seconds)
+    Place:     Harbor Nine, on the road.
+    Camera:    Over the shoulder.
+    Picture:   On the wet dockside road, seen over your shoulder. Onyx faces you, arms crossed,
+               chin up. The line is cruel, but there is something careful in it. Onyx's name
+               plate appears: champion, four years running.
+    On screen: Name plate: "Onyx: Champion, four years running".
+    Sound:     An engine idling. A short whoosh as the name appears.
+
+        ONYX:
+          "You are sitting in a dead driver's seat. Leave while it's still warm."
+
+  SHOT 3   0:10  (7.3 seconds)
+    Place:     Harbor Nine, on the road.
+    Camera:    Two people face to face, side on.
+    Picture:   You and Vega by your car on the dock, orange light on one side and cyan on the
+               other. Vega has caught the double meaning in what Onyx said, and sets the target:
+               top three or the investigation ends tonight.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Was that a threat or a warning? Finish in the top three, and we get to stay and find
+          out."
+
+  >> EVENT 1-3: OPENING NIGHT  (MAIN EVENT)
+    Type:      Race, Harbor Nine, 3 laps.
+    Rules:     Six cars. First place earns 3 stars, second 2, third 1.
+    Opens:     With at least 3 stars from the episode's first two events.
+    Prize:     The Retura-E, to keep.
+
+    Briefing:
+      JUNO: "They closed a whole port for the first main event of the season. Four titles in a
+        row belong to Onyx."
+      ONYX: "Enjoy the lights, rookie. They get turned off after one night."
+    Results, if you earn a star:
+      VEGA: "The seat is yours. So is the electric car nobody else wanted to charge."
+
+------------------------------------------------------------------------------------------------
+EPISODE 1 CLOSING SCENE
+------------------------------------------------------------------------------------------------
+When it plays: after you win a star in the main event for the first time.
+Track: Harbor Nine.  Shots: 4.  Running time: 0:21.
+
+  SHOT 1   0:00  (4.6 seconds)
+    Place:     The winners' stage.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The winners' stage: a dark arena, an arch of neon, a podium with a glowing number
+               1, and rows of people holding up lights. You stand at the front with Juno beside
+               you, microphone up. The crowd roars. The joke is that the show still has not
+               learned your name.
+    Sound:     The crowd cheering.
+
+        JUNO:
+          "The late entry is staying! Somebody paint a name on that car!"
+
+  SHOT 2   0:04  (4.6 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Over the shoulder.
+    Picture:   The noise drops away. Bay 6, over your shoulder, lit cold cyan. Vega is no longer
+               celebrating.
+    Sound:     An engine idling.
+
+        VEGA:
+          "You need to hear this. Sable's old radio just switched itself on."
+
+  SHOT 3   0:09  (7.6 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Circling a parked car.
+    Picture:   Your car alone in the garage, the camera circling it slowly. Nobody is in the
+               picture. A voice nobody recognises comes over the radio, with the words UNKNOWN
+               SIGNAL across the top. It is a warning about how Vane buys people. (Everything
+               later points to Sable, though nobody ever says it outright.)
+    On screen: Large words: "UNKNOWN SIGNAL".
+    Sound:     An engine idling. A deep title hit.
+
+        UNKNOWN (over the radio):
+          "If you can hear this, listen. They will offer you an easy win. Do not take it."
+
+  SHOT 4   0:16  (3.9 seconds)
+    Place:     Harbor Nine, on the road.
+    Camera:    Following from behind and to one side; cut to: low angle from knee height,
+               looking up.
+    Picture:   A preview of the next episode. Harbor Nine at speed, from behind Kestrel's red
+               Goliath as it hunts along the port road. Cut to Kestrel standing square to the
+               camera, arms folded, in front of the Goliath's lights. The threat is stated
+               flatly, like a price.
+    On screen: Large words: "NEXT TIME".
+    Sound:     Engines at speed. A deep title hit.
+
+        KESTREL (voice-over, then on camera):
+          "Nobody told me to hit you. They paid me to."
+
+================================================================================================
+7. EPISODE 2: HARD CONTACT
+================================================================================================
+
+Shown on the season screen: "Somebody is paying Kestrel to put you in a wall."
+
+------------------------------------------------------------------------------------------------
+EPISODE 2 OPENING
+------------------------------------------------------------------------------------------------
+When it plays: the first time you enter the episode.
+Track: Desert Run.  Shots: 5.  Running time: 0:22.
+
+  SHOT 1   0:00  (6.9 seconds)
+    Place:     Desert Run, on the road; then Bay 6, the team garage.
+    Camera:    Fixed at the roadside, very low; cut to: low angle from knee height, looking up;
+               cut to: close-up.
+    Picture:   A recap in three cuts. The desert at dusk, low at the roadside: Sable's car far
+               off, coming toward us, a replay of the last moments before the blast. Cut to you
+               in Bay 6, shot from below, helmet on. Cut to Vega's face, close, against the
+               magenta strip light. Leader, stranger, radio: one picture for each part of the
+               sentence.
+    On screen: Large words: "PREVIOUSLY".
+    Sound:     Engines at speed. A deep title hit.
+
+        JUNO (voice-over):
+          "Previously, on Overdrive Live. A leader vanished, a stranger took the seat, and a
+          dead radio started talking."
+
+  SHOT 2   0:06  (4.3 seconds)
+    Place:     Desert Run, on the road.
+    Camera:    Following from behind and to one side; cut to: fixed at the roadside, very low.
+    Picture:   Desert Run under a red and violet sky. We chase the Goliath along a cyan and
+               magenta road, then cut to the roadside to watch it come at us out of the bend.
+               The episode title sits top left. The car is the title: it is the hard contact.
+    On screen: Title card: "Episode 2: Hard Contact".
+    Sound:     Engines at speed. A deep title hit.
+
+        JUNO (voice-over):
+          "Tonight: hot sand, long bends, and the hardest bumper in racing."
+
+  SHOT 3   0:11  (6.3 seconds)
+    Place:     The control room.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The control room. Vane stands in front of the screens with Kestrel at their side,
+               arms folded. Vane explains the job as if ordering lunch. This confirms what the
+               last episode teased: the hits are paid for, and they are paid for by the show.
+    On screen: Name plate: "Vane: The producer. Runs the show".
+    Sound:     A short whoosh as the name appears.
+
+        VANE:
+          "The audience likes the new driver. So I want the new driver in a wall. On camera."
+
+  SHOT 4   0:17  (2.3 seconds)
+    Place:     The control room.
+    Camera:    Over the shoulder.
+    Picture:   Over Vane's shoulder, onto Kestrel, half in shadow, amber stripes glowing. One
+               short question, and it changes everything: there was a last time.
+    On screen: Name plate: "Kestrel: Leaves dents".
+    Sound:     A short whoosh as the name appears.
+
+        KESTREL:
+          "Same price as last time?"
+
+  SHOT 5   0:19  (2.0 seconds)
+    Place:     The control room.
+    Camera:    Over the shoulder.
+    Picture:   The reverse, over Kestrel's shoulder, onto Vane, whose black glasses give nothing
+               back. Vane agrees without blinking. We now know Kestrel was hired against Sable.
+
+        VANE:
+          "Same as last time."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 2-1: DUSK SHIFT
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Desert Run.  Shots: 2.  Running time: 0:10.
+
+  SHOT 1   0:00  (4.3 seconds)
+    Place:     Desert Run, on the road.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   Kestrel on the desert road, shot from below against a purple sky, with the
+               Goliath behind and boulders and billboards beyond. Kestrel is almost friendly
+               about it.
+    Sound:     An engine idling.
+
+        KESTREL:
+          "Nothing personal, rookie. There's a bonus with your name on it."
+
+  SHOT 2   0:04  (5.9 seconds)
+    Place:     Desert Run, on the road.
+    Camera:    Alongside, low.
+    Picture:   At speed, side-on. Your white car leads across the frame with Kestrel's Goliath
+               looming just behind, against dark rocks and cyan rails. Vega is on the radio with
+               advice that is also the plan for the race.
+    Sound:     Engines at speed.
+
+        VEGA (over the radio):
+          "Kestrel is coming for you. Don't fight in the bends. Get in front and stay there."
+
+  >> EVENT 2-1: DUSK SHIFT
+    Type:      Race, Desert Run, 2 laps.
+    Rules:     Six cars. First place earns 3 stars, second 2, third 1.
+
+    Briefing:
+      VEGA: "The desert is all long bends. Whoever keeps their speed through them wins."
+      KESTREL: "Or whoever is left."
+    Results, if you earn a star:
+      JUNO: "Clean, quick, and still in one piece. Kestrel looks disappointed."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 2-2: LAST CALL
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Harbor Nine.  Shots: 3.  Running time: 0:17.
+
+  SHOT 1   0:00  (6.9 seconds)
+    Place:     The Overdrive Live studio; then Harbor Nine, on the road.
+    Camera:    Medium shot, slowly pushing in; cut to: fixed at the roadside, very low.
+    Picture:   Juno at the desk reads out the knockout rule, making it plain whose idea it was.
+               Cut to the port at night, low by the road: Halo's orange car coming toward us,
+               last in line.
+    Sound:     Engines at speed.
+
+        JUNO:
+          "New rule, straight from the producer. When the clock hits zero, whoever is last is
+          out of the show."
+
+  SHOT 2   0:06  (3.0 seconds)
+    Place:     Harbor Nine, on the road.
+    Camera:    Fixed at the roadside, very low.
+    Picture:   Silence. The camera stays put as Halo's car approaches, then the explosion: fire
+               over the wet road, wreckage tumbling, slow motion, the words LAST CAR OUT. It
+               shows the rule in one picture. (Halo is fine. Knocked-out drivers come back for
+               the next event.)
+    On screen: Large words: "LAST CAR OUT".
+    Sound:     A heavy explosion. Engines at speed. A deep title hit. No dialogue.
+
+  SHOT 3   0:09  (7.3 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Over the shoulder.
+    Picture:   Bay 6, over your shoulder. Vega has been tracking the mystery signal and has the
+               best clue so far: whoever it is, they are inside the travelling show with
+               everybody else.
+    Sound:     An engine idling.
+
+        VEGA:
+          "That voice on Sable's radio? I traced it. The signal moves when we move. Somebody is
+          travelling with the show."
+
+  >> EVENT 2-2: LAST CALL
+    Type:      Knockout, Harbor Nine.
+    Rules:     Six cars. Whoever is last is cut after 35 seconds, then every 20 seconds after
+               that. The last car running earns 3 stars, second place 2, third 1.
+
+    Briefing:
+      JUNO: "Back at the port, with new rules. When the clock hits zero, whoever is last goes
+        home. Then it starts again."
+      VEGA: "You start at the back. You have thirty-five seconds to fix that."
+    Results, if you earn a star:
+      PRISM: "You were never last when it mattered. I checked the data."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 2-3: GRUDGE MATCH
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Reactor Loop.  Shots: 3.  Running time: 0:14.
+
+  SHOT 1   0:00  (6.6 seconds)
+    Place:     Reactor Loop, on the road.
+    Camera:    Over the shoulder.
+    Picture:   Reactor Loop, half a mile underground, under orange arches of light. Over your
+               shoulder, Kestrel faces you with folded arms and tells the truth for the first
+               time. Kestrel took money to hit Sable, but somebody else got there first.
+    Sound:     An engine idling.
+
+        KESTREL:
+          "I was paid to hit Sable in that final. I never got there. The car blew up first."
+
+  SHOT 2   0:06  (2.3 seconds)
+    Place:     Reactor Loop, on the road.
+    Camera:    Two people face to face, side on.
+    Picture:   Kestrel and Vega stand face to face by your car, the tunnel glowing behind them.
+               Vega pushes for a name. Kestrel lets the question hang.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Paid by who? Kestrel. Who?"
+
+  SHOT 3   0:08  (4.9 seconds)
+    Place:     Reactor Loop, on the road.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   Kestrel alone, from below, against black rock and curling orange light. The terms
+               are set: win the duel and get the evidence. It is the first crack in Vane's hold
+               over the drivers.
+    Sound:     An engine idling.
+
+        KESTREL:
+          "I don't give things away. Beat me, and I'll hand you the envelope."
+
+  >> EVENT 2-3: GRUDGE MATCH  (MAIN EVENT)
+    Type:      Duel against Kestrel, Reactor Loop, 2 laps.
+    Rules:     One against one. Win for 3 stars. There is nothing for second.
+    Opens:     With at least 3 stars from the episode's first two events.
+    Prize:     The Goliath, to keep.
+
+    Briefing:
+      KESTREL: "Just us, half a mile underground. Nowhere to hide."
+      JUNO: "One car against one car. Only the winner gets paid."
+    Results, if you earn a star:
+      KESTREL: "Fair. Take the envelope. Take the Goliath too, I have three more."
+
+------------------------------------------------------------------------------------------------
+EPISODE 2 CLOSING SCENE
+------------------------------------------------------------------------------------------------
+When it plays: after you win a star in the main event for the first time.
+Track: Reactor Loop.  Shots: 4.  Running time: 0:19.
+
+  SHOT 1   0:00  (4.9 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Over the shoulder.
+    Picture:   Bay 6, over your shoulder. Kestrel keeps the bargain and hands over the pay
+               records. Arms still folded, but now on your side of the garage.
+    Sound:     An engine idling.
+
+        KESTREL:
+          "You earned it. Every payment, every race. All signed by the same person."
+
+  SHOT 2   0:04  (4.2 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Close-up.
+    Picture:   Close on Vega, the red Goliath behind, as it falls into place. Vane is named for
+               the first time to you, and you understand the size of the problem: the enemy owns
+               the cameras.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Vane. The producer. The one who decides what everybody sees."
+
+  SHOT 3   0:09  (5.5 seconds)
+    Place:     The control room.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   The control room from below: Vane towers under the red CONTROL sign. Vane knows
+               there is a leak, and responds by moving the show to more dangerous places.
+
+        VANE:
+          "Somebody has been talking. Pack up the show. Take it somewhere with longer drops."
+
+  SHOT 4   0:14  (3.9 seconds)
+    Place:     Reactor Loop, on the road; then Bay 6, the team garage.
+    Camera:    Driving ahead of the cars, looking back at them; cut to: close-up.
+    Picture:   Next time. Prism's blue Retura-E comes head-on through the reactor tunnel, cyan
+               lights in an orange haze. Cut to Prism in close-up in the garage, glasses
+               glowing. It is the reveal that opens the next chapter: the explosion was an
+               order.
+    On screen: Large words: "NEXT TIME".
+    Sound:     Engines at speed. A deep title hit.
+
+        PRISM (voice-over, then on camera):
+          "Sable's car did not fail. It was told to explode."
+
+================================================================================================
+8. EPISODE 3: ON LOCATION
+================================================================================================
+
+Shown on the season screen: "Glass gardens, open sky, polar ice. Somewhere out there is the
+proof."
+
+------------------------------------------------------------------------------------------------
+EPISODE 3 OPENING
+------------------------------------------------------------------------------------------------
+When it plays: the first time you enter the episode.
+Track: Glasshouse.  Shots: 5.  Running time: 0:24.
+
+  SHOT 1   0:00  (5.9 seconds)
+    Place:     The control room; then Glasshouse, on the road.
+    Camera:    Over the shoulder; cut to: driving ahead of the cars, looking back at them; cut
+               to: low angle from knee height, looking up.
+    Picture:   The recap. Kestrel over Vane's shoulder in the control room. Cut to Kestrel's
+               Goliath filling the road with your car behind it, now in the green and violet
+               light of the Glasshouse. Cut to Vane from below. The three pictures follow the
+               money upward.
+    On screen: Large words: "PREVIOUSLY".
+    Sound:     Engines at speed. A deep title hit.
+
+        JUNO (voice-over):
+          "Previously. Kestrel was paid to wreck a rival, and the money led all the way
+          upstairs."
+
+  SHOT 2   0:05  (5.3 seconds)
+    Place:     Glasshouse, on the road.
+    Camera:    Slow glide along an empty road.
+    Picture:   The Glasshouse: a glide along an empty road through glowing gardens, past giant
+               mushrooms and round trees, under huge domes of glass and light. The title fades
+               in. After the port and the tunnel it feels like another planet.
+    On screen: Title card: "Episode 3: On Location".
+    Sound:     A deep title hit.
+
+        JUNO (voice-over):
+          "This week we leave the city behind. Gardens, clouds, and ice. Bring a coat."
+
+  SHOT 3   0:11  (7.4 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Close-up.
+    Picture:   Close on Prism in the garage, blue suit, cyan glasses, speaking precisely and
+               without drama. This is the central fact of the plot: the command that destroyed
+               Sable's car came from inside the show's own control room.
+    On screen: Name plate: "Prism: Records everything".
+    Sound:     An engine idling. A short whoosh as the name appears.
+
+        PRISM:
+          "I record everything. One year ago, somebody sent a command to Sable's car. It came
+          from our own control room."
+
+  SHOT 4   0:18  (2.0 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Over the shoulder.
+    Picture:   Over Prism's shoulder, onto Vega, who asks the only question that matters.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Can you prove it?"
+
+  SHOT 5   0:20  (3.7 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Over the shoulder.
+    Picture:   The reverse, over Vega's shoulder, onto Prism, small in the frame. The proof
+               existed until hours ago. Vane is moving too.
+    Sound:     An engine idling.
+
+        PRISM:
+          "I could, until this morning. Somebody took my files."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 3-1: HOTHOUSE
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Glasshouse.  Shots: 2.  Running time: 0:13.
+
+  SHOT 1   0:00  (7.9 seconds)
+    Place:     Glasshouse, on the road.
+    Camera:    Close-up.
+    Picture:   Prism close up in the gardens, domes and purple trees behind. The files are
+               within reach. Prism needs a distraction, and that is you.
+    Sound:     An engine idling.
+
+        PRISM:
+          "My files are on the timing computer, at the end of this garden. I need two minutes,
+          and nobody looking at me."
+
+  SHOT 2   0:07  (5.3 seconds)
+    Place:     The Overdrive Live studio; then Glasshouse, on the road.
+    Camera:    Medium shot, slowly pushing in; cut to: circling a parked car.
+    Picture:   Juno at the desk calls for every camera to follow your car. Cut to your white car
+               parked on the garden road, the camera sliding round it. Juno's repeated 'every
+               single one' suggests the host may know exactly what they are doing: if all the
+               cameras are on you, none are on Prism.
+
+        JUNO:
+          "Hot lap in the Glasshouse! Every camera on the car, please. Every single one."
+
+  >> EVENT 3-1: HOTHOUSE
+    Type:      Hot Lap, Glasshouse, 2 laps.
+    Rules:     You alone against the clock. Best lap counts, with a target time for each star.
+
+    Briefing:
+      PRISM: "I hold the lap record in these gardens. Please break it. Loudly, and in front of
+        everybody."
+    Results, if you earn a star:
+      PRISM: "Two minutes exactly. I have most of my files back, and you have my record."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 3-2: LIGHTS OUT
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Skybridge.  Shots: 3.  Running time: 0:12.
+
+  SHOT 1   0:00  (6.3 seconds)
+    Place:     The control room.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The control room. Vane knows Prism has been in the system and answers with a
+               threat about where the next race is held.
+
+        VANE:
+          "Prism has been in the computer. Fine. Up here, there is a very long way to fall."
+
+  SHOT 2   0:06  (3.0 seconds)
+    Place:     Skybridge, on the road.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   Skybridge at sunset, high above pink cloud. Halo stands against the towers,
+               orange suit, magenta visor, arms loose. The quietest driver chooses this moment
+               to speak, and does it to warn you. Halo is now an ally.
+    On screen: Name plate: "Halo: Few words".
+    Sound:     An engine idling. A short whoosh as the name appears.
+
+        HALO:
+          "They wired the bridge. Don't be last."
+
+  SHOT 3   0:09  (3.0 seconds)
+    Place:     Skybridge, on the road.
+    Camera:    Following from behind and to one side.
+    Picture:   From behind Halo's orange car on the bridge, a magenta arch ahead. Then the
+               blast, so close that fire fills the entire screen and turns the picture gold,
+               with wreckage crossing in slow motion. The words LIGHTS OUT. Halo's warning was
+               true.
+    On screen: Large words: "LIGHTS OUT".
+    Sound:     A heavy explosion. Engines at speed. A deep title hit. No dialogue.
+
+  >> EVENT 3-2: LIGHTS OUT
+    Type:      Knockout, Skybridge.
+    Rules:     Six cars. Whoever is last is cut after 35 seconds, then every 20 seconds after
+               that. The last car running earns 3 stars, second place 2, third 1.
+
+    Briefing:
+      JUNO: "Six cars start above the clouds. One leaves every twenty seconds. By road, we
+        hope."
+      HALO: "Don't look down."
+    Results, if you earn a star:
+      JUNO: "I have been told to stop asking what is under the clouds."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 3-3: COLD FRONT
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Polar Array.  Shots: 3.  Running time: 0:15.
+
+  SHOT 1   0:00  (5.5 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Slow glide along an empty road.
+    Picture:   Polar Array: snowfields, domes and ring-shaped aerials under a green aurora. The
+               camera glides along the empty road, and an explosion bursts through the ice
+               ahead. Juno catches their own concern and turns it back into showmanship.
+    Sound:     A heavy explosion.
+
+        JUNO (voice-over):
+          "Forty below, and the ice is already cracking. Drivers, please be careful. Actually,
+          don't."
+
+  SHOT 2   0:05  (4.9 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Over the shoulder.
+    Picture:   Over your shoulder in the snow. Onyx, arms crossed, purple against the blue. The
+               champion is angry, and hurt, and has no idea the accusation is true.
+    Sound:     An engine idling.
+
+        ONYX:
+          "You've been telling people my titles were bought. Say it to my face."
+
+  SHOT 3   0:10  (4.6 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Two people face to face, side on.
+    Picture:   You and Vega by your car under the aurora. Vega has read Onyx's face. The
+               champion is not in on it, and that turns Onyx from an enemy into one more victim.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Onyx doesn't know. All these years, and nobody ever told the champion."
+
+  >> EVENT 3-3: COLD FRONT  (MAIN EVENT)
+    Type:      Race, Polar Array, 3 laps.
+    Rules:     Six cars. First place earns 3 stars, second 2, third 1.
+    Opens:     With at least 3 stars from the episode's first two events.
+    Prize:     The Quinque, to keep.
+
+    Briefing:
+      ONYX: "You've had your fun with the others. Ice is different. Stay out of my mirrors."
+      VEGA: "Onyx has never bothered to talk to me. You're worrying somebody."
+    Results, if you earn a star:
+      JUNO: "Half the season gone and the standings are a mess. We love it."
+
+------------------------------------------------------------------------------------------------
+EPISODE 3 CLOSING SCENE
+------------------------------------------------------------------------------------------------
+When it plays: after you win a star in the main event for the first time.
+Track: Polar Array.  Shots: 5.  Running time: 0:20.
+
+  SHOT 1   0:00  (6.6 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Close-up.
+    Picture:   Prism on the ice, close, glasses bright. The files are recovered, and hold two
+               facts. One was expected. The other was not: there was nobody in the car.
+    Sound:     An engine idling.
+
+        PRISM:
+          "I have the files. The car was blown up by remote control. And the driver's seat was
+          empty."
+
+  SHOT 2   0:06  (4.1 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Backing away as somebody walks toward it.
+    Picture:   A figure walks out of the dark along the snow road toward the camera: long silver
+               hair, grey race suit, long grey coat. The name plate reads SABLE. The driver
+               everybody mourned is alive, and sums up the whole escape in two words. This is
+               the midpoint of the story.
+    On screen: Name plate: "Sable: Had your seat".
+    Sound:     A short whoosh as the name appears.
+
+        SABLE:
+          "I jumped out one corner before. It hurt."
+
+  SHOT 3   0:10  (3.9 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Two people face to face, side on.
+    Picture:   Vega and Sable face to face beside your car. Vega is overjoyed and furious in the
+               same breath.
+    Sound:     An engine idling.
+
+        VEGA:
+          "You let me think you were dead. For a year!"
+
+  SHOT 4   0:14  (2.9 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Over the shoulder.
+    Picture:   Over Vega's shoulder, onto Sable. The reason for the silence: staying dead was
+               the only way to keep Vega safe. It also answers, without saying so, who has been
+               calling on the old radio.
+    Sound:     An engine idling.
+
+        SABLE:
+          "They were watching you. They still are."
+
+  SHOT 5   0:17  (2.6 seconds)
+    Place:     Polar Array, on the road; then The control room.
+    Camera:    Low angle from knee height, looking up; cut to: low angle from knee height,
+               looking up.
+    Picture:   Next time. Onyx from below, purple under the aurora, arms folded, but the voice
+               has lost its edge. Cut to Vane, from the same low angle, saying nothing. The
+               question carries across the cut, straight to the person who can answer it.
+    On screen: Large words: "NEXT TIME".
+    Sound:     An engine idling. A deep title hit.
+
+        ONYX:
+          "Did I win any of them?"
+
+================================================================================================
+9. EPISODE 4: HOUSE RULES
+================================================================================================
+
+Shown on the season screen: "Vane would like the champion to stay champion."
+
+------------------------------------------------------------------------------------------------
+EPISODE 4 OPENING
+------------------------------------------------------------------------------------------------
+When it plays: the first time you enter the episode.
+Track: Reactor Loop.  Shots: 5.  Running time: 0:29.
+
+  SHOT 1   0:00  (6.2 seconds)
+    Place:     Reactor Loop, on the road; then The control room.
+    Camera:    Backing away as somebody walks toward it; cut to: low angle from knee height,
+               looking up; cut to: low angle from knee height, looking up.
+    Picture:   The recap, back in the orange light of the reactor. Sable walks toward the
+               camera. Cut to Onyx, arms folded, from below. Cut to Vane under the CONTROL sign.
+               Victim, champion, culprit.
+    On screen: Large words: "PREVIOUSLY".
+    Sound:     A deep title hit.
+
+        JUNO (voice-over):
+          "Previously. The explosion was planned, the champion was protected, and somebody we
+          buried walked back in."
+
+  SHOT 2   0:06  (4.6 seconds)
+    Place:     Reactor Loop, on the road.
+    Camera:    Sliding along parked cars on the starting grid.
+    Picture:   Along the starting grid in the tunnel: four parked cars facing us, Onyx, Prism,
+               Kestrel and Halo, lights on, as the camera slides past them. The title appears.
+               Juno is starting to put distance between themselves and the people who write the
+               cards.
+    On screen: Title card: "Episode 4: House Rules".
+    Sound:     An engine idling. A deep title hit.
+
+        JUNO (voice-over):
+          "New week, new rules. For the record, I did not write them."
+
+  SHOT 3   0:10  (10.2 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Close-up.
+    Picture:   Bay 6, close on Sable. The plan comes out at last. The champion's sixty seconds
+               are live and cannot be cut, and Sable had meant to use them to tell the truth.
+               That is why the car was destroyed.
+    On screen: Name plate: "Sable: Had your seat".
+    Sound:     An engine idling. A short whoosh as the name appears.
+
+        SABLE:
+          "The champion gets sixty seconds on air. Live. Nobody can cut it. I was going to use
+          mine to tell everyone."
+
+  SHOT 4   0:21  (2.0 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Over the shoulder.
+    Picture:   Over Sable's shoulder, onto Vega, who needs to hear it said.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Tell them what?"
+
+  SHOT 5   0:23  (6.2 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Wide, everybody in a row.
+    Picture:   The three of you in a row in front of your car: you, Sable, and Vega. The mission
+               for the rest of the season is set: win the final, take the sixty seconds, and
+               pass Sable the microphone.
+    Sound:     An engine idling.
+
+        SABLE:
+          "That Vane picks the winner. So win the final, and hand me the microphone."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 4-1: PRIME TIME
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Reactor Loop.  Shots: 2.  Running time: 0:11.
+
+  SHOT 1   0:00  (5.0 seconds)
+    Place:     The control room.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   Vane in the control room, calmly tilting the field. 'Those two' are you and Vega.
+
+        VANE:
+          "Give everybody a new engine this morning. Everybody except those two."
+
+  SHOT 2   0:04  (5.6 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Two people face to face, side on.
+    Picture:   Bay 6, you and Vega face to face. The cheating is now open, and Vega decides it
+               does not matter.
+    Sound:     An engine idling.
+
+        VEGA:
+          "We're down on power, and Vane is watching every move. Fine. So we out-drive them."
+
+  >> EVENT 4-1: PRIME TIME
+    Type:      Race, Reactor Loop, 3 laps.
+    Rules:     Six cars. First place earns 3 stars, second 2, third 1.
+
+    Briefing:
+      VEGA: "Back down to the reactor. Everyone else got new engines this morning. We got a
+        memo."
+      JUNO: "I just read the cards they hand me. Drive well."
+    Results, if you earn a star:
+      VEGA: "New engines, same result. I kept the memo."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 4-2: PROOF
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Desert Run.  Shots: 2.  Running time: 0:13.
+
+  SHOT 1   0:00  (7.3 seconds)
+    Place:     Desert Run, on the road.
+    Camera:    Over the shoulder.
+    Picture:   Desert Run at red dusk, over your shoulder. Prism, dwarfed by your helmet,
+               explains the trap: Vane is watching for any sign that Prism is on your side. The
+               duel must be real, and Prism means it to be.
+    Sound:     An engine idling.
+
+        PRISM:
+          "Vane wants me to slow you down, and Vane is watching. So race me properly. It has to
+          look real."
+
+  SHOT 2   0:07  (5.9 seconds)
+    Place:     The Overdrive Live studio.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   Juno at the desk slips up on live television, corrects it badly, and carries on
+               smiling. The host knows. The audience may be starting to.
+
+        JUNO:
+          "Whoever wins this drives home with the secret. The win. I meant to say the win."
+
+  >> EVENT 4-2: PROOF
+    Type:      Duel against Prism, Desert Run, 2 laps.
+    Rules:     One against one. Win for 3 stars. There is nothing for second.
+
+    Briefing:
+      PRISM: "I was asked to slow you down. I said I would rather race you."
+      PRISM: "Beat me, and the files are yours."
+    Results, if you earn a star:
+      PRISM: "Every command, every date, and Vane's name on all of it. Now you know what I
+        know."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 4-3: SUDDEN DEATH
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Glasshouse.  Shots: 3.  Running time: 0:13.
+
+  SHOT 1   0:00  (3.3 seconds)
+    Place:     The control room.
+    Camera:    Over the shoulder.
+    Picture:   The control room, over Vane's shoulder. Onyx has come to ask in person. Purple
+               against the red dark, arms folded as if holding something in.
+
+        ONYX:
+          "Four titles. Did I win any of them?"
+
+  SHOT 2   0:03  (3.3 seconds)
+    Place:     The control room.
+    Camera:    Over the shoulder.
+    Picture:   The reverse, over Onyx's shoulder, onto Vane. It is a confession without an
+               apology.
+
+        VANE:
+          "I made you a star. Stars don't ask."
+
+  SHOT 3   0:06  (6.0 seconds)
+    Place:     Glasshouse, on the road.
+    Camera:    Backing away as somebody walks toward it.
+    Picture:   Onyx walks toward the camera through the Glasshouse, with their own purple car
+               and Prism's blue one parked on either side. The champion has broken with the
+               show, and offers you the one thing nobody has had: a fair race.
+    Sound:     An engine idling.
+
+        ONYX:
+          "No more orders. Tonight every car out there gets a fair race. Even yours."
+
+  >> EVENT 4-3: SUDDEN DEATH  (MAIN EVENT)
+    Type:      Knockout, Glasshouse.
+    Rules:     Six cars. Whoever is last is cut after 35 seconds, then every 20 seconds after
+               that. The last car running earns 3 stars, second place 2, third 1.
+    Opens:     With at least 3 stars from the episode's first two events.
+
+    Briefing:
+      ONYX: "I never asked them for help."
+      JUNO: "It is warm in the gardens tonight, and not from the lamps. Last car out, every
+        twenty seconds, no second chances."
+    Results, if you earn a star:
+      ONYX: "I sacked my team this morning. From now on, whatever I win, I win."
+
+------------------------------------------------------------------------------------------------
+EPISODE 4 CLOSING SCENE
+------------------------------------------------------------------------------------------------
+When it plays: after you win a star in the main event for the first time.
+Track: Glasshouse.  Shots: 3.  Running time: 0:19.
+
+  SHOT 1   0:00  (7.1 seconds)
+    Place:     Glasshouse, on the road.
+    Camera:    Over the shoulder.
+    Picture:   The Glasshouse road, over your shoulder. Onyx speaks to you as an equal. What the
+               champion wants is no longer to win. It is for the result to be true.
+    Sound:     An engine idling.
+
+        ONYX:
+          "Four titles, and none of them real. Get to the final. Let me lose one honestly, or
+          win one."
+
+  SHOT 2   0:07  (7.3 seconds)
+    Place:     The Overdrive Live studio.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The studio, but the mood is different. Juno believes the broadcast is over and
+               drops the host's voice. Keeping the card is a small act, but it means Juno has
+               picked a side.
+
+        JUNO:
+          "Are we off air? Good. They handed me a card tonight that said Sable is dead. I kept
+          the card."
+
+  SHOT 3   0:14  (4.6 seconds)
+    Place:     The control room.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   Next time. Vane from below under the CONTROL sign. Having lost Kestrel, Prism,
+               Halo and Onyx, Vane goes for the person closest to you.
+    On screen: Large words: "NEXT TIME".
+    Sound:     A deep title hit.
+
+        VANE:
+          "There is one seat left in the final. Offer it to Vega."
+
+================================================================================================
+10. EPISODE 5: TWO SEATS
+================================================================================================
+
+Shown on the season screen: "One place in the final is left. Vega wants it too."
+
+------------------------------------------------------------------------------------------------
+EPISODE 5 OPENING
+------------------------------------------------------------------------------------------------
+When it plays: the first time you enter the episode.
+Track: Skybridge.  Shots: 5.  Running time: 0:24.
+
+  SHOT 1   0:00  (6.9 seconds)
+    Place:     Skybridge, on the road; then Bay 6, the team garage; then The control room.
+    Camera:    Low angle from knee height, looking up; cut to: close-up; cut to: low angle from
+               knee height, looking up.
+    Picture:   The recap. Onyx against the sunset towers of Skybridge. Cut to Prism close up in
+               the garage. Cut to Vane, alone in the red dark. Everybody in the pictures used to
+               work for Vane, one way or another.
+    On screen: Large words: "PREVIOUSLY".
+    Sound:     An engine idling. A deep title hit.
+
+        JUNO (voice-over):
+          "Previously. The champion found out the titles were fixed, Prism got the proof, and
+          Vane ran out of friends."
+
+  SHOT 2   0:06  (5.6 seconds)
+    Place:     Skybridge, on the road.
+    Camera:    Slow glide along an empty road.
+    Picture:   A glide along the empty Skybridge at sunset, arches and towers ahead, cloud far
+               below. The title appears. Juno sounds tired, and lets it show.
+    On screen: Title card: "Episode 5: Two Seats".
+    Sound:     A deep title hit.
+
+        JUNO (voice-over):
+          "One seat left in the final. Two teammates. Some nights I really hate this job."
+
+  SHOT 3   0:12  (6.3 seconds)
+    Place:     The control room.
+    Camera:    Over the shoulder.
+    Picture:   The control room, over Vega's shoulder, onto Vane. The offer: the seat in the
+               final, in return for silence about Sable.
+
+        VANE:
+          "Beat your friend, and the final is yours. All you have to do is forget about Sable."
+
+  SHOT 4   0:18  (2.3 seconds)
+    Place:     The control room.
+    Camera:    Over the shoulder.
+    Picture:   The reverse, over Vane's shoulder, onto Vega, green stripes glowing in the red
+               room.
+
+        VEGA:
+          "And if I say no?"
+
+  SHOT 5   0:21  (3.3 seconds)
+    Place:     The control room.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   Vane from below, close to smiling. The threat is an admission: Vane blew up
+               Sable's car, and will do it again. The scene ends without showing Vega's answer,
+               so we go into the episode not knowing.
+
+        VANE:
+          "Then I finish what I started last year."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 5-1: QUALIFYING
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Skybridge.  Shots: 2.  Running time: 0:13.
+
+  SHOT 1   0:00  (8.0 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Close-up.
+    Picture:   Bay 6, close on Sable, relaxed for once, telling an old racing story to steady
+               you.
+    Sound:     An engine idling.
+
+        SABLE:
+          "One lap gets you to the door of the final. I did it with a wheel hanging off. You'll
+          be fine."
+
+  SHOT 2   0:08  (5.3 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Over the shoulder.
+    Picture:   Over your shoulder, onto Vega, who almost confesses and then backs away. After
+               the last scene, we know what it is about, and it looks bad.
+    Sound:     An engine idling.
+
+        VEGA:
+          "There's something I have to tell you. It can wait until after the lap."
+
+  >> EVENT 5-1: QUALIFYING
+    Type:      Hot Lap, Skybridge, 2 laps.
+    Rules:     You alone against the clock. Best lap counts, with a target time for each star.
+
+    Briefing:
+      JUNO: "One clear lap above the clouds. Set a time, or watch the final at home."
+    Results, if you earn a star:
+      HALO: "Good lap."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 5-2: THINNING THE FIELD
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Polar Array.  Shots: 3.  Running time: 0:11.
+
+  SHOT 1   0:00  (5.9 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Backing away as somebody walks toward it.
+    Picture:   Kestrel and Halo walk toward the camera across the ice, side by side, with their
+               red and orange cars behind them. The two of them have spent the night digging up
+               explosives. Former hired muscle is now a bomb squad.
+    Sound:     An engine idling.
+
+        KESTREL:
+          "Somebody put charges under the ice. Halo and I dug up six of them last night."
+
+  SHOT 2   0:05  (2.0 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Close-up.
+    Picture:   Close on Halo, magenta visor filling the top of the frame. Three words, delivered
+               flat.
+    Sound:     An engine idling.
+
+        HALO:
+          "There were seven."
+
+  SHOT 3   0:07  (3.0 seconds)
+    Place:     Polar Array, on the road.
+    Camera:    Slow glide along an empty road.
+    Picture:   A quiet glide past the snow domes. A beat of nothing. Then the seventh charge
+               goes off beside the road: orange fire against blue snow, debris in slow motion,
+               one word on screen. SEVEN. The best joke in the season, and a reminder that the
+               danger is real.
+    On screen: Large words: "SEVEN".
+    Sound:     A heavy explosion. A deep title hit. No dialogue.
+
+  >> EVENT 5-2: THINNING THE FIELD
+    Type:      Knockout, Polar Array.
+    Rules:     Six cars. Whoever is last is cut after 35 seconds, then every 20 seconds after
+               that. The last car running earns 3 stars, second place 2, third 1.
+
+    Briefing:
+      KESTREL: "No hard feelings about earlier. Some hard contact, maybe. It's slippery out."
+    Results, if you earn a star:
+      KESTREL: "If I can't be in the final, I'd rather it was you."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 5-3: FRIENDLY FIRE
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Overdrive Oval.  Shots: 3.  Running time: 0:18.
+
+  SHOT 1   0:00  (6.6 seconds)
+    Place:     Overdrive Oval, on the road.
+    Camera:    Over the shoulder.
+    Picture:   The Overdrive Oval at night, grandstands and floodlights curving away. Over your
+               shoulder, Vega finally says it: the offer was accepted, as a trick, to protect
+               Sable.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Vane offered me your place in the final. I said yes, so they would stop looking for
+          Sable."
+
+  SHOT 2   0:06  (5.9 seconds)
+    Place:     Overdrive Oval, on the road.
+    Camera:    Two people face to face, side on.
+    Picture:   You and Vega face to face, your white car and Vega's black and green one behind
+               you. Trust is mended, and then Vega raises the stakes. There will be no gift. You
+               will have to win it.
+    Sound:     An engine idling.
+
+        VEGA:
+          "But I'm not going to let you win. You'd never forgive me, and neither would I."
+
+  SHOT 3   0:12  (5.3 seconds)
+    Place:     Overdrive Oval, on the road.
+    Camera:    Sliding along parked cars on the starting grid.
+    Picture:   The two cars parked on the starting grid, the camera sliding between them, Vega's
+               green on one side and yours on the other. Juno treats it as the best thing they
+               have announced all year.
+    Sound:     An engine idling.
+
+        JUNO (voice-over):
+          "Two friends. One seat. Forty thousand people, and not one of them sitting down."
+
+  >> EVENT 5-3: FRIENDLY FIRE  (MAIN EVENT)
+    Type:      Duel against Vega, Overdrive Oval, 3 laps.
+    Rules:     One against one. Win for 3 stars. There is nothing for second.
+    Opens:     With at least 3 stars from the episode's first two events.
+
+    Briefing:
+      VEGA: "I got you this seat. I'm still going to try and take it back."
+      JUNO: "Winner meets Onyx. No draws."
+    Results, if you earn a star:
+      VEGA: "Go and win it. I'll be on your radio."
+
+------------------------------------------------------------------------------------------------
+EPISODE 5 CLOSING SCENE
+------------------------------------------------------------------------------------------------
+When it plays: after you win a star in the main event for the first time.
+Track: Overdrive Oval.  Shots: 3.  Running time: 0:18.
+
+  SHOT 1   0:00  (5.9 seconds)
+    Place:     The winners' stage.
+    Camera:    Two people face to face, side on.
+    Picture:   The winners' stage, golden light, the crowd's lights behind. Vega, beaten, is the
+               first to congratulate you, and quietly lays out where everybody will be on the
+               final night.
+    Sound:     The crowd cheering.
+
+        VEGA:
+          "Go and win it. I'll be on your radio, and Sable will be under the stage."
+
+  SHOT 2   0:05  (5.9 seconds)
+    Place:     The control room.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The control room. Vane has learned that Vega's 'yes' was a lie. No more subtlety:
+               every corner of the final track is to be mined.
+
+        VANE:
+          "Vega lied to me. They all did. Put a bomb under every corner of that ring."
+
+  SHOT 3   0:11  (5.9 seconds)
+    Place:     The Overdrive Live studio; then Overdrive Oval, on the road.
+    Camera:    Medium shot, slowly pushing in; cut to: following from behind and to one side;
+               cut to: backing away as somebody walks toward it.
+    Picture:   Next time. Juno at the desk, reading a trailer that is really a promise. Cut to a
+               dark car seen from behind, running along the stadium road. Cut to Sable walking
+               toward the camera along the track, coat moving, on the way back to the final.
+    On screen: Large words: "NEXT TIME".
+    Sound:     Engines at speed. A deep title hit.
+
+        JUNO:
+          "Next time. The last race. And, if I have anything to do with it, the truth."
+
+================================================================================================
+11. EPISODE 6: SEASON FINALE
+================================================================================================
+
+Shown on the season screen: "Win the title, and you get sixty seconds on air that nobody can
+cut."
+
+------------------------------------------------------------------------------------------------
+EPISODE 6 OPENING
+------------------------------------------------------------------------------------------------
+When it plays: the first time you enter the episode.
+Track: Orbital Ring.  Shots: 4.  Running time: 0:25.
+
+  SHOT 1   0:00  (5.9 seconds)
+    Place:     Orbital Ring, on the road; then Bay 6, the team garage.
+    Camera:    Wide, everybody in a row; cut to: two people face to face, side on; cut to: low
+               angle from knee height, looking up.
+    Picture:   The recap. All six drivers stand shoulder to shoulder on the Orbital Ring, arches
+               and solar panels behind: you, Vega, Onyx, Kestrel, Prism and Halo. Cut to you and
+               Vega in the garage. Cut to Kestrel from below against the black of space. The
+               team that Vane accidentally built.
+    On screen: Large words: "PREVIOUSLY".
+    Sound:     A deep title hit.
+
+        JUNO (voice-over):
+          "Previously. Five drivers who could not stand each other became a team. Nobody told
+          the producer."
+
+  SHOT 2   0:05  (4.3 seconds)
+    Place:     Orbital Ring, on the road; then The Overdrive Live studio.
+    Camera:    Slow glide along an empty road; cut to: medium shot, slowly pushing in.
+    Picture:   A glide through the ring's great glowing arches, with nothing but space beyond
+               the rails. The title appears. Cut to Juno at the desk, back to full volume for
+               the last night.
+    On screen: Title card: "Episode 6: Season Finale".
+    Sound:     A deep title hit.
+
+        JUNO (voice-over, then on camera):
+          "Live from orbit! Tonight is the final night of Overdrive Live!"
+
+  SHOT 3   0:10  (5.9 seconds)
+    Place:     The control room.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The control room. Vane gives the order plainly, repeating the crime from the
+               first scene of the season. 'Same as last year' is as good as a signed confession.
+
+        VANE:
+          "If the new driver leads on the last lap, push the button. Same as last year."
+
+  SHOT 4   0:16  (9.3 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Wide, everybody in a row.
+    Picture:   Bay 6, the crew in a row: Prism, Kestrel, Sable, Halo and you. Sable gives out
+               the jobs, one each. Yours is the simplest and the hardest.
+
+        SABLE:
+          "Prism finds the bombs. Kestrel holds the door. Halo gets me to the stage. You just
+          have to win."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 6-1: ZERO HOUR
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Orbital Ring.  Shots: 2.  Running time: 0:12.
+
+  SHOT 1   0:00  (5.3 seconds)
+    Place:     Orbital Ring, on the road.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   Prism on the ring, seen from below, solar panels and stars behind. The bomb hunt
+               is happening during the race itself: each lap gives Prism another look at the
+               track.
+    Sound:     An engine idling.
+
+        PRISM:
+          "Every lap we drive, I find another bomb. Nine so far. Please keep moving."
+
+  SHOT 2   0:05  (6.9 seconds)
+    Place:     Orbital Ring, on the road.
+    Camera:    Following from behind and to one side.
+    Picture:   From behind your white car, running through the arches. Juno commentates on the
+               full field and all but tells the audience what the drivers are really doing.
+               Hiding the search inside a race is the trick.
+    Sound:     Engines at speed.
+
+        JUNO (voice-over):
+          "One full grid, one last time! Look at them go. You would almost think they were
+          looking for something."
+
+  >> EVENT 6-1: ZERO HOUR
+    Type:      Race, Orbital Ring, 3 laps.
+    Rules:     Six cars. First place earns 3 stars, second 2, third 1.
+
+    Briefing:
+      JUNO: "Final night, and we have run out of planet. Everyone races the ring once before the
+        title."
+    Results, if you earn a star:
+      JUNO: "And that is how you warm up a vacuum."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 6-2: CLOSING TIME
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Neon City.  Shots: 3.  Running time: 0:16.
+
+  SHOT 1   0:00  (5.9 seconds)
+    Place:     The Overdrive Live studio.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   Juno at the desk with a last-minute change from Vane. The surprise in their voice
+               is for show. The wariness is not.
+
+        JUNO:
+          "A surprise from our producer. Everybody back to Neon City, right now, for one more
+          knockout."
+
+  SHOT 2   0:05  (7.6 seconds)
+    Place:     Bay 6, the team garage.
+    Camera:    Close-up.
+    Picture:   Close on Vega in the garage. Vega sees the plan and turns it round. If the show
+               is watching Neon City, nobody is watching the control room.
+    Sound:     An engine idling.
+
+        VEGA:
+          "Vane is trying to split us up. Good. The off switch is in that control room. Keep the
+          cameras on you."
+
+  SHOT 3   0:13  (2.0 seconds)
+    Place:     The control room.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   The control room, from below, but it is not Vane under the sign. It is Halo,
+               orange in the red dark, in front of the wall of screens. Two words. The villain's
+               own room has been entered.
+
+        HALO:
+          "I'm in."
+
+  >> EVENT 6-2: CLOSING TIME
+    Type:      Knockout, Neon City.
+    Rules:     Six cars. Whoever is last is cut after 35 seconds, then every 20 seconds after
+               that. The last car running earns 3 stars, second place 2, third 1.
+
+    Briefing:
+      PRISM: "Neon City, where you were a late entry. My model says you win. It has been wrong
+        about you before."
+    Results, if you earn a star:
+      PRISM: "Updated the model."
+
+------------------------------------------------------------------------------------------------
+SCENE BEFORE EVENT 6-3: THE TITLE
+------------------------------------------------------------------------------------------------
+When it plays: before the briefing for this event.
+Track: Orbital Ring.  Shots: 3.  Running time: 0:19.
+
+  SHOT 1   0:00  (6.8 seconds)
+    Place:     Orbital Ring, on the road.
+    Camera:    Over the shoulder.
+    Picture:   The Orbital Ring, over your shoulder. Onyx proposes the terms. Whichever of you
+               wins, Sable speaks. For the first time the two finalists are on the same side.
+    Sound:     An engine idling.
+
+        ONYX:
+          "No orders. No fixed finish. Whoever wins hands Sable the microphone. Agreed?"
+
+  SHOT 2   0:06  (6.3 seconds)
+    Place:     Orbital Ring, on the road.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   You, alone, seen from knee height, framed by a great white arch. Vega is on the
+               radio. After a season of others being shot like heroes, this is your heroic shot.
+    Sound:     An engine idling.
+
+        VEGA (over the radio):
+          "This is it. Three laps. They stopped Sable right here. They are not going to stop
+          you."
+
+  SHOT 3   0:13  (6.3 seconds)
+    Place:     Orbital Ring, on the road.
+    Camera:    Sliding along parked cars on the starting grid; cut to: two parked cars, head-on.
+    Picture:   The grid, the two finalists' cars under the arches, the camera sliding along
+               them. Cut to both cars head-on, side by side, white and purple, lights on. Juno's
+               'this time, they stay on' is aimed at Vane.
+    Sound:     An engine idling.
+
+        JUNO (voice-over):
+          "For the title! The champion! The late entry! All cameras on, and this time, they stay
+          on!"
+
+  >> EVENT 6-3: THE TITLE  (MAIN EVENT)
+    Type:      Duel against Onyx, Orbital Ring, 3 laps.
+    Rules:     One against one. Win for 3 stars. There is nothing for second.
+    Opens:     With at least 3 stars from the episode's first two events.
+
+    Briefing:
+      VEGA: "No traffic, no weather, no ground. Just you and Onyx."
+      ONYX: "No team orders, no memo. Show me."
+    Results, if you earn a star:
+      ONYX: "You have sixty seconds, champion. Make them count."
+
+------------------------------------------------------------------------------------------------
+EPISODE 6 CLOSING SCENE
+------------------------------------------------------------------------------------------------
+When it plays: after you win a star in the main event for the first time. This is the end of the
+season.
+Track: Orbital Ring.  Shots: 11.  Running time: 0:51.
+
+  SHOT 1   0:00  (5.3 seconds)
+    Place:     Orbital Ring, on the road.
+    Camera:    Driving ahead of the cars, looking back at them; cut to: alongside, low.
+    Picture:   The last lap of the final. Head-on: your white car leads, Onyx's purple one
+               behind. Cut to the side view, your car filling the frame. It is built to match
+               the very first shots of the season, with you where Sable was. Juno says so out
+               loud.
+    Sound:     Engines at speed.
+
+        JUNO (voice-over):
+          "Last lap, and the late entry leads the champion! We have been here before!"
+
+  SHOT 2   0:05  (3.8 seconds)
+    Place:     The control room.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The control room. Vane gives the order and nothing happens. The calm finally
+               breaks.
+
+        VANE:
+          "Push the button. Push it! Why is nothing happening?"
+
+  SHOT 3   0:09  (4.9 seconds)
+    Place:     Orbital Ring, on the road.
+    Camera:    Close-up.
+    Picture:   Prism on the ring, close, adjusting nothing, worried about nothing. The bombs
+               have been dead for an hour.
+    Sound:     An engine idling.
+
+        PRISM:
+          "I switched it off an hour ago. I do like to be early."
+
+  SHOT 4   0:13  (3.6 seconds)
+    Place:     Orbital Ring, on the road.
+    Camera:    Fixed at the roadside, very low.
+    Picture:   The roadside camera, the same angle that watched Sable explode. This time the car
+               reaches us, and goes past, with Onyx chasing. The word CHAMPION. The shot that
+               opened the wound closes it.
+    On screen: Large words: "CHAMPION".
+    Sound:     Engines at speed. A deep title hit.
+
+        JUNO (voice-over):
+          "The late entry wins! There is a new champion!"
+
+  SHOT 5   0:17  (5.9 seconds)
+    Place:     The winners' stage.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The winners' stage, the crowd roaring. You stand at the front with Juno beside
+               you. The host has locked the door to protect the sixty seconds, and says it on
+               air.
+    Sound:     The crowd cheering.
+
+        JUNO:
+          "Champion, you have sixty seconds. Nobody can cut you off. I have locked the door
+          myself."
+
+  SHOT 6   0:23  (8.8 seconds)
+    Place:     The winners' stage.
+    Camera:    Backing away as somebody walks toward it; cut to: wide, everybody in a row.
+    Picture:   Sable walks out of the dark toward the camera, across the stage, in front of the
+               crowd. Cut to all six drivers standing together in front of the podium, under the
+               words OVERDRIVE LIVE. You have handed over the microphone, and the truth goes out
+               live.
+    Sound:     The crowd cheering.
+
+        SABLE:
+          "My name is Sable. One year ago, Vane blew up my car to fix a race. Here is the
+          proof."
+
+  SHOT 7   0:32  (3.1 seconds)
+    Place:     The control room.
+    Camera:    Low angle from knee height, looking up.
+    Picture:   The control room, Vane from below, under the red sign, ordering the one person
+               who could still stop it.
+
+        VANE:
+          "Cut the feed. Juno, cut the feed!"
+
+  SHOT 8   0:35  (2.0 seconds)
+    Place:     The Overdrive Live studio.
+    Camera:    Close-up.
+    Picture:   The closest shot of Juno in the whole story: face, red jacket, microphone, city
+               lights. One word. It is the shortest line in the script and the host's entire
+               journey.
+
+        JUNO:
+          "No."
+
+  SHOT 9   0:37  (6.9 seconds)
+    Place:     The winners' stage.
+    Camera:    Over the shoulder.
+    Picture:   On the stage, over your shoulder. Onyx, arms folded, has lost the title and got
+               back something better. A handshake in words.
+    Sound:     The crowd cheering.
+
+        ONYX:
+          "That was my first real race in four years. I lost, and I loved it. See you next
+          season."
+
+  SHOT 10   0:44  (4.1 seconds)
+    Place:     The winners' stage.
+    Camera:    Wide, everybody in a row.
+    Picture:   Everybody in one line on the stage: you, Juno, Vega, Sable, Onyx, Kestrel, Prism
+               and Halo, under the neon arch. Juno signs off. 'Under new management' tells us
+               Vane is out.
+    Sound:     The crowd cheering.
+
+        JUNO:
+          "From everybody at Overdrive Live, under new management, goodnight!"
+
+  SHOT 11   0:48  (3.0 seconds)
+    Place:     The control room.
+    Camera:    Medium shot, slowly pushing in.
+    Picture:   The control room again, but nobody is there. Just the wall of screens, still
+               running. The words SOMEBODY IS STILL WATCHING come up. No voice, no explanation.
+               End of season one.
+    On screen: Large words: "SOMEBODY IS STILL WATCHING".
+    Sound:     A deep title hit. No dialogue.
+
+================================================================================================
+12. LINES WHEN YOU DO NOT MAKE THE CUT
+================================================================================================
+
+Shown on the results screen when you finish without a star. The event can be tried again
+straight away.
+
+  Race: VEGA: "Top three or nothing. Drift for boost and spend it on the straights."
+  Hot lap: VEGA: "Not quick enough yet. Carry more speed into the corners and try again."
+  Knockout: VEGA: "Get out of last place early. Save boost for the end of the clock."
+  Duel: YOUR RIVAL: "Come back when you've found some more speed."
+
+================================================================================================
+13. THREADS TO FOLLOW
+================================================================================================
+
+- The roadside shot. The low camera that watches Sable's car explode in the first minute is used
+  again when you cross the line in the finale. Same angle, different ending.
+- The unnamed driver. "A car with no name on it", "somebody paint a name on that car", "somebody
+  find out how to spell the name". By the end your title is simply Champion.
+- Sixty seconds. First mentioned in episode 4, it is the reason for everything: the motive for
+  the attack, and the prize at the end.
+- Juno's cards. "I did not write them." "I just read the cards they hand me." "I kept the card."
+  Then: "No."
+- "Did I win any of them?" Onyx asks it at the end of episode 3 and again, to Vane's face, in
+  episode 4.
+- The team grows one per lesson: Vega from the start, Kestrel in episode 2, Prism, Halo and
+  Sable in episode 3, Onyx in episode 4, and Juno at the very end.
+- The last shot. Vane is gone, but the control room is not dark. Who is watching is left open
+  for a second season.
+
+================================================================================================
+END
+================================================================================================
