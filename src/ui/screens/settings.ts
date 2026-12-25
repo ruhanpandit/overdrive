@@ -1,3 +1,4 @@
+import { DAMAGE_LEVELS, DAMAGE_NAMES } from '../../data/tuning';
 import { STANDARD } from '../../input/gamepad';
 import { PAD_ACTIONS, PAD_LABELS, type DeviceKind, type PadAction, type PadMapping } from '../../input/types';
 import { h } from '../dom';
@@ -5,10 +6,11 @@ import { key, padGlyph } from '../glyphs';
 import type { Screen } from '../router';
 import type { GameApi } from './api';
 
-interface Row { id: string; label: string; text: () => string; step: (d: number) => void; level?: () => number }
+/** `level` (0 to 1) draws a slider with `ticks` steps. */
+export interface Row { id: string; label: string; text: () => string; step: (d: number) => void; level?: () => number; ticks?: number }
 
-function row(r: Row, changed: () => void): HTMLElement {
-  const value = h('b', { class: 'num' }), fill = h('i');
+export function row(r: Row, changed: () => void): HTMLElement {
+  const ticks = r.ticks ?? 10, value = h('b', { class: 'num' }), fill = h('i');
   const paint = () => { value.textContent = r.text(); if (r.level) fill.style.transform = `scaleX(${r.level()})`; };
   const el = h('button', { class: 'item row', type: 'button', 'data-nav': r.id, 'data-adjust': true }, h('span', {}, r.label), h('span', { class: 'value' }, r.level ? h('span', { class: 'bar' }, fill) : null, value));
   const go = (d: number) => { r.step(d); paint(); changed(); };
@@ -17,12 +19,17 @@ function row(r: Row, changed: () => void): HTMLElement {
     const bar = r.level && el.querySelector('.bar')!.getBoundingClientRect();
     // Mouse clicks on a slider set it directly. Anything else steps forward.
     if (bar && e.detail > 0 && e.clientX >= bar.left - 6 && e.clientX <= bar.right + 6) {
-      const target = Math.round(Math.min(1, Math.max(0, (e.clientX - bar.left) / bar.width)) * 10);
-      go(target - Math.round(r.level!() * 10));
+      const target = Math.round(Math.min(1, Math.max(0, (e.clientX - bar.left) / bar.width)) * ticks);
+      go(target - Math.round(r.level!() * ticks));
     } else go(1);
   });
   paint();
   return el;
+}
+
+export function damageRow(g: GameApi): Row {
+  const s = g.store.data.settings, n = DAMAGE_LEVELS.length;
+  return { id: 'damage', label: 'Damage', text: () => DAMAGE_NAMES[s.damage], step: (d) => { s.damage = DAMAGE_LEVELS[(DAMAGE_LEVELS.indexOf(s.damage) + d + n) % n]!; } };
 }
 
 export function settingsScreen(g: GameApi, leave: () => void): Screen {
@@ -39,6 +46,7 @@ export function settingsScreen(g: GameApi, leave: () => void): Screen {
     volume('master', 'Master volume'), volume('music', 'Music'), volume('effects', 'Effects'),
     cycle('quality', 'Quality', ['auto', 'low', 'medium', 'high'], { auto: 'Auto', low: 'Low', medium: 'Medium', high: 'High' }),
     cycle('units', 'Speed units', ['kmh', 'mph'], { kmh: 'km/h', mph: 'mph' }),
+    damageRow(g),
     toggle('shake', 'Camera shake'), toggle('vibration', 'Controller vibration'),
   ];
   return {

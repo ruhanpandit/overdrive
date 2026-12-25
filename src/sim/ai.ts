@@ -1,4 +1,4 @@
-import { AI, CAR, type CarParams, type Difficulty } from '../data/tuning';
+import { AI, CAR, cornerGrip, type CarParams, type Difficulty } from '../data/tuning';
 import type { Rng } from './rng';
 import type { CarInput, CarState } from './car';
 import type { Track } from './track';
@@ -48,17 +48,22 @@ export interface Driver {
   /** Current offset in metres, eased toward the wanted one. */
   offset: number;
   usesBoost: boolean;
+  /** Speed scale for a damaged car, so it does not enter corners it can no longer take. */
+  care: number;
   boosting: boolean;
 }
 
 export function createDriver(track: Track, p: CarParams, difficulty: Difficulty, rng: Rng, line: number): Driver {
   const pace = 1 + (rng() * 2 - 1) * AI.paceVariation;
-  const lat = p.latAccel * AI.cornerGrip[difficulty] * pace;
+  const lat = p.latAccel * cornerGrip(difficulty) * pace;
+  // The weakest rivals also hold back on the straights.
+  const lift = 0.85 + 0.15 * Math.min(1, difficulty / 25);
   return {
-    profile: speedProfile(track, lat, AI.planBrake, p.vTop * p.boostTopMul * 1.1),
+    profile: speedProfile(track, lat, AI.planBrake, lift < 1 ? p.vTop * lift : p.vTop * p.boostTopMul * 1.1),
     line: clamp(line, -AI.lineOffset, AI.lineOffset),
     offset: 0,
-    usesBoost: difficulty !== 'easy',
+    usesBoost: difficulty >= AI.boostFrom,
+    care: 1,
     boosting: false,
   };
 }
@@ -90,7 +95,7 @@ export function drive(
   want = clamp(want, -half, half);
   driver.offset += clamp(want - driver.offset, -7 * dt, 7 * dt);
 
-  const v = driver.profile[(c.i + 3) % n]!;
+  const v = driver.profile[(c.i + 3) % n]! * driver.care;
   out.steer = pursue(c, track, p, driver.offset);
   out.throttle = c.vf < v ? 1 : 0;
   out.brake = c.vf > v + 2 ? 1 : 0;

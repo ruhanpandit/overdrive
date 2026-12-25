@@ -54,16 +54,39 @@ export const RACE = {
   slopeGravity: 9.8 * 0.5,
 };
 
-export const CONTACT = { radius: 1.0, offset: 1.3, restitution: 0.2, maxDv: 6 };
+/** Hitbox sizes are in cars.ts. `passes` settles pile-ups where one push causes another overlap. */
+export const CONTACT = { restitution: 0.2, maxDv: 6, passes: 4 };
 
-export type Difficulty = 'easy' | 'normal' | 'hard';
+/** Rival strength, 0 to 100. */
+export type Difficulty = number;
+
+export type DamageLevel = 'off' | 'light' | 'realistic';
+export const DAMAGE_LEVELS: readonly DamageLevel[] = ['off', 'light', 'realistic'];
+export const DAMAGE_NAMES: Record<DamageLevel, string> = { off: 'Off', light: 'Light', realistic: 'Realistic' };
+/** Hits slower than `threshold` (m/s into the obstacle) do nothing. The rest are the most a wrecked car can lose. */
+export const DAMAGE: Record<DamageLevel, { threshold: number; perMetrePerSecond: number; speed: number; accel: number; grip: number; pull: number }> = {
+  off: { threshold: Infinity, perMetrePerSecond: 0, speed: 0, accel: 0, grip: 0, pull: 0 },
+  light: { threshold: 7, perMetrePerSecond: 1 / 110, speed: 0.1, accel: 0.15, grip: 0.1, pull: 0 },
+  realistic: { threshold: 4, perMetrePerSecond: 1 / 45, speed: 0.3, accel: 0.4, grip: 0.3, pull: 0.12 },
+};
+/** Each car in a crash takes this share of the closing speed. */
+export const CRASH_SHARE = 0.5;
+/** One crash lasts many steps. Only harder hits count again until this much speed per second has faded. */
+export const SHOCK_FADE = 40;
 
 export const AI = {
-  /** Fraction of latAccel used to plan corner speed. */
-  cornerGrip: { easy: 0.62, normal: 0.76, hard: 0.88 } as Record<Difficulty, number>,
+  /** Fraction of latAccel used to plan corner speed, at rival strength 0, 25, 50, 75 and 100. */
+  cornerGrip: [0.5, 0.62, 0.76, 0.88, 0.95],
+  /** Rivals weaker than this never boost. */
+  boostFrom: 30,
   paceVariation: 0.04,
   rubberBand: 0.04,
   planBrake: 20,
   lineOffset: 0.3,
   avoidDistance: 25,
 };
+
+export function cornerGrip(level: Difficulty): number {
+  const t = AI.cornerGrip, x = Math.min(100, Math.max(0, level)) / 25, i = Math.min(3, Math.floor(x));
+  return t[i]! + (t[i + 1]! - t[i]!) * (x - i);
+}

@@ -56,7 +56,8 @@ Numbers and code are in `PHYSICS.md`. What the player should feel:
 - **Boost:** hold to spend. A full meter lasts 3 seconds and lifts top speed by 18%.
 - **Walls:** glancing hits scrape and slow you a little. Head-on hits cost a lot. You never get stuck or leave the track.
 - **Reset:** puts you on the centreline, facing forward, at low speed. Triggers automatically after 3 s of being stationary with throttle held.
-- **Car contact:** cars push each other apart. Nobody spins out from a light touch.
+- **Car contact:** cars push each other apart. Nobody spins out from a light touch. Hitboxes match the visible models.
+- **Damage:** Off, Light or Realistic. Hard hits on walls and cars dent the bodywork and cost speed, acceleration and grip. Rivals take damage too. Time Trial has none.
 
 ### Cars
 Stats come from the `CARS` table in `PHYSICS.md`. Descriptions are new writing for this version.
@@ -77,9 +78,9 @@ Stats come from the `CARS` table in `PHYSICS.md`. Descriptions are new writing f
 - Going the wrong way for more than 1.5 s shows the warning.
 
 ### AI rivals
-Rivals drive with the same physics and the same input format as the player. Difficulty (Easy, Normal, Hard) is chosen on the track screen and changes corner speed. Each rival has a slightly different racing line and pace so they spread out. They steer around slower cars. Rubber-banding is limited to 4% of top speed either way.
+Rivals drive with the same physics and the same input format as the player. Rival strength (0 to 100) is chosen on the track screen and changes corner speed. Each rival has a slightly different racing line and pace so they spread out. They steer around slower cars. Rubber-banding is limited to 4% of top speed either way.
 
-**Target:** on Normal, someone competent wins about half the time by their third try.
+**Target:** at strength 50, someone competent wins about half the time by their third try.
 
 ## 6. Tracks
 

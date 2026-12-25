@@ -1,6 +1,6 @@
 import { CARS, type CarId } from '../data/cars';
 import { TRACKS, type TrackId } from '../data/tracks';
-import type { Difficulty } from '../data/tuning';
+import { DAMAGE_LEVELS, type DamageLevel, type Difficulty } from '../data/tuning';
 import { PAD_ACTIONS, type PadBinding, type PadMapping } from '../input/types';
 
 export const KEY = 'overdrive.v1';
@@ -9,6 +9,7 @@ export interface Settings {
   master: number; music: number; effects: number;
   quality: 'auto' | 'low' | 'medium' | 'high';
   shake: boolean; vibration: boolean; units: 'kmh' | 'mph';
+  damage: DamageLevel;
 }
 export interface Ghost { car: CarId; lap: number; /** x, z in 5 cm and yaw in mrad, delta-coded at 15 Hz. */ data: number[] }
 export interface TrackRecord { lap: number; car: CarId; ghost: Ghost | null }
@@ -22,14 +23,16 @@ export interface SaveData {
 
 export const defaults = (): SaveData => ({
   version: 1,
-  settings: { master: 0.8, music: 0.6, effects: 0.8, quality: 'auto', shake: true, vibration: true, units: 'kmh' },
+  settings: { master: 0.8, music: 0.6, effects: 0.8, quality: 'auto', shake: true, vibration: true, units: 'kmh', damage: 'light' },
   records: {}, pads: {},
-  last: { track: 'neon-city', car: 'zenra', difficulty: 'normal' },
+  last: { track: 'neon-city', car: 'zenra', difficulty: 50 },
 });
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const oneOf = <T extends string>(v: unknown, all: readonly T[], or: T): T => (all.includes(v as T) ? (v as T) : or);
 const unit = (v: unknown, or: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : or);
+/** Older saves stored a name. */
+const strength = (v: unknown, or: number) => (typeof v === 'number' && v >= 0 && v <= 100 ? Math.round(v) : v === 'easy' ? 25 : v === 'normal' ? 50 : v === 'hard' ? 75 : or);
 const flag = (v: unknown, or: boolean) => (typeof v === 'boolean' ? v : or);
 const carIds = CARS.map((c) => c.id), trackIds = TRACKS.map((t) => t.id);
 
@@ -46,7 +49,7 @@ export function validate(raw: unknown): SaveData {
   d.settings = {
     master: unit(s.master, o.master), music: unit(s.music, o.music), effects: unit(s.effects, o.effects),
     quality: oneOf(s.quality, ['auto', 'low', 'medium', 'high'], o.quality),
-    shake: flag(s.shake, o.shake), vibration: flag(s.vibration, o.vibration), units: oneOf(s.units, ['kmh', 'mph'], o.units),
+    shake: flag(s.shake, o.shake), vibration: flag(s.vibration, o.vibration), units: oneOf(s.units, ['kmh', 'mph'], o.units), damage: oneOf(s.damage, DAMAGE_LEVELS, o.damage),
   };
   if (isObject(raw.records)) for (const id of trackIds) {
     const r = raw.records[id];
@@ -62,7 +65,7 @@ export function validate(raw: unknown): SaveData {
   if (isObject(raw.last)) {
     d.last = {
       track: oneOf(raw.last.track, trackIds, d.last.track), car: oneOf(raw.last.car, carIds, d.last.car),
-      difficulty: oneOf(raw.last.difficulty, ['easy', 'normal', 'hard'], d.last.difficulty),
+      difficulty: strength(raw.last.difficulty, d.last.difficulty),
     };
   }
   return d;

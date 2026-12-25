@@ -2,6 +2,8 @@ import {
   AdditiveBlending, BufferAttribute, BufferGeometry, Color, ConeGeometry, Group, Mesh, MeshBasicMaterial, PlaneGeometry, type Object3D,
 } from 'three';
 import type { CarId } from '../data/cars';
+import type { Damage } from '../sim/damage';
+import { Dents } from './dents';
 import { bake, FACTORY, type Livery, type Models } from './models';
 import { surfaceMaterial, type SurfaceMaterial } from './surface';
 import { glowMaterial } from './trackView';
@@ -25,6 +27,7 @@ export class CarView {
   private readonly flame: Mesh;
   private readonly halo: Mesh;
   private readonly owned: { dispose(): void }[] = [this.paint];
+  private readonly dents: Dents;
   private spin = 0;
   private roll = 0;
   private pitch = 0;
@@ -40,6 +43,7 @@ export class CarView {
     const body = new Mesh(bake(model.body, livery), this.paint);
     body.castShadow = true;
     this.owned.push(body.geometry);
+    this.dents = new Dents(body.geometry);
     this.chassis.add(body);
     this.root.add(this.chassis);
     for (const w of model.wheels) {
@@ -103,6 +107,10 @@ export class CarView {
     this.flameSize += ((p.boosting ? 1 : 0) - this.flameSize) * Math.min(1, p.dt * 14);
     this.flame.visible = this.flameSize > 0.03;
     this.flame.scale.set(this.flameSize, this.flameSize, this.flameSize * (1.5 + 0.35 * Math.sin(this.spin * 9)));
+  }
+
+  setDamage(d: Damage): void {
+    this.dents.update(d);
   }
 
   setHalo(on: boolean): void {

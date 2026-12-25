@@ -112,14 +112,22 @@ export function stepCar(c: CarState, input: CarInput, track: Track, dt: number, 
   collideWalls(c, track);
 }
 
-/** Keeps the car inside the road and bleeds speed according to the angle of the hit. */
-export function collideWalls(c: CarState, track: Track): void {
+/**
+ * Keeps the car inside the road and bleeds speed according to the angle of the hit.
+ * With a size, the corners are kept inside too, so an angled nose or tail cannot poke through.
+ */
+export function collideWalls(c: CarState, track: Track, size?: { halfWidth: number; halfLength: number }): void {
   locate(track, c.x, c.z, c.i, here);
   c.i = here.i;
   c.d = here.d;
   c.u = here.u;
   const s = track.samples[here.i]!;
-  const limit = s.w / 2 - WALL_MARGIN;
+  let margin = WALL_MARGIN;
+  if (size) {
+    const along = Math.sin(c.yaw) * s.tx + Math.cos(c.yaw) * s.tz, across = Math.sqrt(Math.max(0, 1 - along * along));
+    margin = size.halfWidth * Math.abs(along) + size.halfLength * across;
+  }
+  const limit = s.w / 2 - margin;
   if (Math.abs(here.d) <= limit) return;
 
   const side = Math.sign(here.d);

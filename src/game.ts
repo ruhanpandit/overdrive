@@ -2,7 +2,7 @@ import { TextureLoader, SRGBColorSpace, type Texture } from 'three';
 import { AudioSystem } from './audio';
 import { carById, type CarId } from './data/cars';
 import { trackById, type TrackId } from './data/tracks';
-import { MAX_STEPS_PER_FRAME, SIM_DT, type Difficulty } from './data/tuning';
+import { DAMAGE_LEVELS, MAX_STEPS_PER_FRAME, SIM_DT, type DamageLevel } from './data/tuning';
 import { InputManager } from './input/manager';
 import { CAMERA_MODES } from './render/camera';
 import { loadModels, type Models } from './render/models';
@@ -119,7 +119,8 @@ export class Game implements GameApi {
     const { last } = this.store.data;
     if (this.testing && q.has('track')) last.track = trackById(q.get('track')!).id;
     if (this.testing && q.has('car')) last.car = carById(q.get('car')!).id;
-    if (this.testing && q.has('difficulty')) last.difficulty = q.get('difficulty') as Difficulty;
+    if (this.testing && q.has('difficulty')) last.difficulty = Number(q.get('difficulty'));
+    if (this.testing && DAMAGE_LEVELS.includes(q.get('damage') as DamageLevel)) this.store.data.settings.damage = q.get('damage') as DamageLevel;
     if (this.testing && q.get('autostart') === '1') this.startRace();
     else this.goStart();
     requestAnimationFrame(this.frame);
@@ -180,7 +181,7 @@ export class Game implements GameApi {
     this.useWorld(track);
     const world = this.world!, def = trackById(track);
     const laps = this.testing && q.has('laps') ? Number(q.get('laps')) : undefined;
-    this.race = new Race({ track: def, mode: this.mode, playerCar: car, difficulty, seed: this.seed++, laps, bot: this.testing && q.get('bot') === '1' }, world.track);
+    this.race = new Race({ track: def, mode: this.mode, playerCar: car, difficulty, damage: this.damage, seed: this.seed++, laps, bot: this.testing && q.get('bot') === '1' }, world.track);
     const saved = this.store.data.records[track]?.ghost;
     this.ghost = this.mode === 'trial' && saved ? new GhostPlayer(saved) : null;
     world.setRace(this.race, this.ghost?.ghost.car ?? null);
@@ -226,7 +227,16 @@ export class Game implements GameApi {
     this.lastFrame = 0;
   }
 
+  /** Time Trial is endless laps against the clock, so nothing breaks there. */
+  private get damage(): DamageLevel {
+    return this.mode === 'trial' ? 'off' : this.store.data.settings.damage;
+  }
+
   settingsChanged(): void {
+    if (this.race && this.race.damage !== this.damage) {
+      this.race.setDamage(this.damage);
+      this.hud.showDamage(this.race);
+    }
     this.audio.setVolumes(this.store.data.settings);
     this.applyQuality();
   }
@@ -439,7 +449,7 @@ export class Game implements GameApi {
         input: { ...this.lastInput },
         race: this.race && {
           track: this.race.def.id, mode: this.race.mode, phase: this.race.phase, time: this.race.time, countdown: this.race.countdown, n: this.race.track.n,
-          cars: this.race.cars.map((r) => ({ name: r.name, car: r.def.id, original: this.models.cars[r.def.id].original, ...r.car, progress: r.progress, laps: r.lapsDone, position: r.position, best: r.bestLap, finish: r.finishTime, resets: r.resets })),
+          cars: this.race.cars.map((r) => ({ name: r.name, car: r.def.id, original: this.models.cars[r.def.id].original, ...r.car, progress: r.progress, laps: r.lapsDone, position: r.position, best: r.bestLap, finish: r.finishTime, resets: r.resets, damage: { ...r.damage }, wear: { ...r.wear } })),
         },
       }),
       /** Steps input, sim, effects and HUD in 1/60 s frames without waiting or drawing. */

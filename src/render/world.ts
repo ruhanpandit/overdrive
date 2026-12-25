@@ -20,9 +20,10 @@ import { Ground, groundMaterial } from './terrain';
 import { createTrackView } from './trackView';
 
 const SMOKE = new Color(0x8f7fb8).multiplyScalar(0.55), SPARK = new Color(PALETTE.amber).multiplyScalar(5);
+const SOOT = new Color(0x1c1822);
 
 export interface GhostPose { x: number; z: number; yaw: number; u: number }
-interface Shown { view: CarView; x: number; y: number; z: number; yaw: number; grade: number; lastVf: number; accel: number; smoke: number }
+interface Shown { view: CarView; x: number; y: number; z: number; yaw: number; grade: number; lastVf: number; accel: number; smoke: number; hurt: number }
 
 /** Frees everything a scene owns except geometry shared with the model library. */
 export function disposeScene(root: Object3D): void {
@@ -101,7 +102,7 @@ export class World {
     this.skid.clear();
     this.shown = race.cars.map((r) => {
       const view = new CarView(this.models, r.def.id, r.isPlayer ? undefined : RIVAL_LIVERIES[r.index - 1]).addTo(this.scene);
-      return { view, x: r.car.x, y: 0, z: r.car.z, yaw: r.car.yaw, grade: 0, lastVf: 0, accel: 0, smoke: 0 };
+      return { view, x: r.car.x, y: 0, z: r.car.z, yaw: r.car.yaw, grade: 0, lastVf: 0, accel: 0, smoke: 0, hurt: 0 };
     });
     if (ghostCar) {
       this.ghost = new GhostView(this.models, ghostCar);
@@ -173,7 +174,17 @@ export class World {
   }
 
   private effects(r: RaceCar, v: Shown, dt: number, index: number): void {
-    const c = r.car, view = v.view, sn = Math.sin(v.yaw), cs = Math.cos(v.yaw);
+    const c = r.car, view = v.view, sn = Math.sin(v.yaw), cs = Math.cos(v.yaw), d = r.damage;
+    view.setDamage(d);
+    const total = d.front + d.rear + d.left + d.right;
+    if (total > v.hurt + 0.05) {
+      for (let k = 0; k < 14; k++) this.sparks.emit(v.x + sn * 1.6, v.y + 0.5, v.z + cs * 1.6, sn * c.vf * 0.8 + (Math.random() - 0.5) * 9, 2 + Math.random() * 4, cs * c.vf * 0.8 + (Math.random() - 0.5) * 9, 0.12 + Math.random() * 0.12, 0.35 + Math.random() * 0.4, 1, SPARK);
+    }
+    v.hurt = total;
+    // A badly bent nose smokes.
+    if (d.front > 0.5 && Math.random() < dt * 26 * d.front) {
+      this.smoke.emit(v.x + sn * 1.5, v.y + 0.85, v.z + cs * 1.5, sn * c.vf * 0.8 + Math.random() - 0.5, 1.4 + Math.random(), cs * c.vf * 0.8 + Math.random() - 0.5, 0.5 + Math.random() * 0.3, 0.7 + Math.random() * 0.4, 0.2 + d.front * 0.25, SOOT);
+    }
     const sliding = c.vf > 8 && (c.drifting || c.slip > 0.16);
     v.smoke = sliding ? v.smoke + dt * 46 : 0;
     for (let side = -1; side <= 1; side += 2) {

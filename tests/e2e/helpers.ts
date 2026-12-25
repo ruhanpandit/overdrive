@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
-export interface CarInfo { name: string; car: string; original: boolean; x: number; z: number; yaw: number; vf: number; vr: number; d: number; i: number; boost: number; hits: number; drifting: boolean; boosting: boolean; progress: number; laps: number; position: number; best: number; finish: number; resets: number }
+export interface CarInfo { name: string; car: string; original: boolean; x: number; z: number; yaw: number; vf: number; vr: number; d: number; i: number; boost: number; hits: number; drifting: boolean; boosting: boolean; progress: number; laps: number; position: number; best: number; finish: number; resets: number; damage: { front: number; rear: number; left: number; right: number }; wear: { speed: number; accel: number; grip: number; pull: number } }
 export interface State {
   stage: string; screen: string | null; focus: string | null; paused: boolean; device: string; camera: string; missing: string[]; ghost: number | null;
   fx: { smoke: number; sparks: number; skid: number; streaks: number; fov: number };

@@ -34,6 +34,8 @@ npm run preview
 | Reset to track | R | View | Create |
 | Pause | Esc | Menu | Options |
 
+**Rival strength** runs from 0 to 100 on the track screen. **Damage** is Off, Light or Realistic, for you and your rivals: hard hits dent the car and cost speed, acceleration and grip, and on Realistic a bent side pulls the steering. It can also be changed in Settings, even mid-race. Time Trial has no damage.
+
 Drifting through a corner fills the boost bar. Browsers hide a controller until you press a button on it. If yours is not recognised, the game offers to remap it, and Settings > Controls can do it at any time.
 
 ## Tests

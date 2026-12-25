@@ -9,7 +9,7 @@ import { Race } from '../../src/sim/race';
 it('a sim step with six cars creates no objects or arrays', () => {
   setFlagsFromString('--expose-gc');
   const gc = runInNewContext('gc') as () => void;
-  const race = new Race({ track: TRACKS[0]!, mode: 'race', playerCar: 'zenra', difficulty: 'normal', seed: 1, bot: true, laps: 50 });
+  const race = new Race({ track: TRACKS[0]!, mode: 'race', playerCar: 'zenra', difficulty: 50, damage: 'realistic', seed: 1, bot: true, laps: 50 });
   const input = idleInput();
   race.start();
   for (let i = 0; i < 40_000; i++) race.step(SIM_DT, input);

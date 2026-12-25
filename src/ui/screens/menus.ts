@@ -1,11 +1,10 @@
 import { CARS } from '../../data/cars';
 import { TRACKS, trackById } from '../../data/tracks';
-import type { Difficulty } from '../../data/tuning';
 import { formatTime, h, ordinal, svg } from '../dom';
 import type { Screen } from '../router';
 import { mapShape, trackOf } from '../trackMap';
 import type { FinishSummary, GameApi } from './api';
-import { settingsScreen } from './settings';
+import { damageRow, row, settingsScreen } from './settings';
 
 const img = (name: string) => `${import.meta.env.BASE_URL}assets/img/${name}`;
 export const button = (id: string, label: string, onclick: () => void, extra: Record<string, string | boolean> = {}) =>
@@ -40,7 +39,6 @@ export function startScreen(g: GameApi): Screen {
   };
 }
 
-const LEVELS: Difficulty[] = ['easy', 'normal', 'hard'];
 const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 
 export function trackScreen(g: GameApi): Screen {
@@ -53,23 +51,15 @@ export function trackScreen(g: GameApi): Screen {
       h('dl', {}, h('dt', {}, 'Length'), h('dd', { class: 'num' }, `${(trackOf(t).length / 1000).toFixed(2)} km`),
         h('dt', {}, 'Best lap'), h('dd', { class: 'num' }, rec ? formatTime(rec.lap) : 'None yet')));
   });
-  const value = h('b', {}, cap(last.difficulty));
-  const step = (d: number) => {
-    last.difficulty = LEVELS[(LEVELS.indexOf(last.difficulty) + d + 3) % 3]!;
-    value.textContent = cap(last.difficulty);
-    g.store.save();
-  };
-  const level = h('button', { class: 'item row', type: 'button', 'data-nav': 'difficulty', 'data-adjust': true, onclick: (ev: Event) => {
-    const e = ev as MouseEvent;
-    // Clicking the left arrow goes back. Keyboard and controller confirm have no pointer position.
-    const r = value.getBoundingClientRect();
-    step(e.detail && e.clientX < r.left + r.width / 2 && e.clientX > r.left - 8 ? -1 : 1);
-  } }, h('span', {}, 'Rivals'), h('span', { class: 'value' }, value));
-  level.addEventListener('adjust', (e) => step((e as CustomEvent<number>).detail));
+  const save = () => { g.store.save(); g.settingsChanged(); };
+  const rivals = row({
+    id: 'difficulty', label: 'Rival strength', ticks: 20, text: () => String(last.difficulty), level: () => last.difficulty / 100,
+    step: (d) => { last.difficulty = Math.min(100, Math.max(0, Math.round(last.difficulty / 5 + d) * 5)); },
+  }, save);
   return {
     name: 'tracks', hints: { move: 'Move', confirm: 'Select', back: 'Back' }, back: () => g.goStart(),
     el: h('div', {}, h('header', {}, h('h1', {}, 'Select track'), h('p', {}, race ? 'Three laps against five rivals.' : 'Solo, endless laps. Chase your best.')),
-      h('div', { class: 'cards' }, ...cards), race && h('div', { class: 'under' }, level)),
+      h('div', { class: 'cards' }, ...cards), race && h('div', { class: 'under' }, rivals, row(damageRow(g), save))),
   };
 }
 

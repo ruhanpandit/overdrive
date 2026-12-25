@@ -75,17 +75,56 @@ test('restart clears effects; results go back to the menu', async ({ page }) => 
   await onScreen(page, 'start');
 });
 
-test('the difficulty arrows go both ways with a mouse', async ({ page }) => {
+test('rival strength runs 0 to 100, damage has three levels, and both are saved', async ({ page }) => {
   await open(page);
   await page.locator('[data-nav=play]').click();
   await onScreen(page, 'tracks');
-  const v = page.locator('[data-nav=difficulty] b'), b = (await v.boundingBox())!, before = await v.textContent();
-  await page.mouse.click(b.x + 6, b.y + b.height / 2);
-  const down = await v.textContent();
-  expect([before, down]).toEqual(['Normal', 'Easy']);
-  const c = (await v.boundingBox())!;
-  await page.mouse.click(c.x + c.width - 4, c.y + c.height / 2);
-  await expect(v).toHaveText('Normal');
+  const strength = page.locator('[data-nav=difficulty] b'), damage = page.locator('[data-nav=damage] b');
+  await expect(strength).toHaveText('50');
+  await expect(damage).toHaveText('Light');
+  await shot(page, 'screen-tracks-sliders');
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(async () => (await state(page)).focus).toBe('difficulty');
+  for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
+  await expect(strength).toHaveText('100');
+  for (let i = 0; i < 22; i++) await page.keyboard.press('ArrowLeft');
+  await expect(strength).toHaveText('0');
+  const bar = (await page.locator('[data-nav=difficulty] .bar').boundingBox())!;
+  await page.mouse.click(bar.x + bar.width * 0.8, bar.y + bar.height / 2);
+  await expect(strength).toHaveText('80');
+  await page.locator('[data-nav=damage]').click();
+  await expect(damage).toHaveText('Realistic');
+  await open(page);
+  await page.locator('[data-nav=play]').click();
+  await expect(strength).toHaveText('80');
+  await expect(damage).toHaveText('Realistic');
+  await page.locator('[data-nav=damage]').click();
+  await expect(damage).toHaveText('Off');
+});
+
+test('crashing damages the car, shows it, and Off repairs it; Time Trial has none', async ({ page }) => {
+  const problems = watch(page);
+  const crash = (yaw: number, vf: number) => page.evaluate(([yaw, vf]) => { const o = window.__overdrive; o.setCar({ x: 0, z: 0, yaw, vf, vr: 0, yawRate: 0, i: 125 }); o.setInput(null); o.advance(1); return o.getState().race!.cars[0]!; }, [yaw, vf] as const);
+  await open(page, 'track=overdrive-oval&damage=realistic&autostart=1&quality=high');
+  await advance(page, 4);
+  await expect(page.locator('.hud-damage')).toBeVisible();
+  const c = await crash(-1.1, 60);
+  expect(c.damage.front).toBeGreaterThan(0.4);
+  expect(c.wear.speed).toBeLessThan(0.9);
+  await shot(page, 'damage-front');
+  await page.keyboard.press('Escape');
+  await onScreen(page, 'pause');
+  await page.locator('[data-nav=settings]').click();
+  await onScreen(page, 'settings');
+  await page.locator('[data-nav=damage]').click();
+  await expect(page.locator('[data-nav=damage] b')).toHaveText('Off');
+  await shot(page, 'screen-settings-damage');
+  expect((await me(page)).wear.speed).toBe(1);
+  await open(page, 'track=overdrive-oval&damage=realistic&mode=trial&autostart=1');
+  await advance(page, 4);
+  await expect(page.locator('.hud-damage')).toBeHidden();
+  expect((await crash(-1.1, 60)).damage.front).toBe(0);
+  expect(problems).toEqual([]);
 });
 
 test('car select and results fit small windows', async ({ page }) => {

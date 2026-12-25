@@ -102,10 +102,10 @@ Full right steer and full throttle for 1.5 s:
 ## What still has to be written
 The code above covers one car alone on a track. These parts are **not** prototyped:
 
-- **Car against car.** Treat each car as two circles of radius 1.0 m, 1.3 m ahead of and behind the centre. Push overlaps apart equally, exchange velocity along the contact normal with restitution 0.2, cap the change at 6 m/s per car per contact, and add no spin. Then apply the wall check again.
+- **Car against car.** Treat each car as a box the size of its model (`size` in `src/data/cars.ts`). This replaced two circles, which let cars overlap by up to 1.1 m. Push overlaps apart equally, exchange velocity along the contact normal with restitution 0.2, cap the change at 6 m/s per car per contact, and add no spin. Then apply the wall check again.
 - **Laps.** Keep a continuous progress value per car. Each step add the wrapped change in sample index, in the range -N/2 to N/2. Cars start behind the line with negative progress. Lap 1 begins when progress reaches 0. Require checkpoints in order.
 - **Grid.** Rows 9 m apart, first row 8 m behind the line, cars offset 3 m either side of centre.
-- **AI drivers.** Start from `bot()`. Pass each car's own parameters instead of the global `CAR`. Give each driver a line offset within 30% of half the road width, faded out in tight corners. Corner grip factor: Easy 0.62, Normal 0.76, Hard 0.88 of `latAccel`, with up to 4% variation per driver. When closing on a slower car within 25 m, move the offset to the freer side. Use boost on straights on Normal and Hard.
+- **AI drivers.** Start from `bot()`. Pass each car's own parameters instead of the global `CAR`. Give each driver a line offset within 30% of half the road width, faded out in tight corners. Rival strength runs from 0 to 100. Corner grip factor at 0, 25, 50, 75 and 100: 0.5, 0.62, 0.76, 0.88 and 0.95 of `latAccel`, with up to 4% variation per driver. When closing on a slower car within 25 m, move the offset to the freer side. Use boost on straights from strength 30 up.
 - **Recovery.** Stationary for 3 s with throttle applied: reset to the centreline.
 - **Height and pitch** from interpolated samples. Gravity along the slope is `-9.8 * grade` on forward acceleration at half strength.
 
@@ -122,5 +122,5 @@ The reference returns new objects from `locate()`. Remove those allocations in t
 6. 60 runs of 60 s with random inputs: no NaN and no car beyond the walls.
 7. Same seed and inputs give identical results twice.
 8. Every track: closed, tightest radius above 30 m, sections more than 150 m apart along the lap stay 60 m apart, grade under 8%.
-9. Six-car races on every track and difficulty: all finish, none stuck, lap counts correct, and Hard beats Normal beats Easy.
+9. Six-car races on every track and difficulty: all finish, none stuck, lap counts correct, and stronger rivals are faster.
 10. Reversing over the start line and driving back does not award a lap.

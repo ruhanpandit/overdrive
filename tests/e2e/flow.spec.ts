@@ -17,7 +17,7 @@ test('keyboard only: menu, track, car, countdown, 3 laps, results, race again', 
   await page.keyboard.press('ArrowDown');
   await expect.poll(async () => (await state(page)).focus).toBe('difficulty');
   await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('[data-nav=difficulty] b')).toHaveText('Easy');
+  await expect(page.locator('[data-nav=difficulty] b')).toHaveText('45');
   await page.keyboard.press('ArrowUp');
   await expect.poll(async () => (await state(page)).focus).toBe('neon-city');
   await shot(page, 'screen-tracks');

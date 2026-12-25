@@ -135,7 +135,7 @@ it('6. 60 random minutes stay finite and inside the walls', () => {
 });
 
 const options = (o: Partial<RaceOptions> = {}): RaceOptions =>
-  ({ track: TRACKS[0]!, mode: 'race', playerCar: 'zenra', difficulty: 'normal', seed: 1, bot: true, ...o });
+  ({ track: TRACKS[0]!, mode: 'race', playerCar: 'zenra', difficulty: 50, seed: 1, bot: true, ...o });
 
 function run(o: Partial<RaceOptions>, seconds = 400) {
   const race = new Race(options(o)), idle = idleInput();
@@ -170,9 +170,9 @@ describe('8. track layouts', () => {
 
 describe('9. six-car races', () => {
   for (const { def } of tracks) {
-    it(`${def.name}: everyone finishes, and Hard beats Normal beats Easy`, () => {
+    it(`${def.name}: everyone finishes, and stronger rivals are faster`, () => {
       const mean: Record<string, number> = {};
-      for (const difficulty of ['easy', 'normal', 'hard'] as Difficulty[]) {
+      for (const difficulty of [0, 25, 50, 75, 100] as Difficulty[]) {
         const race = run({ track: def, difficulty });
         for (const r of race.cars) {
           expect(r.lapsDone, `${r.name} ${difficulty}`).toBeGreaterThanOrEqual(3);
@@ -184,8 +184,8 @@ describe('9. six-car races', () => {
         mean[difficulty] = rivals.reduce((a, r) => a + r.bestLap, 0) / rivals.length;
         console.log(def.id, difficulty, rivals.map((r) => `${r.def.id} ${r.bestLap.toFixed(2)} h${r.car.hits}`).join('  '));
       }
-      expect(mean.hard).toBeLessThan(mean.normal!);
-      expect(mean.normal).toBeLessThan(mean.easy!);
+      // 25, 50 and 75 are the reference's Easy, Normal and Hard.
+      for (const [slow, fast] of [[0, 25], [25, 50], [50, 75], [75, 100]] as const) expect(mean[fast]!, `${fast} against ${slow}`).toBeLessThan(mean[slow]!);
     });
   }
 });
@@ -227,7 +227,7 @@ describe('10. laps', () => {
     expect(p.car.vf).toBeGreaterThan(6);
   });
   it('estimates times for rivals still running', () => {
-    const race = new Race(options({ laps: 1, difficulty: 'easy' }));
+    const race = new Race(options({ laps: 1, difficulty: 25 }));
     race.start();
     race.cars[1]!.car.vf = 0;
     for (let t = 0; t < 120 && race.phase !== 'finished'; t += SIM_DT) race.step(SIM_DT, idleInput());
