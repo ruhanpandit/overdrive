@@ -24,6 +24,7 @@ export class Cutscene {
   private readonly plate = h('div', { class: 'plate' });
   private readonly title = h('div', { class: 'title' });
   private readonly big = h('div', { class: 'shout', 'aria-hidden': true });
+  private readonly logo = h('div', { class: 'logo-wipe', 'aria-hidden': true, hidden: true }, h('b', {}, 'Overdrive Live'));
   private readonly badge = h('p', { class: 'on-air' }, h('b', {}, 'Live'));
   private readonly clock = h('div', { class: 'minute num', 'aria-hidden': true });
   private time: Timing = { steps: [], stages: [], clock: [], total: 0 };
@@ -40,7 +41,7 @@ export class Cutscene {
   constructor(private readonly scene: Scene, private readonly crew: Crew, private readonly done: () => void) {
     this.screen = {
       name: 'scene', hints: { confirm: 'Next', back: 'Skip scene' }, back: () => this.finish(),
-      el: h('div', {}, this.badge, this.title, this.big, this.plate, this.clock,
+      el: h('div', {}, this.badge, this.title, this.big, this.plate, this.clock, this.logo,
         h('div', { class: 'speech' }, this.bubble), h('button', { class: 'skip', type: 'button', 'data-nav': 'skip', onclick: () => this.finish() }, 'Skip scene')),
     };
   }
@@ -62,7 +63,7 @@ export class Cutscene {
     this.take = this.spoken = -1;
     // Words that the directions bring in later start hidden. Everything else is there from the first frame.
     for (const what of ['big', 'title', 'plate', 'clock', 'caption']) this.texts[what] = !directed(what);
-    this.texts.live = true;
+    this.texts.live = true; this.texts.logo = false;
     this.big.replaceChildren(shot.big ? h('b', {}, shot.big) : '');
     this.title.replaceChildren(...(shot.title ? [h('small', {}, shot.title.over), h('h1', {}, shot.title.name)] : []));
     if (shot.plate) { const { name, role } = shot.plate, car = DRIVER_CARS[name]; this.plate.replaceChildren(h('b', {}, name), role ? h('span', {}, role) : '', car ? h('small', {}, carById(car).name) : ''); }
@@ -110,6 +111,7 @@ export class Cutscene {
     this.big.hidden = !shot.big || !texts.big;
     this.title.hidden = !shot.title || !texts.title;
     this.plate.hidden = !shot.plate || !texts.plate;
+    this.logo.hidden = !texts.logo;
     const n = this.minute;
     this.clock.hidden = n === null || !texts.clock;
     if (n !== null) this.clock.textContent = String(n);

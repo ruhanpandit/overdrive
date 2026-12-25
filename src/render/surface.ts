@@ -17,24 +17,26 @@ export interface Finish {
   signal?: boolean;
 }
 
-export type SurfaceMaterial = MeshStandardMaterial & { uSignal: { value: number } };
+export type SurfaceMaterial = MeshStandardMaterial & { uSignal: { value: number }; /** Brightness of everything that glows. */ uNeon: { value: number } };
 
 export function surfaceMaterial(): SurfaceMaterial {
   const m = new MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1 }) as SurfaceMaterial;
   m.uSignal = { value: 1 };
+  m.uNeon = { value: 1 };
   m.onBeforeCompile = (s) => {
     s.uniforms.uSignal = m.uSignal;
+    s.uniforms.uNeon = m.uNeon;
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nattribute vec4 aSurf;\nvarying vec4 vSurf;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSurf = aSurf;');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec4 vSurf;\nuniform float uSignal;')
+      .replace('#include <common>', '#include <common>\nvarying vec4 vSurf;\nuniform float uSignal, uNeon;')
       .replace('#include <color_fragment>', `
         vec3 paint = vColor.rgb;
         diffuseColor.rgb *= paint * (1.0 - step(0.01, vSurf.z));`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vSurf.x;')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurf.y;')
-      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += paint * vSurf.z * mix(1.0, uSignal, vSurf.w);');
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += paint * abs(vSurf.z) * uNeon * mix(1.0, uSignal, vSurf.w);');
   };
   m.customProgramCacheKey = () => 'surface';
   return m;
@@ -45,6 +47,8 @@ const v = new Vector3();
 
 /** Collects triangles into one flat-shaded geometry for `surfaceMaterial`. */
 export class Builder {
+  /** `lit` keeps the light on things that glow only a little, such as paper. Otherwise anything that glows ignores the light. */
+  constructor(private readonly lit = false) {}
   private pos: number[] = [];
   private nor: number[] = [];
   private col: number[] = [];
@@ -57,7 +61,8 @@ export class Builder {
   private paint(f: Finish): void {
     tmpColor.set(f.color);
     this.col.push(tmpColor.r, tmpColor.g, tmpColor.b);
-    this.surf.push(f.rough ?? 0.6, f.metal ?? 0, f.glow ?? 0, f.signal ? 1 : 0);
+    const glow = f.glow ?? 0;
+    this.surf.push(f.rough ?? 0.6, f.metal ?? 0, this.lit && glow < 0.6 ? -glow : glow, f.signal ? 1 : 0);
   }
 
   tri(a: Vector3, b: Vector3, c: Vector3, f: Finish): this {

@@ -44,7 +44,7 @@ export const COMMANDS = {
   music: ['play', 'level'], sfx: [],
   /** Fades to a colour, and tricks of the picture, from 0 to 1. `at` is where the next burst goes off. */
   fx: ['black', 'white', 'grain', 'green', 'tear', 'grey', 'at', 'size', 'speed', 'freeze'],
-  text: ['big', 'title', 'plate', 'live', 'clock', 'caption'],
+  text: ['big', 'title', 'plate', 'live', 'clock', 'caption', 'logo'],
 } as const;
 export const ORDERS = { person: ['drop', 'dropl', 'mute'], prop: [], car: ['boom', 'flare'], cam: [], light: [], music: [], sfx: [], fx: ['boom', 'firework', 'dust', 'sparks', 'smoke', 'snow', 'steam', 'splash'], text: [] } as const;
 export type Kind = keyof typeof COMMANDS;

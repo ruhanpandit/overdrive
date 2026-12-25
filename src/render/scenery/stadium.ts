@@ -49,7 +49,9 @@ export function buildStadium(ctx: SceneryContext): Group {
     }
   }
   group.add(new Mesh(stands.build(), ctx.surface));
-  group.add(crowdMesh(crowd, crowdUv, ctx));
+  const people = crowdMesh(crowd, crowdUv, ctx);
+  people.name = 'crowd';
+  group.add(people);
 
   // Catch fence above the outer wall.
   const fence: number[] = [], fenceUv: number[] = [];

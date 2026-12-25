@@ -17,6 +17,7 @@ import { PALETTE, THEMES, type Theme } from './palette';
 import type { QualityPreset, Renderer } from './renderer';
 import { buildScenery } from './scenery';
 import { Placer } from './scenery/place';
+import { Clockwork } from './stage/hours';
 import { Director, type Ears, type Look } from './stage/director';
 import { Lights } from './stage/lights';
 import { addSky, makeEnvironment } from './sky';
@@ -66,11 +67,12 @@ export class World {
   private readonly hemi: HemisphereLight;
   private readonly near = this.camera.camera.near;
   private time = 0;
+  private readonly hours: Clockwork;
 
   constructor(readonly def: TrackDef, private readonly models: Models, renderer: Renderer, emblem: Texture | null) {
     const t = (this.theme = THEMES[def.theme]), q = renderer.preset;
     this.track = buildTrack(def.points);
-    addSky(this.scene, t);
+    this.hours = new Clockwork(this.scene, addSky(this.scene, t), t, this.surface);
     this.env = makeEnvironment(renderer.gl, t, t.panels);
     this.scene.environment = this.env.texture;
     this.scene.environmentIntensity = t.env;
@@ -272,6 +274,7 @@ export class World {
   shoot(stage: Stage, t: number): void {
     const d = this.director!;
     d.begin(stage, t);
+    this.hours.set(d.indoors ? undefined : stage.take.light);
     for (const o of this.outside) o.visible = !d.indoors;
     const cam = this.sun.shadow.camera, r = d.indoors ? (d.place === 'stage' ? 9 : 6.5) : 14;
     if (cam.right !== r) { cam.left = cam.bottom = -r; cam.right = cam.top = r; cam.updateProjectionMatrix(); }
@@ -297,6 +300,7 @@ export class World {
     this.director.dispose();
     this.lights!.dispose();
     this.director = this.lights = this.lamp = null;
+    this.hours.set();
     const t = this.theme, cam = this.sun.shadow.camera, eye = this.camera.camera;
     this.hemi.color.set(t.hemi.sky); this.hemi.groundColor.set(t.hemi.ground); this.hemi.intensity = t.hemi.intensity;
     this.sun.color.set(t.sun.color); this.sun.intensity = t.sun.intensity;

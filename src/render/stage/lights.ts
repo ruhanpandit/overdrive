@@ -31,6 +31,8 @@ export const RIGS: Record<string, Rig> = {
   door: { hemi: [0xffdca8, 0x3a2a20, 0.6], sun: [0xffe2b8, 1.25, 0.5, 0.75, 0.8], env: 0.12, lamp: BAY.lamp, second: [0xffd08a, 5, -0.75, 1.05, 0.5, 3.5] },
   // The truth: plain, with nothing coloured on anybody's face.
   plain: { hemi: [0xfff6e4, 0x5a5048, 0.7], sun: [0xfff0d4, 1.3, 0.4, 0.75, 0.9], env: 0.12, lamp: [0xffe0a8, 7, 0.1, 2.0, -2.9, 11] },
+  // One warm side to a face, and the other nearly black.
+  side: { hemi: [0x2c4060, 0x0c0c14, 0.3], sun: [0xffa648, 5.5, 0.9, 0.35, 0.45], env: 0.08 },
   // Everything off but what leaks in, and nothing at all.
   dark: { hemi: [0x5a6090, 0x14121c, 0.28], sun: [0x8a94c8, 0.25, 0.4, 0.8, 0.7], env: 0.04 }, off: { hemi: [0x5a6090, 0x14121c, 0.07], sun: [0x8a94c8, 0.05, 0.4, 0.8, 0.7], env: 0.01 },
   lampOnly: { hemi: [0xffd8a0, 0x2a2020, 0.18], sun: [0xffdca8, 0.22, 0.5, 0.75, 0.8], env: 0.04, lamp: [0xffc46a, 13, 0.1, 2.0, -2.9, 12] },

@@ -43,10 +43,10 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 4. ep1-3
 
-- [ ] ep1-3 shot 1: The harbor have very kindly lent us their harbor, on the con
-- [ ] ep1-3 shot 2: They have given you the number as well. I did not think they
-- [ ] ep1-3 shot 3: I carried the coffin. There was nothing in it, you understan
-- [ ] ep1-3 shot 4: What did they want? Did they say something to you?
+- [x] ep1-3 shot 1: The harbor have very kindly lent us their harbor, on the con
+- [x] ep1-3 shot 2: They have given you the number as well. I did not think they
+- [x] ep1-3 shot 3: I carried the coffin. There was nothing in it, you understan
+- [x] ep1-3 shot 4: What did they want? Did they say something to you?
 
 ### 5. ep1-end
 

@@ -102,6 +102,22 @@ const MAKE: Record<string, Make> = {
   label: ({ b, text, variant }) => { const t = TAPED[variant] ?? variant.replace(/_/g, ' '), w = Math.max(0.16, t.length * 0.034); b.box(w, 0.055, 0.002, { color: 0xe4d6a8, rough: 1, glow: 0.5 }, at(0, 0, 0)); text(t, w * 0.92, 0.045, 0, 0, 0.002, '#1b1824', null, 0.95, true); },
   /** Two headlights a long way off, too far for the car itself to be seen. */
   beams: ({ b }) => { for (const s of [-1, 1]) b.cylinder(0.2, 0.2, 0.05, 9, glow(0xf4f8ff, 6), at(s * 0.72, 0, 0, 0, Math.PI / 2)); },
+  /** The lap records at the Oval: ten rows, faded by the sun. The third is a clean rectangle, until it has a name on it again. */
+  records: ({ b, text, variant }) => {
+    b.box(5.2, 4.5, 0.16, { color: 0xd8d2c0, rough: 0.95 }, at(0, 4.3, -0.1)); for (const s of [-1, 1]) b.box(0.22, 6.6, 0.22, STEEL, at(s * 2.3, 3.2, -0.3));
+    for (const y of [2.05, 6.55]) b.box(5.4, 0.12, 0.24, { color: 0x4a4658 }, at(0, y, -0.08)); text('LAP RECORDS', 2.6, 0.34, 0, 6.28, 0, '#4a4550', null, 0.8);
+    ['ONYX  30.4', 'ONYX  30.9', '', 'KESTREL  31.5', 'PRISM  31.8', 'HALO  32.0', 'ORMOND  32.3', 'TALLIS  32.6', 'REEVE  33.1', 'ASHBY  33.4'].forEach((row, i) => {
+      const y = 5.9 - i * 0.4, [name, time] = row.split('  ');
+      if (name) { text(name, 2.2, 0.34, -1.2, y, 0, '#4c4852', null, 0.8); text(time!, 1.1, 0.34, 1.6, y, 0, '#4c4852', null, 0.8); }
+      else { b.box(4.8, 0.36, 0.02, { color: 0xfffdf6, rough: 0.8 }, at(0, y, -0.012)); if (variant === 'tbc') { text('T.', 0.5, 0.36, -1.75, y, 0.004, '#121016', null, 1); const back = text('B.', 0.5, 0.36, -1.25, y, 0.004, '#121016', null, 1); void back; text('C.', 0.5, 0.36, -0.75, y, 0.004, '#121016', null, 1); text('31.1', 1.1, 0.34, 1.6, y, 0.004, '#121016', null, 1); } }
+    });
+  },
+  /** A bit of crane to stand on, with its rail and a cable along it. */
+  walkway: ({ b }) => { b.box(7, 0.1, 1.1, { color: 0x3a4250, metal: 0.4 }, at(0, -0.05, 0)); for (const y of [0.55, 1.05]) b.box(7, 0.05, 0.05, { color: 0xffb43c, rough: 0.6 }, at(0, y, 0.52)); for (let i = 0; i < 8; i++) b.box(0.05, 1.05, 0.05, { color: 0xffb43c, rough: 0.6 }, at(-3.4 + i * 0.97, 0.52, 0.52)); b.cylinder(0.03, 0.03, 7, 5, DARK, at(0, 1.1, 0.56, 0, 0, Math.PI / 2)); for (const s of [-1, 1]) b.box(0.3, 9, 0.3, { color: 0x3a4250, metal: 0.4 }, at(s * 3.3, -4.5, -0.3)); },
+  /** Show fireworks, wired together in a row. */
+  mortars: ({ b }) => { for (let i = 0; i < 9; i++) { b.cylinder(0.09, 0.11, 0.55, 8, i % 2 ? { color: 0xc8102e } : { color: 0xf5f2ff }, at(0, 0.28, -8 + i * 2)); b.box(0.02, 0.02, 0.02, glow(0xff2a2a, 5), at(0, 0.58, -8 + i * 2)); if (i) b.box(0.02, 0.02, 2, DARK, at(0.12, 0.05, -9 + i * 2)); } },
+  /** The number on your door. */
+  six: ({ text }) => { text('6', 0.5, 0.5, 0, 0, 0, '#15131c', null, 1); },
   /** Daylight or a bright corridor behind a doorway. */
   daylight: ({ b }) => { b.box(7, 4.4, 0.05, glow(0xe4ecff, 0.95), at(0, 2.1, 0)); },
   /** One that has come off a car. */
@@ -120,9 +136,9 @@ export const heldOf = (name: string): { rot: [number, number, number]; off: [num
 const SURFACE: { on: SurfaceMaterial | null } = { on: null };
 const builders = new WeakMap<Object3D, Builder>();
 function kitOf(g: Group, variant: string): Kit {
-  const b = new Builder();
+  const b = new Builder(true);
   builders.set(g, b);
-  const part = (make: (b: Builder) => void, on: Object3D = g): Mesh => { const q = new Builder(); make(q); const m = new Mesh(q.build(), SURFACE.on!); m.castShadow = true; on.add(m); return m; };
+  const part = (make: (b: Builder) => void, on: Object3D = g): Mesh => { const q = new Builder(true); make(q); const m = new Mesh(q.build(), SURFACE.on!); m.castShadow = true; on.add(m); return m; };
   return {
     b, g, variant, part,
     text: (t, w, h, x, y, z, color = '#1b1824', back = null, k = 0.9, hand = false) => { const m = sign(t, w, h, color, back, k, hand); m.position.set(x, y, z); g.add(m); return m; },

@@ -31,7 +31,7 @@ class Shop {
     this.sides = { back: g(), front: g(), left: g(), right: g(), top: g() };
     this.walls.push({ on: this.sides.back, nx: 0, nz: 1, d: size.back }, { on: this.sides.front, nx: 0, nz: -1, d: -size.front }, { on: this.sides.left, nx: 1, nz: 0, d: -size.x }, { on: this.sides.right, nx: -1, nz: 0, d: -size.x });
   }
-  on(where: Object3D = this.root): Builder { let b = this.parts.get(where); if (!b) this.parts.set(where, (b = new Builder())); return b; }
+  on(where: Object3D = this.root): Builder { let b = this.parts.get(where); if (!b) this.parts.set(where, (b = new Builder(true))); return b; }
   text(t: string, w: number, h: number, x: number, y: number, z: number, o: { color?: string; back?: string | null; glow?: number; ry?: number; hand?: boolean; on?: Object3D } = {}): Mesh {
     const m = sign(t, w, h, o.color ?? '#ffffff', o.back ?? null, o.glow ?? 1, o.hand);
     m.position.set(x, y, z); m.rotation.y = o.ry ?? 0;
@@ -163,7 +163,7 @@ function studio(late: boolean, surface: SurfaceMaterial): StageSet {
   }
   // A big screen that a scene can bring in, over the skyline on the left.
   const screens = new Pictures(1), big = new Mesh(new PlaneGeometry(2.6, 1.46), new MeshBasicMaterial({ map: screens.texture })), frame = new Group();
-  const fb = new Builder(); fb.box(2.76, 1.62, 0.06, DARK); const fm = new Mesh(fb.build(), surface);
+  const fb = new Builder(true); fb.box(2.76, 1.62, 0.06, DARK); const fm = new Mesh(fb.build(), surface);
   big.position.z = 0.04; frame.add(fm, big); frame.position.set(-2.6, 2.5, -3.4); frame.visible = false; frame.name = 'screen'; s.root.add(frame);
   return { root: s.done(), size: s.size, walls: s.walls, screens };
 }

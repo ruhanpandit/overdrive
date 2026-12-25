@@ -7,7 +7,7 @@ import { sign } from './sign';
 
 /** Corridors, a bedroom, two cabs and the space above a ceiling. Each has the sides its shots need, in a dark box. */
 export function smallRoom(room: Room, surface: SurfaceMaterial): StageSet {
-  const g = new Group(), b = new Builder(), rnd = createRng(room.length * 31 + 7), size = { x: 7, back: -8.5, front: 8.5, tall: 4.6 };
+  const g = new Group(), b = new Builder(true), rnd = createRng(room.length * 31 + 7), size = { x: 7, back: -8.5, front: 8.5, tall: 4.6 };
   const neon = (color: number, glow = 2.2): Finish => ({ color, glow });
   let tick: ((t: number) => void) | undefined;
   b.box(14, 0.2, 17, { color: 0x121018, rough: 0.9 }, at(0, -0.1, 0)); b.box(14, 0.2, 17, { color: 0x0c0b12, rough: 0.9 }, at(0, 4.7, 0));
@@ -56,7 +56,7 @@ export function smallRoom(room: Room, surface: SurfaceMaterial): StageSet {
       b.box(0.12, 0.05, 0.12, neon(0xffdca8, 2.4), at(-0.75, 1.84, 0.2));
     } else b.box(0.3, 0.09, 0.02, neon(PALETTE.cyan, 0.8), at(0, 0.98, 0.86));
     // Street lights going by outside.
-    const lights = new Builder();
+    const lights = new Builder(true);
     for (let i = 0; i < 12; i++) lights.box(0.06, 0.5 + rnd() * 1.4, 0.5 + rnd() * 1.2, { color: [PALETTE.magenta, PALETTE.cyan, 0xffb43c][i % 3]!, glow: 0.9 }, at(4 + rnd() * 2, 0.8 + rnd() * 1.4, -8 + i * 2.7));
     const passing = new Mesh(lights.build(), surface);
     g.add(passing);

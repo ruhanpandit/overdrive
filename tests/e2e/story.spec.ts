@@ -213,7 +213,7 @@ for (const [width, height] of [[800, 600], [600, 1000], [640, 360], [1024, 600]]
       if (plate && card) expect(card.y + card.height, 'title clear of the name plate').toBeLessThanOrEqual(plate.y);
     };
     // The longest line of the season first, in place of the one on screen.
-    const longest = SCENES.flatMap((s) => s.shots.flatMap((x) => x.beats.map((b) => b.says ?? ''))).reduce((m, t) => (t.length > m.length ? t : m));
+    const longest = SCENES.flatMap((s) => s.shots.flatMap((x) => x.lines.map((l) => l.says))).reduce((m, t) => (t.length > m.length ? t : m));
     await page.evaluate((t) => { document.querySelector('.caption')!.classList.add('long'); document.querySelector('.caption > span > span')!.textContent = t; }, longest);
     await fits();
     // Then a real walk through both scenes, line by line.

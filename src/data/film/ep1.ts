@@ -334,4 +334,159 @@ export const ep1: Record<string, Plan[]> = {
         L5$~E cam to=1.25,1.78,-2.86 f=16
         L5$ cam focus=^1.29,1.82,-2.86` }),
   ],
+  'ep1-2': [
+    shot({ gap: { 1: 1 }, tail: 1.1, live: true },
+      { set: 'studio', play: `
+        0 music play=studio
+        0 music level=0.35
+        0 Juno at=0,0.9,0,0.5 sit face=tv look=cam r=out l=lap
+        0 Juno kick
+        0.8 Juno kick
+        1.6 Juno kick
+        2.4 Juno kick
+        L1-0.9 Juno holdl=card
+        0 #cards at=0.7,1.02,0.1
+        L1/0.4 Juno r=open
+        0 Runner at=2.1,0.95,-90 l=rest hold=card_new r=near look=Juno
+        L1"does two laps"/0.6 Runner move=1.46,0.95 r=^0.72,1.36,1.02
+        L1"all alone"/0.4 Juno l=^0.62,1.34,1.05
+        L1"all alone"+0.45 Juno dropl
+        L1"all alone"+0.45 Runner drop
+        L1"all alone"+0.45 Juno holdl=card_two
+        L1"all alone"+0.45 sfx paper
+        L1"all alone"+0.5/0.6 Runner move=2.6,0.95 r=rest
+        L1"all alone"+0.6/0.4 Juno l=read look=#card_two
+        L1"so that the" Juno face=tv r=open
+        L1"so that the"$+0.1 Juno face=squint r=rest
+        L1"so that the insurance" Juno face=blank look=#card_two
+        L1"That can't"-0.2 Juno look=cam face=worry
+        L1"Is there" Juno look=-52,4 r=open
+        L1$+0.2 Juno face=tight
+        L1$+0.35 Juno look=-52,4 blink
+        0 cam at=-0.1,1.55,4.15 to=-0.28,1.58,0.7 f=26
+        0~L1"so that the"$ cam at=-0.12,1.55,3.25
+        E-0.55 text logo=1
+        E-0.55 sfx whoosh
+        E-0.4 music play=none` }),
+    shot({ gap: { 1: 0.9, 2: 0.7 }, tail: 0.5, live: false },
+      { set: 'road', spot: 'infield', light: 'day', play: `
+        0 music play=none
+        0 #records at=-7.4,-0.5,-1.6,90
+        0 You at=0,-0.95,-90 look=^-7.4,4.6,-1.6 wear=loose
+        0 Vega at=0.05,0.55,-90 look=^-7.4,4.6,-1.6 r=hip l=belly holdl=rag
+        0 Sable at=-51.4,24,75,9.85 wear=hood both=near hold=hose
+        0 #hose k=1
+        0 sfx hose
+        0.4 sfx bird
+        1.6 sfx hose
+        3.6 sfx bird
+        L1"See the gap"/0.4 Vega r=^-1.2,2.3,-0.1 grip=point
+        L1"That was Sable"/0.7 Vega r=rest grip=loose
+        L1"That was Sable"+0.45 #hose k=0
+        L1"Thirty"+0.7 #hose k=1
+        L1"Thirty"+0.7 sfx hose
+        L1"Thirty"+2.3 sfx hose
+        L2 sfx hose
+        L2+1.8 sfx hose
+        L2+3.6 sfx hose
+        L2+2.6 sfx bird
+        L2"next morning." Vega look=0,-16
+        L2"I was still"/0.5 Vega l=chest
+        0 cam at=6.4,0.8,0.1 to=-7,3.95,1.1 f=40 hand=0 blur=0.35 focus=#records` }),
+    shot({ gap: { 1: 0.8 }, tail: 1.3, live: false },
+      { set: 'road', spot: 'infield', light: 'day', play: `
+        0 #records at=-7.4,-0.5,-1.6,90
+        0 You at=0,0,90 look=0 wear=loose
+        0 Vega at=0.66,0.06,-90 look=^-7.4,5.2,-1.6 face=calm both=rest
+        0 sfx hose
+        L1-0.35 Vega look=You eyes=0,-0.5
+        L1/0.6 Vega r=^0.16,1.46,-0.03 l=^0.16,1.46,0.09
+        L1"out of respect"+0.1 Vega face=tight
+        L1"out of respect"$-0.1 You off=loose wear=strap
+        L1"out of respect"$+0.35 Vega pull
+        L1"out of respect"$+0.4 sfx zip
+        L1"out of respect"$+0.45 You nod
+        L1"Go on"-0.45/0.35 Vega r=^0.02,2.0,0.0 grip=flat l=rest
+        L1"Go on"/0.13 Vega r=^0.02,1.87,0.0
+        L1"Go on"+0.12 You nod
+        L1"Go on"+0.12 sfx tap
+        L1"Go on"+0.45/0.4 Vega r=rest look=You face=kind
+        L1$+0.1/0.7 You turn=0
+        L1$+0.75/1.2 You go=-0.5,1.6
+        L1$+0.35 Vega look=^-7.4,4.8,-1.6 face=sad
+        L1$+0.9 music play=bay
+        0 cam at=-0.42,1.72,-1.0 to=0.42,1.6,0.05 f=34 hand=0 focus=Vega blur=0.7` }),
+  ],
+  'ep1-3': [
+    shot({ gap: { 1: 0.8, 2: 0.7 }, tail: 1.8, live: false },
+      { set: 'road', spot: 'quay', play: `
+        0 music play=none
+        0 sfx murmur
+        0 #walkway at=7.6,4.6,24,180
+        0 #mortars at=-5.6,0,20
+        0 CrewA at=7.6,24.2,200,4.6 r=^7.7,5.72,23.5 l=^7.4,5.72,23.5 look=^7.5,5.7,23.5 wear=hood
+        0 cam at=0.4,1.5,-6 to=2.6,3.2,26 f=50 ease=none
+        0~L1"give it back" cam at=0.4,1.5,4
+        L1"give it back"-0.15 sfx boom
+        L1"give it back"-0.15 fx at=-11,6,34 size=2.8 firework
+        L1"give it back" fx sparks
+        L1"give it back"+0.3 fx at=-9,10,36 size=1.8 firework
+        L1"give it back"-0.12 fx white=0.7
+        L1"give it back"-0.1/0.5 fx white=0
+        L1"give it back"-0.15 cam shake=2
+        L1"give it back"/1.2 cam shake=0
+        L1"give it back"/0.2 CrewA prone both=head look=0,-20
+        L1"give it back"+0.9 fx at=-7.5,0.2,16 steam
+        L1"give it back"+1.2 sfx crackle
+        L2~L2$ cam to=7.6,5.5,24 f=11 ease=smooth
+        L2$-1.0/0.5 CrewA stand r=^7.2,6.7,23.6 look=cam
+        L2$-0.9 CrewA grip=fist
+        L2$+0.4 sfx dog
+        L2$+1.1 sfx dog
+        E-0.3 sfx dog` }),
+    shot({ gap: { 1: 0.9, 2: 0.7 }, tail: 0.05, live: false },
+      { set: 'road', spot: 'quay', play: `
+        0 sfx wind
+        5 sfx wind
+        10 sfx wind
+        0 @You at=-1.95,-1.5,0 lights=1
+        0 #six at=0.99,0.62,0.0,90 on=@You
+        0 You at=0.16,1.0,184 look=Onyx
+        0 Onyx at=0.12,-0.95,8 look=#six both=behind face=blank mood=still
+        L1"I did not"-0.2 Onyx tinyShake
+        L1"I did not" text plate=0
+        L2-0.5/0.8 Onyx look=0,-8
+        L2"There was no time"/0.8 Onyx both=fold
+        L2"I drove"-0.3 Onyx look=30,-14
+        0 cam at=-0.42,1.74,1.95 to=0.0,1.36,-0.95 f=36 focus=Onyx blur=0.6 hand=0.3
+        0~E cam at=-0.4,1.73,1.8` }),
+    shot({ gap: { 1: 0.6, 2: 0.8 }, tail: 2.4, live: false },
+      { set: 'road', spot: 'quay', light: 'side', play: `
+        0 Onyx at=0.12,-0.95,8 r=0.17,0.46,0.3 grip=fist l=rest look=30,-14 face=blank mood=still
+        L1-0.1/0.8 Onyx look=cam
+        L1"It weighed"/1.6 Onyx grip=flat
+        L1"It weighed"+0.6 Onyx eyes=-0.3,-0.6
+        L1$-0.2 Onyx eyes=0,0 blink
+        L2-0.4/0.6 Onyx r=rest grip=loose
+        L2$+0.3/2.2 Onyx go=-2.6,-1.8
+        L2$+0.4 sfx steps
+        5 sfx wind
+        0 cam at=0.3,1.72,0.42 to=0.12,1.67,-0.95 f=30 focus=Onyx blur=0.5` }),
+    shot({ gap: { 1: 1.1, 2: 0.6 }, tail: 0.5, live: false },
+      { set: 'road', spot: 'quay', play: `
+        0 music play=bay
+        0 You at=0.8,0,-90 look=^0,1.5,-14
+        0 Onyx at=0,-6,180
+        0~E Onyx go=0.1,-17
+        0 Vega at=-3,0.35,90 hold=gauge holdl=rag r=0.05,0.36,0.32 l=-0.02,0.4,0.36 look=^0,1.5,-14 face=worry
+        0~L1+0.6 Vega go=-0.8,0,90
+        0.6 Vega wipe
+        2.6 Vega wipe
+        L1"Did they say" Vega look=You
+        L2"Because" Vega look=^0,1.5,-14 face=tired
+        L2"I've said hello" Vega look=You face=worry
+        L2"about sixty times"-0.2/0.4 Vega r=0.3,0.86,0.3 look=^0,1.5,-14 face=smile
+        L2"about sixty times"+0.2 Vega wave
+        0 cam at=0.02,1.5,3.1 to=0,1.42,-1 f=33` }),
+  ],
 };

@@ -66,9 +66,9 @@ export class Person {
     const cloth: Finish = { color: k.body, rough: 0.75 }, dark: Finish = { color: k.suit ? 0x15131c : 0x1b1824, rough: 0.8 }, skin: Finish = { color: k.skin, rough: 0.7 };
     const trim: Finish = { color: k.visor, glow: k.suit ? 0 : 0.6, rough: 0.5 }, hair: Finish = { color: k.tint, rough: 0.6 }, shoe: Finish = { color: k.suit ? 0x0c0b11 : 0x2c2834, rough: 0.6 };
     const w = k.width ?? 1, up = k.hunch ?? 0;
-    const wear = (name: string, on: Object3D, make: (b: Builder) => void) => { const b = new Builder(); make(b); const m = this.mesh(b), g = this.worn.get(name) ?? new Group(); g.add(m); this.worn.set(name, g); if (!g.parent) on.add(g); };
+    const wear = (name: string, on: Object3D, make: (b: Builder) => void) => { const b = new Builder(true); make(b); const m = this.mesh(b), g = this.worn.get(name) ?? new Group(); g.add(m); this.worn.set(name, g); if (!g.parent) on.add(g); };
 
-    const body = new Builder();
+    const body = new Builder(true);
     block(body, [0.36 * w, 0.22], [0.31 * w, 0.2], 0.2, k.suit ? dark : cloth, 0, 0, 0);
     block(body, [0.47 * w, 0.27 * w], [0.35 * w, 0.21 * w], 0.42, cloth, 0, 0.16, 0);
     block(body, [0.2, 0.17], [0.44 * w, 0.24], 0.07, cloth, 0, 0.58, 0);
@@ -104,7 +104,7 @@ export class Person {
     }
     this.torso.add(this.mesh(body));
 
-    const head = new Builder();
+    const head = new Builder(true);
     if (k.hair === 'helmet') {
       const shell: Finish = { color: k.body, rough: 0.25, metal: 0.1 };
       block(head, [0.27, 0.31], [0.23, 0.27], 0.17, shell, 0, -0.02, 0.0);
@@ -147,11 +147,11 @@ export class Person {
         wear('hood', this.head, (b) => { block(b, [0.2, 0.27], [0.28, 0.3], 0.31, c, 0, -0.01, -0.05); for (const s of [-1, 1]) block(b, [0.04, 0.1], [0.05, 0.12], 0.3, c, s * 0.125, -0.03, 0.1); block(b, [0.24, 0.12], [0.27, 0.1], 0.06, c, 0, 0.24, 0.11); block(b, [0.19, 0.02], [0.19, 0.02], 0.13, { color: 0x07060a, rough: 1 }, 0, 0.13, 0.135); });
         wear('hoodDown', this.torso, (b) => block(b, [0.22, 0.13], [0.3, 0.16], 0.1, c, 0, 0.58, -0.15));
       }
-      const glass = new Builder(), pupil = new Builder(), eyes: Group[] = [], pupils: Mesh[] = [], lids: Mesh[] = [], brows: Mesh[] = [];
+      const glass = new Builder(true), pupil = new Builder(true), eyes: Group[] = [], pupils: Mesh[] = [], lids: Mesh[] = [], brows: Mesh[] = [];
       block(glass, [0.038, 0.01], [0.038, 0.01], 0.026, { color: 0xf4f0ff, rough: 0.4 }, 0, -0.013, 0);
       block(pupil, [0.017, 0.008], [0.017, 0.008], 0.02, { color: 0x0c0b11, rough: 0.4 }, 0, -0.01, 0);
       for (const s of [-1, 1]) {
-        const eye = new Group(), white = this.mesh(glass), p = this.mesh(pupil), lid = new Builder(), brow = new Builder();
+        const eye = new Group(), white = this.mesh(glass), p = this.mesh(pupil), lid = new Builder(true), brow = new Builder(true);
         // Closes from above and below, so a shut eye is a line.
         block(lid, [0.042, 0.004], [0.042, 0.004], 0.006, { color: 0x2a1a18, rough: 0.9 }, 0, -0.003, 0.006);
         const l = this.mesh(lid);
@@ -164,8 +164,8 @@ export class Person {
         this.head.add(eye, br);
         eyes.push(eye); pupils.push(p); lids.push(l); brows.push(br);
       }
-      const lipF: Finish = { color: 0x6a2c2e, rough: 0.8 }, part = (f: Finish, w: number, h: number, d = 0.012) => { const b = new Builder(); b.box(w, h, d, f); return this.mesh(b); }, z = k.beard ? 0.121 : 0.116;
-      const lip = part(lipF, 0.05, 0.008), corners = [part(lipF, 0.02, 0.008), part(lipF, 0.02, 0.008)], gap = part({ color: 0x3a1216, rough: 0.9 }, 0.056, 0.034, 0.008), teeth = part({ color: 0xf5f2ea, rough: 0.5 }, 0.05, 0.01, 0.011), tearsB = new Builder();
+      const lipF: Finish = { color: 0x6a2c2e, rough: 0.8 }, part = (f: Finish, w: number, h: number, d = 0.012) => { const b = new Builder(true); b.box(w, h, d, f); return this.mesh(b); }, z = k.beard ? 0.121 : 0.116;
+      const lip = part(lipF, 0.05, 0.008), corners = [part(lipF, 0.02, 0.008), part(lipF, 0.02, 0.008)], gap = part({ color: 0x3a1216, rough: 0.9 }, 0.056, 0.034, 0.008), teeth = part({ color: 0xf5f2ea, rough: 0.5 }, 0.05, 0.01, 0.011), tearsB = new Builder(true);
       for (const s of [-1, 1]) block(tearsB, [0.01, 0.006], [0.014, 0.006], 0.045, { color: 0xbfe4ff, glow: 0.5, rough: 0.1 }, s * 0.05, 0.078, 0.117);
       const tears = this.mesh(tearsB);
       for (const m of [lip, ...corners, gap, teeth]) { m.position.set(0, 0.052, z); this.head.add(m); }
@@ -180,7 +180,7 @@ export class Person {
     this.torso.position.y = 0.92;
 
     for (const side of [-1, 1]) {
-      const upper = new Group(), fore = new Group(), hand = new Group(), fingers = new Group(), index = new Group(), thumb = new Group(), a = new Builder(), f = new Builder(), palm = new Builder(), fi = new Builder(), ix = new Builder(), th = new Builder();
+      const upper = new Group(), fore = new Group(), hand = new Group(), fingers = new Group(), index = new Group(), thumb = new Group(), a = new Builder(true), f = new Builder(true), palm = new Builder(true), fi = new Builder(true), ix = new Builder(true), th = new Builder(true);
       const sleeve = k.coat !== undefined && !k.suit ? { color: k.coat, rough: 0.85 } : cloth, skinned: Finish = k.hair !== 'helmet' ? skin : { color: k.body === 0xd07a12 ? 0xc86a10 : 0x19a0a8, rough: 0.8 };
       block(a, [0.13 * w, 0.14 * w], [0.095 * w, 0.1 * w], 0.31, sleeve, 0, -0.29, 0);
       if (!k.suit && k.coat === undefined) block(a, [0.012, 0.05], [0.012, 0.04], 0.25, trim, side * 0.058 * w, -0.25, 0);
@@ -199,7 +199,7 @@ export class Person {
       this.torso.add(upper);
       this.arms.push({ upper, fore, hand, fingers, index, thumb, side, from: new Vector3(), now: new Vector3(), goal: {}, way: new Tween(1), curl: new Tween(0.45), point: new Tween(0.35) });
 
-      const thigh = new Group(), shin = new Group(), tb = new Builder(), sh = new Builder(), leg = k.suit ? dark : cloth;
+      const thigh = new Group(), shin = new Group(), tb = new Builder(true), sh = new Builder(true), leg = k.suit ? dark : cloth;
       block(tb, [0.165 * w, 0.18 * w], [0.12 * w, 0.13 * w], 0.45, leg, 0, -0.43, 0);
       block(sh, [0.12 * w, 0.13 * w], [0.095 * w, 0.1 * w], 0.42, leg, 0, -0.42, 0);
       if (!k.suit) block(tb, [0.012, 0.05], [0.012, 0.04], 0.36, trim, side * 0.074 * w, -0.4, 0);
