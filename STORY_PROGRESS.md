@@ -78,10 +78,10 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 9. ep2-3
 
-- [ ] ep2-3 shot 1: I've done eleven. That's eleven people I've put in a wall fo
-- [ ] ep2-3 shot 2: It went up at nine.
-- [ ] ep2-3 shot 3: You were going to hit Sable.
-- [ ] ep2-3 shot 4: Here's the bit that keeps me up. It's half before and half a
+- [x] ep2-3 shot 1: I've done eleven. That's eleven people I've put in a wall fo
+- [x] ep2-3 shot 2: It went up at nine.
+- [x] ep2-3 shot 3: You were going to hit Sable.
+- [x] ep2-3 shot 4: Here's the bit that keeps me up. It's half before and half a
 
 ### 10. ep2-end
 
