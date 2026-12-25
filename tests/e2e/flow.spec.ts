@@ -135,6 +135,8 @@ test('unplugging the active controller pauses and says so; switching devices nee
   await onScreen(page, 'pause');
   await expect(page.locator('.notice')).toContainText('Controller disconnected');
   await shot(page, 'pad-lost');
+  // A pause nobody asked for ignores presses for its first moment.
+  await page.waitForTimeout(900);
   await page.keyboard.press('Escape');
   await expect.poll(async () => (await state(page)).paused).toBe(false);
   const v = (await me(page)).vf;

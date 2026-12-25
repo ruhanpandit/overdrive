@@ -118,8 +118,20 @@ test('losing the graphics mid-race keeps the race, whatever is pressed', async (
   await advance(page, 12);
   const before = (await state(page)).race!;
   await lose(page, 700);
-  for (let i = 0; i < 6; i++) { await page.keyboard.press(i % 2 ? 'Enter' : 'Space'); await page.waitForTimeout(60); }
+  // Keep tapping through the loss, the recovery and the first half second of the pause screen.
+  await page.evaluate(async () => {
+    const o = window.__overdrive;
+    let since = 0;
+    for (let i = 0; !since || performance.now() - since < 500; i++) {
+      const code = i % 2 ? 'Enter' : 'Space';
+      window.dispatchEvent(new KeyboardEvent('keydown', { code }));
+      await new Promise((r) => setTimeout(r, 50));
+      window.dispatchEvent(new KeyboardEvent('keyup', { code }));
+      if (!since && o.getState().screen === 'pause') since = performance.now();
+    }
+  });
   await onScreen(page, 'pause');
+  await page.waitForTimeout(400);
   expect(loads).toBe(0);
   const after = (await state(page)).race!;
   expect([after.time, after.cars[0]!.progress]).toEqual([before.time, before.cars[0]!.progress]);

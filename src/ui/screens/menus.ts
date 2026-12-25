@@ -96,12 +96,14 @@ export function carScreen(g: GameApi): Screen {
   };
 }
 
+/** With a notice, the player did not ask to pause: for a moment, taps meant for driving do not resume. */
 export function pauseScreen(g: GameApi, notice: string | null): Screen {
+  const shown = performance.now(), resume = () => { if (!notice || performance.now() - shown > 800) g.resume(); };
   return {
-    name: 'pause', hints: { move: 'Move', confirm: 'Select', back: 'Resume' }, back: () => g.resume(),
+    name: 'pause', hints: { move: 'Move', confirm: 'Select', back: 'Resume' }, back: resume,
     el: h('div', {}, h('div', { class: 'panel dialog' }, h('h1', {}, 'Paused'), notice && h('p', { class: 'notice', role: 'alert' }, notice),
       h('nav', { class: 'list' },
-        button('resume', 'Resume', () => g.resume(), { 'data-initial': true }),
+        button('resume', 'Resume', resume, { 'data-initial': true }),
         button('restart', 'Restart', () => g.startRace()),
         button('settings', 'Settings', () => g.router.show(settingsScreen(g, () => g.router.show(pauseScreen(g, null))))),
         button('quit', g.event ? 'Back to season' : 'Quit', () => g.quit())))),
