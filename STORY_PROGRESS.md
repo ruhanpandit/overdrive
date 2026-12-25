@@ -31,9 +31,9 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 2. ep1-1
 
-- [ ] ep1-1 shot 1: You know Onyx. Four titles, hasn't smiled since the second o
-- [ ] ep1-1 shot 2: And in sixth place, for Bay 6, it's... 
-- [ ] ep1-1 shot 3: Who sent us this one?
+- [x] ep1-1 shot 1: You know Onyx. Four titles, hasn't smiled since the second o
+- [x] ep1-1 shot 2: And in sixth place, for Bay 6, it's... 
+- [x] ep1-1 shot 3: Who sent us this one?
 
 ### 3. ep1-2
 

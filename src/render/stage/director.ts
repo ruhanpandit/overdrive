@@ -426,7 +426,8 @@ export class Director {
     for (const x of this.things.values()) this.place1(x, t);
 
     if (this.set) {
-      this.set.tick?.(t);
+      // Nothing goes by outside a car that is parked.
+      if (this.stage?.take.drive !== 0) this.set.tick?.(t);
       if (this.set.screens) { this.set.screens.k = this.picture.one(t); this.set.screens.update(t); }
     }
 

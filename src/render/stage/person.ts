@@ -109,11 +109,11 @@ export class Person {
       const shell: Finish = { color: k.body, rough: 0.25, metal: 0.1 };
       block(head, [0.27, 0.31], [0.23, 0.27], 0.17, shell, 0, -0.02, 0.0);
       block(head, [0.2, 0.22], [0.275, 0.315], 0.14, shell, 0, 0.15, -0.005);
-      block(head, [0.03, 0.3], [0.03, 0.33], 0.02, { color: k.visor, glow: 1.6 }, 0, 0.275, -0.01);
+      block(head, [0.03, 0.3], [0.03, 0.33], 0.02, { color: k.visor, glow: 0.7 }, 0, 0.275, -0.01);
       block(head, [0.17, 0.05], [0.12, 0.05], 0.06, dark, 0, -0.01, 0.145);
       block(head, [0.24, 0.03], [0.23, 0.03], 0.1, { color: 0x0a090e, rough: 1 }, 0, 0.1, 0.14);
-      wear('visor', this.head, (b) => block(b, [0.25, 0.05], [0.24, 0.05], 0.1, { color: k.visor, glow: 1.3, rough: 0.2 }, 0, 0.1, 0.145));
-      wear('visorUp', this.head, (b) => block(b, [0.24, 0.05], [0.25, 0.05], 0.1, { color: k.visor, glow: 1, rough: 0.2 }, 0, 0.215, 0.1, at(0, 0, 0, 0, -0.35)));
+      wear('visor', this.head, (b) => block(b, [0.25, 0.05], [0.24, 0.05], 0.1, { color: k.visor, glow: k.body === 0xd07a12 ? 0.22 : 0.6, rough: 0.55 }, 0, 0.1, 0.145));
+      wear('visorUp', this.head, (b) => block(b, [0.24, 0.05], [0.25, 0.05], 0.1, { color: k.visor, glow: 0.7, rough: 0.2 }, 0, 0.215, 0.1, at(0, 0, 0, 0, -0.35)));
       // A chin strap, hanging loose or done up.
       wear('loose', this.head, (b) => { block(b, [0.018, 0.012], [0.018, 0.012], 0.15, { color: 0xb01030, rough: 0.8 }, 0.1, -0.17, 0.1); block(b, [0.03, 0.016], [0.03, 0.016], 0.025, { color: 0xd8d4e6, metal: 0.7, rough: 0.3 }, 0.1, -0.195, 0.1); });
       wear('strap', this.head, (b) => { for (const s of [-1, 1]) block(b, [0.018, 0.02], [0.018, 0.02], 0.09, { color: 0xb01030, rough: 0.8 }, s * 0.075, -0.075, 0.08, at(0, 0, 0, 0, 0, s * 0.35)); });

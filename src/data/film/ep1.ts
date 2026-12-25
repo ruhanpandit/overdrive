@@ -43,7 +43,7 @@ export const ep1: Record<string, Plan[]> = {
         L3-0.4 Sable look=^0.2,0.95,0.85
         L3+0.1 Sable look=-4,2 face=grin
         L3$-0.1/0.3 Sable l=^0.2,1.0,0.8
-        0 #label_DONT at=-0.02,1.0,0.82,-115 rot=-40,0,0
+        0 #label_DONT at=-0.1,1.03,0.86,-125 rot=-35,0,0
         0 cam at=-0.6,1.62,0.42 to=0.1,1.3,0.42 f=52 shake=0.45
         0 sfx crackle
         L2-0.2 sfx crackle` }),
@@ -229,5 +229,109 @@ export const ep1: Record<string, Plan[]> = {
         0 cam at=-2.6,1.8,1.62 to=-1.64,1.74,0.72 f=25 hand=0
         E-1~E fx black=1
         E-0.7/0.6 music level=0` }),
+  ],
+  'ep1-1': [
+    shot({ gap: { 1: 0.7, 2: 0.7 }, tail: 1.1 },
+      { set: 'road', spot: 'grid', play: `
+        0 music play=drums
+        0 music level=0.6
+        0 sfx murmur
+        3 sfx murmur
+        0 @Onyx at=0.2,-0.4,0 rev=0.2
+        0 Onyx at=0,2.6,0 both=fold face=blank look=24,6 mood=still
+        0 cam at=-0.55,0.45,5.6 to=0,1.24,2.6 f=36 blur=0.7 focus=Onyx
+        0~L1"Kestrel" cam at=-0.45,0.47,5.1` },
+      { set: 'road', at: 'L1"Kestrel"', spot: 'grid', play: `
+        0 @Kestrel at=0.1,-0.3,0 rev=0.15
+        0 Kestrel at=0.1,2.2,6 perch both=fold face=smile look=cam
+        L1"Kestrel"+1.4 Kestrel wink face=kind
+        L1"Kestrel"+2.3 Kestrel face=smile
+        L1"deliberate"-0.3 Kestrel nod
+        0 cam at=0.75,0.45,5.0 to=0.05,1.22,2.2 f=36 blur=0.7 focus=Kestrel
+        L1"Kestrel"~L1"Vega's back" cam at=0.6,0.47,4.5` },
+      { set: 'cabin', at: 'L1"Vega\'s back"', drive: 0, play: `
+        0 Vega at=0,0,0 drive both=wheel grip=grip gripl=grip face=tight look=0,0 eyes=0,0 mood=still
+        0 sfx murmur
+        L1"very brave"-0.5 Vega swallow
+        0 cam at=-0.62,1.12,1.35 to=0.02,1.22,0.1 f=36 blur=0.8 focus=Vega
+        L1"Vega's back"~L2-0.05 cam at=-0.55,1.13,1.2` },
+      { set: 'road', at: 'L2-0.05', spot: 'grid', play: `
+        0 @Prism at=0.1,-0.4,0 rev=0.2
+        0 Prism at=0,2.6,0 r=0.0,0.66,0.34 l=rest hold=camera grip=grip face=blank look=cam mood=still
+        0 cam at=0.5,0.45,5.2 to=0,1.14,2.6 f=36 blur=0.7 focus=Prism
+        L2~L2"And Halo" cam at=0.4,0.47,4.7` },
+      { set: 'road', at: 'L2"And Halo"-0.05', spot: 'grid', play: `
+        0 @Halo at=0.1,-0.4,0 rev=0.1
+        0 Halo at=0,2.6,0 both=rest look=0,0 mood=still
+        0 #moth at=0.6,2.3,3.1,20 k=1 scale=2
+        L2"We did"-0.6/0.7 #moth go=0.04,1.75,2.83,0
+        L2"We did"+0.1/0.2 #moth k=0
+        0 cam at=-0.45,0.5,4.6 to=0,1.46,2.6 f=30 blur=0.7 focus=Halo
+        L2"And Halo"~E cam at=-0.3,0.8,3.75 to=0.02,1.62,2.6` }),
+    shot({ gap: { 1: 1.6, 2: 0.25, 3: 0.45 }, tail: 0.5 },
+      { set: 'road', spot: 'grid', play: `
+        0 @Onyx at=-2.6,-13,0 rev=0.1
+        0 @Kestrel at=2.6,-10.5,0
+        0 @Prism at=-2.6,-8,0
+        0 @You at=2.6,-3.2,0 lights=1
+        0 @Halo at=-2.6,-3.5,0
+        0 #nameboard_ONYX at=-0.95,0,-11.6,12
+        0 #nameboard_KESTREL at=0.95,0,-9.2,-12
+        0 #nameboard_PRISM at=-1.0,0,-6.6,12
+        0 #nameboard_HALO at=-1.35,0,-2.2,16
+        0 #nameboard_YOU_tbc at=1.0,0,-2.1,-10 k=0
+        0 You at=0.05,-6.0,0 look=0,4
+        0~L1"it's"-0.9 You go=0.1,-0.1
+        L1"it's"-1.5/1.2 #nameboard_YOU_tbc k=0.44
+        L1"it's" #nameboard_YOU_tbc k=1
+        L1"it's" sfx power
+        L1"it's"-0.8/0.9 You turn=158 look=#nameboard_YOU_tbc
+        0 cam at=-0.1,1.3,-2.9 to=0.1,1.3,-6 f=40 ease=none
+        0~L1"it's"-0.9 cam at=-0.35,1.35,2.9
+        0~L1"it's"-0.9 cam to=0.25,1.3,-0.2
+        L1"it's"-0.9 cam ease=smooth
+        L1"it's"-0.7/1.6 cam at=0.72,1.74,1.75
+        L1"it's"-0.7/1.4 cam to=0.7,1.4,-2.1
+        L1"it's"-0.3 cam focus=#nameboard_YOU_tbc blur=0.4
+        0 sfx murmur
+        5 sfx murmur
+        L2"Is that how" You look=cam
+        L3 You look=#nameboard_YOU_tbc
+        L3$-0.35 sfx cheer` }),
+    shot({ gap: { 1: 1.3, 2: 0.5, 3: 0.4 }, tail: 1.8, live: false },
+      { set: 'control', play: `
+        0 music level=0.25
+        0 #screens say=mixed,vega k=0
+        0 Vane at=0.42,-1.12,8 perch off=coat,skirt holdl=sandwich l=knee r=desk face=chew look=-14,-4
+        0 #chair at=1.75,0,-0.15,150
+        0 #coat at=1.72,1.0,0.12,150
+        0 #chair_b at=-1.55,0,-0.55,180
+        0 Pell at=-1.55,-0.6,180 sit both=desk look=0,-6
+        0.1/1 Vane chew
+        L1-0.6 Vane face=calm look=#screens
+        L1-0.7 Vane look=^-1.2,1.7,-2.8
+        L1$ Vane look=Pell
+        L2"proper stamp" Pell look=Vane
+        L2$ Pell look=0,-6
+        L3 Vane face=smile
+        L3"it's a nice car"-0.2 Vane look=^-0.3,1.6,-2.8
+        L3"no sense" Vane r=0.0,0.36,0.2 look=0,30
+        L3"no sense"+0.7 Vane r=desk look=Pell
+        L3"What's Longshot" sfx tap
+        L4"hundred" Pell look=Vane
+        L4$ Pell look=0,-8
+        L5"Put that" Vane nod
+        L5"People love" Vane l=eat face=chew
+        L5"And keep" Vane l=^1.15,1.62,-1.75 look=^1.29,1.82,-2.86 face=calm
+        L5"All night" Vane l=knee look=Pell face=smile
+        L5"Thanks" Vane look=cam
+        L5$ Vane look=^1.29,1.82,-2.86
+        L5$+0.2~E #screens k=1
+        0 cam at=-0.7,1.72,2.35 to=-2.4,1.75,-2.8 f=38 blur=0.25
+        0.3~L1 cam to=-0.35,1.35,-1.2
+        0.5~L5"And keep" cam at=-0.2,1.55,1.1
+        L5"And keep"-0.4/1.6 cam to=0.92,1.62,-1.6 at=0.3,1.6,0.75
+        L5$~E cam to=1.25,1.78,-2.86 f=16
+        L5$ cam focus=^1.29,1.82,-2.86` }),
   ],
 };

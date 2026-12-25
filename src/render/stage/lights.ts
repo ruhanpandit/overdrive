@@ -21,7 +21,7 @@ export const RIGS: Record<string, Rig> = {
   potting: { hemi: [0xe8ffd8, 0x3a5a38, 0.95], sun: [0xfff4d0, 1.5, 0.6, 1, 0.5], env: 0.2, ...BAY }, tent: { hemi: [0xffe0b0, 0x4a3a30, 0.6], sun: [0xffdcb0, 1.2, 0.5, 0.75, 0.8], env: 0.12, lamp: [0xffb45a, 9, 0.1, 2.0, -2.9, 11], second: [0xff7a2c, 3.5, -1.6, 0.6, -1.8, 5] },
   cargo: { hemi: [0xe4ecff, 0x4a4e60, 0.65], sun: [0xf6f8ff, 1.2, 0.5, 0.9, 0.7], env: 0.16, ...BAY },
   // Deep red from above, cold blue from the screens, and Vane's lamp, the only warm thing in the room.
-  control: { hemi: [0x7a4058, 0x1c1828, 0.8], sun: [0xff3a30, 1.5, 0.12, 1, 0.25], env: 0.05, fixed: true, lamp: [0x7aa8ff, 20, -0.4, 1.7, -1.2, 8], second: [0xffb45a, 8, 3.55, 1.0, 1.0, 4.5] },
+  control: { hemi: [0x9a6070, 0x2a2438, 1.35], sun: [0xff5a4c, 2.1, 0.15, 0.9, 0.55], env: 0.05, fixed: true, lamp: [0x7aa8ff, 13, -0.4, 2.2, -2.3, 8], second: [0xffb45a, 8, 3.55, 1.0, 1.0, 4.5] },
   empty: { hemi: [0x3a3848, 0x14121c, 0.6], sun: [0xd8d4e8, 0.8, 0.9, 0.5, 0.6], env: 0.05, fixed: true, lamp: [0xf4e8d0, 12, 4.0, 1.6, 2.4, 8] },
   stage: { hemi: [0xd8b0f0, 0x3a2050, 0.75], sun: [0xfff4ec, 1.7, -0.25, 0.9, 0.9], env: 0.2, lamp: [0xff40e0, 30, -3, 3.4, -3.6, 12], second: [0x40d8ff, 30, 3, 3.4, -3.6, 12] },
   corridor: { hemi: [0xe8e4f4, 0x3a3648, 0.8], sun: [0xf8f4ff, 1, 0.4, 0.9, 0.8], env: 0.15 }, backstage: { hemi: [0xd8c4f0, 0x2a2238, 0.65], sun: [0xf4ecff, 1, 0.5, 0.8, 0.8], env: 0.12, lamp: [0xffe0b0, 10, 0, 2.4, 1.2, 8] },
