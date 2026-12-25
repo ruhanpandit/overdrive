@@ -77,7 +77,7 @@ export function referenceBot(c: CarState, track: Track, profile: Float64Array, o
 }
 
 /** What a driver needs to know about every car, itself included. */
-export interface Traffic { car: CarState; progress: number }
+export interface Traffic { car: CarState; progress: number; gone?: boolean }
 
 export interface Driver {
   profile: Float64Array;
@@ -114,7 +114,12 @@ export function createDriver(track: Track, p: CarParams, difficulty: Difficulty,
   };
 }
 
+/** Metres between the middles of two cars side by side. */
 const CLEARANCE = 3.4;
+/** The same, when choosing how near to come to somebody. Ends up a little less, because cars swing wide of their aim. */
+const ROOM = 4;
+/** Closer than this, one car's nose is beside the other's tail. */
+const OVERLAP = 6;
 
 export function drive(
   self: number, driver: Driver, traffic: readonly Traffic[], track: Track, p: CarParams, dt: number, out: CarInput,
@@ -122,15 +127,28 @@ export function drive(
   const me = traffic[self]!, c = me.car, { samples, n, ds } = track;
   const half = samples[c.i]!.w / 2 - 2.2;
   const ahead = (c.i + Math.round((8 + Math.max(0, c.vf) * 0.35) / ds)) % n, line = driver.path[ahead]!;
-  let want = line;
+  let want = line, lo = -half, hi = half, left = -half - 2, right = half + 2, limit = Infinity, yieldTo = Infinity, followed = false;
 
   // Move to the freer side of a slower car, and give room to one alongside.
   let nearest: number = AI.avoidDistance;
   for (let q = 0; q < traffic.length; q++) {
     if (q === self) continue;
     const o = traffic[q]!;
+    if (o.gone) continue;
     const gap = (o.progress - me.progress) * ds;
-    const side = o.car.d - c.d;
+    const side = o.car.d - c.d, closing = o.car.vf - c.vf;
+    // Hold the lane: never move toward a car alongside, or across the nose of one about to be.
+    // One squarely behind is simply following, so it has no claim to the space.
+    const claim = gap >= 0 ? gap < OVERLAP : -gap < OVERLAP + AI.cutInRoom + Math.max(0, closing) * AI.cutInTime && (-gap < OVERLAP || Math.abs(side) > 1.9);
+    if (claim) {
+      // Whoever is behind gives way.
+      if (gap > 0) yieldTo = Math.min(yieldTo, o.car.vf - 3);
+      // But never brakes in front of somebody.
+      else if (gap < -OVERLAP) followed = true;
+      if (side >= 0) { hi = Math.min(hi, Math.max(c.d - 0.5, o.car.d - ROOM)); right = Math.min(right, o.car.d); } else { lo = Math.max(lo, Math.min(c.d + 0.5, o.car.d + ROOM)); left = Math.max(left, o.car.d); }
+    }
+    // No way past yet: match the speed of the car in front instead of leaning on it.
+    if (gap > 0 && gap < AI.avoidDistance && Math.abs(side) < 2.1) limit = Math.min(limit, o.car.vf + Math.max(0, gap - 5) * AI.followGain);
     if (gap > 4.6 && gap < nearest && c.vf > o.car.vf + 0.5 && Math.abs(o.car.d - want) < CLEARANCE) {
       nearest = gap;
       want = o.car.d > 0 ? o.car.d - CLEARANCE : o.car.d + CLEARANCE;
@@ -138,12 +156,17 @@ export function drive(
       want = o.car.d - (side >= 0 ? CLEARANCE : -CLEARANCE);
     }
   }
-  want = clamp(want, -half, half) - line;
-  driver.offset += clamp(want - driver.offset, -7 * dt, 7 * dt);
+  // Boxed in: split the gap, or back out of one that is too narrow.
+  if (lo > hi) {
+    lo = hi = Math.max(-half, Math.min(half, (left + right) / 2));
+    if (right - left < 5.2 && !followed) limit = Math.min(limit, yieldTo);
+  }
+  want = clamp(want, lo, hi) - line;
+  driver.offset += clamp(want - driver.offset, -5 * dt, 5 * dt);
 
   // Off the ideal path the bend is tighter than planned.
-  const v = driver.profile[(c.i + 3) % n]! * driver.care * (1 - Math.min(0.12, Math.abs(driver.offset) * AI.offLineCaution));
-  out.steer = pursue(c, track, p, clamp(line + driver.offset, -half, half));
+  const v = Math.min(limit, driver.profile[(c.i + 3) % n]! * driver.care * (1 - Math.min(0.12, Math.abs(driver.offset) * AI.offLineCaution)));
+  out.steer = pursue(c, track, p, clamp(line + driver.offset, lo, hi));
   out.throttle = c.vf < v ? 1 : 0;
   out.brake = c.vf > v + 2 ? 1 : 0;
 

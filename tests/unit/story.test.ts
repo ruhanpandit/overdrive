@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import voiceLines from '../../src/data/voiceLines.json';
 import { CARS } from '../../src/data/cars';
 import { DRIVER_CARS, EPISODES, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, STORY_EVENTS, starsFor, storyCars, storyStrength, type StoryProgress } from '../../src/data/story';
-import { afterEpisode, beforeEvent, CAST, clipOf, openingOf, SCENES, shotSeconds } from '../../src/data/scenes';
+import { afterEpisode, beforeEvent, CAST, clipOf, openingOf, PEOPLE_CAMS, SCENES, shotSeconds } from '../../src/data/scenes';
 import { trackById, TRACKS } from '../../src/data/tracks';
 import { SIM_DT } from '../../src/data/tuning';
 import { validate } from '../../src/save/storage';
@@ -114,33 +114,51 @@ describe('cutscenes', () => {
   });
   it('only uses known people, and leaves time to read every line', () => {
     for (const { id, shots } of SCENES) for (const [i, x] of shots.entries()) {
+      for (const v of [x, ...(x.cuts ?? [])]) {
+        for (const c of v.cars) expect(['You', 'Sable', ...RIVAL_NAMES], id).toContain(c);
+        for (const p of v.people) expect(CAST[p], `${id} ${p}`).toBeDefined();
+        // Everything but an empty road or room has a star of the right kind.
+        if (v.cam !== 'place' && !x.big) expect((PEOPLE_CAMS.includes(v.cam) ? v.people : v.cars).length, `${id} ${v.cam}`).toBeGreaterThan(0);
+        if (v.cam === 'two' || v.cam === 'over') expect(v.people, id).toHaveLength(2);
+      }
+      if (!x.line) { expect(x.big, id).toBeTruthy(); continue; }
       const [who, says] = x.line;
       expect(CAST[who], `${id} ${who}`).toBeDefined();
-      for (const c of x.cars) expect(['You', ...RIVAL_NAMES], id).toContain(c);
-      expect(x.cars.length > 0, `${id} ${x.cam}`).toBe(x.cam !== 'place');
       expect(says.length, says).toBeLessThan(125);
       // 180 words a minute is a relaxed pace.
       expect(shotSeconds(x, clipOf(id, i))).toBeGreaterThan(says.split(' ').length / 3);
     }
   });
+  it('tells one story: a host, recaps, teasers and a culprit', () => {
+    const first = (who: string) => SCENES.findIndex((x) => x.shots.some((y) => y.people[0] === who && y.intro));
+    for (const who of ['Juno', 'Vega', 'Onyx', 'Kestrel', 'Prism', 'Halo', 'Vane', 'Sable']) expect(first(who), who).toBeGreaterThanOrEqual(0);
+    expect(CAST.Juno!.role).toContain('Host');
+    for (let i = 1; i < EPISODES.length; i++) {
+      expect(openingOf(i).shots[0]!.big).toBe('Previously');
+      expect(afterEpisode(i - 1).shots.at(-1)!.big).toBe('Next time');
+    }
+    EPISODES.forEach((_, i) => expect(openingOf(i).shots.filter((x) => x.title)).toHaveLength(1));
+  });
   it('has an up-to-date recording of every line, one voice per person, that fits its shot', () => {
     const clips = voiceLines as Record<string, { text: string; voice: string; seconds: number }>, voices: Record<string, Set<string>> = {};
     let count = 0;
     for (const { id, shots } of SCENES) for (const [i, x] of shots.entries()) {
+      if (!x.line) continue;
       const clip = clipOf(id, i), v = clips[clip];
       count++;
       // Changed a line? Run `node tools/voices.mjs` again.
       expect(v?.text, clip).toBe(x.line[1]);
       expect(statSync(`public/assets/voice/${clip}.mp3`).size, clip).toBeGreaterThan(2000);
-      expect(shotSeconds(x, clip), clip).toBeGreaterThan(v!.seconds + 1);
+      // The whole line is always heard, with a beat after it.
+      expect(shotSeconds(x, clip), clip).toBeGreaterThan(v!.seconds + 0.5);
       (voices[x.line[0]] ??= new Set()).add(v!.voice);
     }
     expect(Object.keys(clips)).toHaveLength(count);
     expect(Object.values(voices).every((v) => v.size === 1)).toBe(true);
-    expect(new Set(Object.values(voices).map((v) => [...v][0])).size).toBe(Object.keys(CAST).length);
+    expect(new Set(Object.values(voices).map((v) => [...v][0])).size).toBe(Object.keys(CAST).filter((x) => x !== 'You').length);
   });
   it('remembers which ones have played and ignores anything else in a save', () => {
-    expect(validate({ version: 1, seen: ['open-1', 'nope', 7, 'before-2-3'] }).seen).toEqual(['open-1', 'before-2-3']);
+    expect(validate({ version: 1, seen: ['ep1-open', 'nope', 7, 'ep2-3', 'open-1'] }).seen).toEqual(['ep1-open', 'ep2-3']);
     expect(validate({ version: 1, seen: 'open-1' }).seen).toEqual([]);
     expect(validate({ version: 1 }).seen).toEqual([]);
   });

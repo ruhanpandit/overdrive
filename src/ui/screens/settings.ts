@@ -45,6 +45,11 @@ export function unitsRow(g: GameApi): Row {
   return { id: 'units', label: 'Speed units', text: () => (s.units === 'mph' ? 'mph' : 'km/h'), step: () => { s.units = s.units === 'mph' ? 'kmh' : 'mph'; } };
 }
 
+export function miniMapRow(g: GameApi): Row {
+  const s = g.store.data.settings;
+  return { id: 'minimap', label: 'Mini-map', text: () => (s.miniMap === 'turn' ? 'Turns with you' : 'Whole track'), step: () => { s.miniMap = s.miniMap === 'turn' ? 'track' : 'turn'; } };
+}
+
 export function settingsScreen(g: GameApi, leave: () => void): Screen {
   const s = g.store.data.settings, changed = () => { g.store.save(); g.settingsChanged(); };
   const volume = (id: 'master' | 'music' | 'effects', label: string): Row => ({
@@ -56,7 +61,7 @@ export function settingsScreen(g: GameApi, leave: () => void): Screen {
   const again = () => g.router.show(settingsScreen(g, leave));
   const rows = [
     volume('master', 'Master volume'), volume('music', 'Music'), volume('effects', 'Effects'),
-    quality, unitsRow(g), damageRow(g),
+    quality, unitsRow(g), miniMapRow(g), damageRow(g),
     toggle('shake', 'Camera shake'), toggle('vibration', 'Controller vibration'),
   ];
   return {

@@ -4,6 +4,9 @@ import type { Race } from '../sim/race';
 import { formatTime, h, ordinal, svg } from './dom';
 import { mapShape } from './trackMap';
 
+/** Metres from the player to the side of the turning map. */
+const MAP_REACH = 125;
+
 /** Text node that only touches the DOM when its value changes. */
 class Label {
   private last = '';
@@ -38,6 +41,9 @@ export class Hud {
   private readonly wreckBox = h('div', { class: 'hud-damage' }, this.wreck);
   private readonly zones = [...this.wreck.querySelectorAll<SVGPathElement>('[data-z]')].map((el) => ({ el, key: el.dataset.z as keyof Damage, shown: -1 }));
   private dots: SVGCircleElement[] = [];
+  private turned: SVGGElement | null = null;
+  private wholeMap = '';
+  private mapMode: Settings['miniMap'] | '' = '';
   private project: (x: number, z: number) => [number, number] = () => [0, 0];
   private messageLeft = 0;
   private lastBoost = -1;
@@ -60,8 +66,11 @@ export class Hud {
     this.aim.set(knockout ? '' : formatTime(target));
     const m = mapShape(race.track);
     this.project = m.project;
-    const el = svg(`<svg viewBox="${m.viewBox}" aria-hidden="true"><path class="edge" d="${m.path}"/><path class="line" d="${m.path}"/>
-      <path class="start" d="M-26 0H26" transform="translate(${m.start.x} ${m.start.y}) rotate(${m.start.angle + 90})"/>${race.cars.map((c) => `<circle r="${c.isPlayer ? 19 : 13}" class="${c.isPlayer ? 'me' : 'rival'}"/>`).reverse().join('')}</svg>`);
+    const el = svg(`<svg viewBox="${m.viewBox}" aria-hidden="true"><g><path class="edge" d="${m.path}"/><path class="line" d="${m.path}"/>
+      <path class="start" d="M-26 0H26" transform="translate(${m.start.x} ${m.start.y}) rotate(${m.start.angle + 90})"/>${race.cars.map((c) => `<circle r="${c.isPlayer ? 19 : 13}" class="${c.isPlayer ? 'me' : 'rival'}"/>`).reverse().join('')}<path class="me arrow" d="M0-11 8 9 0 5-8 9Z"/></g></svg>`);
+    this.turned = el.querySelector('g');
+    this.wholeMap = m.viewBox;
+    this.mapMode = '';
     this.dots = [...el.querySelectorAll('circle')].reverse();
     this.map.replaceChildren(el);
     this.showDamage(race);
@@ -93,7 +102,19 @@ export class Hud {
     if (text) this.count.className = `count show${text === 'GO' ? ' go' : ''}`;
   }
 
-  update(race: Race, best: number, units: Settings['units'], dt: number): void {
+  /** Whole track, or a round window that keeps the player's heading at the top. */
+  private setMap(mode: Settings['miniMap']): void {
+    if (mode === this.mapMode) return;
+    this.mapMode = mode;
+    const turn = mode === 'turn';
+    this.map.classList.toggle('turns', turn);
+    this.map.firstElementChild!.setAttribute('viewBox', turn ? `${-MAP_REACH} ${-MAP_REACH * 1.35} ${MAP_REACH * 2} ${MAP_REACH * 2}` : this.wholeMap);
+    this.dots.forEach((d, i) => d.setAttribute('r', String(turn ? 7 : i ? 13 : 19)));
+    if (!turn) this.turned!.removeAttribute('transform');
+  }
+
+  update(race: Race, best: number, { units, miniMap }: Pick<Settings, 'units' | 'miniMap'>, dt: number): void {
+    this.setMap(miniMap);
     if (this.countLeft > 0 && (this.countLeft -= dt) <= 0) this.setCount('');
     const p = race.player;
     this.pos.set(ordinal(p.position));
@@ -125,6 +146,11 @@ export class Hud {
       const [x, y] = this.project(c.car.x, c.car.z);
       this.dots[i]?.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
     });
+    if (miniMap === 'turn') {
+      const [x, y] = this.project(p.car.x, p.car.z), deg = (p.car.yaw * 180) / Math.PI;
+      this.turned!.setAttribute('transform', `rotate(${deg.toFixed(2)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})`);
+      this.turned!.lastElementChild!.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-deg).toFixed(2)})`);
+    }
     if (this.messageLeft > 0) {
       this.messageLeft -= dt;
       if (this.messageLeft <= 0) this.message.className = 'message';

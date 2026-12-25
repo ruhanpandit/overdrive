@@ -1,7 +1,7 @@
-import { Color, DirectionalLight, HemisphereLight, InstancedMesh, Mesh, Scene, type Material, type Object3D, type Texture } from 'three';
+import { Color, DirectionalLight, Group, HemisphereLight, InstancedMesh, Mesh, Scene, type Material, type Object3D, type Texture } from 'three';
 import type { Heard } from '../audio/scene';
 import type { CarId } from '../data/cars';
-import { sceneCar, type Shot } from '../data/scenes';
+import { sceneCar, type View } from '../data/scenes';
 import type { TrackDef } from '../data/tracks';
 import { RIVAL_NAMES, type Race, type RaceCar } from '../sim/race';
 import { createRng } from '../sim/rng';
@@ -9,11 +9,14 @@ import { buildTrack, emptySample, sampleAt, wrapIndex, type Track } from '../sim
 import { RaceCamera } from './camera';
 import { Cinema, type Actor } from './cinema';
 import { CarView, GhostView, RIVAL_LIVERIES } from './carView';
+import { Blast } from './fx/blast';
 import { Particles } from './fx/particles';
 import { SkidMarks } from './fx/skid';
 import { Streaks } from './fx/streaks';
 import type { Models } from './models';
 import { PALETTE, THEMES, type Theme } from './palette';
+import { Person } from './people';
+import { buildRoom, disposeRoom, ROOM_LIGHT, type Room } from './sets';
 import type { QualityPreset, Renderer } from './renderer';
 import { buildScenery } from './scenery';
 import { Placer } from './scenery/place';
@@ -58,6 +61,13 @@ export class World {
   private ghost: GhostView | null = null;
   private readonly cinema: Cinema;
   private actors: Actor[] = [];
+  private people: Person[] = [];
+  private readonly rooms = new Map<Room, Group>();
+  private room: Room | null = null;
+  private blast: Blast | null = null;
+  private readonly hemi: HemisphereLight;
+  /** True for the frame in which something blew up. */
+  bang = false;
   private time = 0;
 
   constructor(readonly def: TrackDef, private readonly models: Models, renderer: Renderer, emblem: Texture | null) {
@@ -68,7 +78,8 @@ export class World {
     this.env = makeEnvironment(renderer.gl, t, t.panels);
     this.scene.environment = this.env.texture;
     this.scene.environmentIntensity = t.env;
-    this.scene.add(new HemisphereLight(t.hemi.sky, t.hemi.ground, t.hemi.intensity));
+    this.hemi = new HemisphereLight(t.hemi.sky, t.hemi.ground, t.hemi.intensity);
+    this.scene.add(this.hemi);
     this.sun = new DirectionalLight(t.sun.color, t.sun.intensity);
     const cam = this.sun.shadow.camera;
     cam.left = cam.bottom = -42;
@@ -132,6 +143,13 @@ export class World {
     this.shown = [];
     this.actors.forEach((a) => a.view.dispose());
     this.actors = [];
+    this.people.forEach((p) => p.dispose());
+    this.people = [];
+    this.rooms.forEach((r) => disposeRoom(r, this.surface));
+    this.rooms.clear();
+    this.blast?.dispose();
+    this.blast = null;
+    this.light(null, false);
     this.ghost?.dispose();
     this.ghost = null;
   }
@@ -233,22 +251,43 @@ export class World {
     this.sparks.update(dt, this.viewport);
     this.frame.forEach((f) => f(this.time));
     // Snap the shadow camera to whole metres so its edges do not crawl.
-    const [dx, dy, dz] = this.theme.sun.dir, l = 120 / Math.hypot(dx, dy, dz), sx = Math.round(x), sz = Math.round(z);
+    const [dx, dy, dz] = this.lamp ?? this.theme.sun.dir, l = 120 / Math.hypot(dx, dy, dz), sx = Math.round(x), sz = Math.round(z);
     this.sun.position.set(sx + dx * l, y + dy * l, sz + dz * l);
     this.sun.target.position.set(sx, y, sz);
   }
 
   viewport = 720;
   /** How bright this track is drawn, against 1 for Neon City. */
-  get exposure(): number { return this.theme.exposure ?? 1; }
+  get exposure(): number { return this.room ? 1 : this.theme.exposure ?? 1; }
+  private lamp: [number, number, number] | null = null;
 
-  /** Sets up one shot of a cutscene. Cars already in the scene are kept for the next one. */
-  shoot(shot: Shot, take: number, player: CarId): void {
+  /** Rooms have their own light, and people outdoors get a lamp on their faces. No lights are added, so no shader is rebuilt. */
+  private light(room: Room | null, people: boolean): void {
+    const t = this.theme, r = room && ROOM_LIGHT[room];
+    this.room = room;
+    this.hemi.color.set(r ? r.sky : t.hemi.sky);
+    this.hemi.groundColor.set(r ? r.ground : t.hemi.ground);
+    this.hemi.intensity = r ? 1.25 : people ? Math.max(1.3, t.hemi.intensity) : t.hemi.intensity;
+    this.sun.color.set(r ? r.lamp : people ? 0xffe9d6 : t.sun.color);
+    this.sun.intensity = r ? r.power : people ? Math.max(2.3, t.sun.intensity) : t.sun.intensity;
+    const flip = this.cinema.reversed ? -1 : 1;
+    this.lamp = r ? [-0.55 * flip, 0.9, 0.9 * flip] : null;
+    if (people && !r) {
+      // From behind the camera, to its left.
+      const { tx, tz } = this.cinema.facing;
+      this.lamp = [(tx * 0.9 - tz * 0.5) * flip, 0.8, (tz * 0.9 + tx * 0.5) * flip];
+    }
+  }
+
+  /** Sets up one shot of a cutscene. Cars, people and rooms already built are kept for the next one. */
+  shoot(view: View, take: number, player: CarId, speaker = '', boom = false): void {
     if (this.shown.length) this.clearCars();
     this.smoke.clear();
     this.sparks.clear();
     this.skid.clear();
-    const cast = shot.cars.map((name) => {
+    this.blast?.clear();
+    this.bang = false;
+    const cast = view.cars.map((name) => {
       const car = sceneCar(name, player);
       let a = this.actors.find((x) => x.name === name);
       if (!a) {
@@ -258,12 +297,35 @@ export class World {
       return a;
     });
     for (const a of this.actors) a.view.root.visible = cast.includes(a);
-    this.cinema.begin(shot.cam, cast, take);
+    const people = view.people.map((name) => {
+      let p = this.people.find((x) => x.name === name);
+      if (!p) this.people.push((p = new Person(name, this.surface).addTo(this.scene)));
+      return p;
+    });
+    for (const p of this.people) p.root.visible = people.includes(p);
+    const room = view.at === 'road' ? null : view.at;
+    if (room && !this.rooms.has(room)) {
+      const g = buildRoom(room, this.surface);
+      this.rooms.set(room, g);
+      this.scene.add(g);
+    }
+    this.rooms.forEach((g, name) => (g.visible = name === room));
+    if (boom && !this.blast) this.blast = new Blast(this.scene, this.surface);
+    this.cinema.speaker = speaker;
+    this.cinema.begin(view, cast, people, take, boom);
+    this.light(room, people.length > 0);
   }
 
   film(dt: number, still: boolean): Heard[] {
     this.time += dt;
     this.cinema.update(dt, still);
+    this.bang = this.cinema.bang;
+    if (this.bang) {
+      const star = this.actors.find((a) => a.view.root.visible && a.view.root.position.equals(this.cinema.bangAt));
+      if (star) star.view.root.visible = false;
+      this.blast!.fire(this.cinema.bangAt, this.cinema.bangPush, this.sparks, this.smoke, star ? 1 : 2.2);
+    }
+    this.blast?.update(dt * this.cinema.pace);
     this.streaks.update(this.camera.camera, 0, false, false, dt);
     const f = this.cinema.focus;
     this.finishFrame(f.x, f.y, f.z, dt);

@@ -25,13 +25,13 @@ This follows the team's original UI map: Start Screen > Play > Track Selection >
 | Start | OVERDRIVE wordmark over a live 3D city scene with a slow camera. Play, Story, Time Trial, Settings. Small credit: "M.O.N.C.H. Studios" |
 | Track select | Nine tracks: name, length, map outline drawn from the spline, your best lap |
 | Season | Story only. Six episodes, their three events with stars, rival strength, damage and speed units |
-| Cutscene | Story only. Filmed live with the game's cars: an opening per episode, one before each event, one after each main event. Plays once; next, skip, and watch again from the briefing. Every line is spoken and captioned, over engine, crowd and background sound |
+| Cutscene | Story only. A thriller told like television, filmed live with the game's cars, blocky low-poly people and four sets (studio, garage, control room, winners' stage): an opening with a recap per episode, a scene before each event, and an ending with a teaser after each main event. Juno is the host. The plot is summarised at the top of `src/data/scenes.ts`. Plays once; next, skip, and watch again from the briefing. Every line is spoken and captioned, over engine, crowd and background sound |
 | Briefing | Story only. The event's track live behind the dialogue, the rules, and what each star takes |
 | Car select | Rotating 3D car on a reflective floor, four stat bars (speed, acceleration, grip, drift) |
 | Race | HUD as described below |
 | Pause | Resume, Restart, Settings, Quit |
 | Results | Finishing order, total time, best lap, new-record marker. Race again, Change track, Menu |
-| Settings | Master/music/effects volume, quality (low/medium/high/auto), camera shake, controller vibration, speed units (km/h or mph), controls and controller remapping |
+| Settings | Master/music/effects volume, quality (low/medium/high/auto), camera shake, controller vibration, speed units (km/h or mph), mini-map (whole track, or a close view that turns with the player), controls and controller remapping |
 
 **HUD:** position (3/6), lap (2/3), current and best lap, speed, boost meter, minimap. Also a wrong-way warning, countdown and lap split messages. Keep the centre of the screen clear.
 

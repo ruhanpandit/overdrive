@@ -12,6 +12,8 @@ export interface Settings {
   quality: 'auto' | 'low' | 'medium' | 'high';
   shake: boolean; vibration: boolean; units: 'kmh' | 'mph';
   damage: DamageLevel;
+  /** The whole track, or a close view that turns with the player. */
+  miniMap: 'track' | 'turn';
 }
 export interface Ghost { car: CarId; lap: number; /** x, z in 5 cm and yaw in mrad, delta-coded at 15 Hz. */ data: number[] }
 export interface TrackRecord { lap: number; car: CarId; ghost: Ghost | null }
@@ -28,7 +30,7 @@ export interface SaveData {
 
 export const defaults = (): SaveData => ({
   version: 1,
-  settings: { master: 0.8, music: 0.6, effects: 0.8, quality: 'auto', shake: true, vibration: true, units: 'kmh', damage: 'light' },
+  settings: { master: 0.8, music: 0.6, effects: 0.8, quality: 'auto', shake: true, vibration: true, units: 'kmh', damage: 'light', miniMap: 'track' },
   records: {}, pads: {},
   last: { track: 'neon-city', car: 'zenra', difficulty: 50 },
   story: {}, seen: [],
@@ -56,6 +58,7 @@ export function validate(raw: unknown): SaveData {
     master: unit(s.master, o.master), music: unit(s.music, o.music), effects: unit(s.effects, o.effects),
     quality: oneOf(s.quality, ['auto', 'low', 'medium', 'high'], o.quality),
     shake: flag(s.shake, o.shake), vibration: flag(s.vibration, o.vibration), units: oneOf(s.units, ['kmh', 'mph'], o.units), damage: oneOf(s.damage, DAMAGE_LEVELS, o.damage),
+    miniMap: oneOf(s.miniMap, ['track', 'turn'], o.miniMap),
   };
   if (isObject(raw.records)) for (const id of trackIds) {
     const r = raw.records[id];

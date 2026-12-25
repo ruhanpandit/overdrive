@@ -117,3 +117,15 @@ Asked for by the player: "can you add sounds to the cutscenes?", "say out the wo
 - **Checked:** a speech recogniser transcribed all 80 clips: 28 differences in 1202 words, nearly all spelling (such as "11,000"). Clip loudness is within about 5 dB.
 - **Not verified:** nobody has listened to the acting, or to the balance of voices, engines and music.
 - Final run: 124 unit tests and 61 browser tests pass, build and lint clean.
+
+## Legal racing, a real story with people in it, and a turning mini-map
+Asked for by the player: the fifth-place car always cuts in at the start ("only legal racing", but keep the difficulty), cutscenes like a TV racing show with "an actual story line", Juno clearly the host, "render actual people" in the cars' blocky style, and a mini-map that turns with the driver.
+- **Cut-in:** the fifth car started on the left, 4.5 m ahead of the player, with its own lane on the far right. In 432 scripted starts a rival crossed the player's lane in 315 and touched in 165 (154 of them that car). Now everyone's lane is on the side they start from, nobody moves toward a car alongside or across the nose of one about to be, a boxed-in car splits the gap or yields, and nobody leans on a car they cannot pass. Same starts: 0 cut-ins, 28 contacts, looked into and mostly the flat-out script running into the back of a car braking for a bend.
+- **Difficulty:** kept. Average best laps are within 1% of before at 0, 50, 75 and 100.
+- **Story:** all 30 scenes rewritten as one plot, summarised at the top of `src/data/scenes.ts`, with recaps, teasers, fast cuts and explosions. Our own characters and plot. Briefings match. New scene ids, so everybody sees the new scenes.
+- **People:** ten characters in the script, nine of them seen, built in code (`src/render/people.ts`), and four sets (`src/render/sets.ts`). Juno has a desk with their name on it, a microphone, and "Host of Overdrive Live" beside every line.
+- **Voices:** 103 lines rendered again, 2.9 MB. A speech recogniser found 23 differences in 1416 words, nearly all spelling.
+- **Shot length:** a shot now ends 0.6 s after its line instead of 1.1 s, for pace. The unit test was changed to match (at least 0.5 s).
+- **Mini-map:** Settings > Mini-map, "Whole track" (default) or "Turns with you".
+- **Not verified:** nobody has listened to the voices, and how the racing feels to a person.
+- Final run: 135 unit tests and 62 browser tests pass, build and lint clean.

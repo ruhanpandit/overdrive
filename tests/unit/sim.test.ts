@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CARS } from '../../src/data/cars';
 import { TRACKS } from '../../src/data/tracks';
-import { CAR, SIM_DT, type CarParams, type Difficulty } from '../../src/data/tuning';
+import { CAR, RACE, SIM_DT, type CarParams, type Difficulty } from '../../src/data/tuning';
 import { referenceBot, speedProfile } from '../../src/sim/ai';
 import { createCar, idleInput, stepCar, WALL_MARGIN, type CarInput } from '../../src/sim/car';
 import { Race, type RaceOptions } from '../../src/sim/race';
@@ -260,6 +260,44 @@ describe('10. laps', () => {
     for (const r of race.cars) {
       expect(r.finishTime).toBeGreaterThan(20);
       if (r.estimated) expect(r.finishTime).toBeGreaterThan(race.player.finishTime);
+    }
+  });
+});
+
+describe('legal racing', () => {
+  /** Follows the player's own grid lane flat out, `late` seconds after the lights. */
+  const start = (def: (typeof TRACKS)[number], difficulty: number, late: number) => {
+    const race = new Race({ track: def, playerCar: 'zenra', difficulty, seed: 1, mode: 'race' }), t = race.track, input = idleInput();
+    const was = new Map<number, number>(), cutIn: string[] = [];
+    race.start();
+    while (race.time < 5) {
+      const { car: c, params: p } = race.player, look = 8 + c.vf * 0.35, s = t.samples[(c.i + Math.round(look / t.ds)) % t.n]!;
+      const e = Math.atan2(s.x - s.tz * RACE.gridSide - c.x, s.z + s.tx * RACE.gridSide - c.z) - c.yaw;
+      input.steer = Math.max(-1, Math.min(1, -(2 * c.vf * Math.sin(e)) / look / Math.max(0.05, Math.min(c.vf / p.minRadius, p.latAccel / Math.max(c.vf, 1)) || 1)));
+      input.throttle = race.time >= late ? 1 : 0;
+      race.step(SIM_DT, input);
+      for (const r of race.cars) if (!r.isPlayer) {
+        const gap = (r.progress - race.player.progress) * t.ds, side = Math.abs(r.car.d - c.d), before = was.get(r.index) ?? side;
+        // Ahead or alongside. Dropping in behind somebody is fair.
+        if (gap > -4.8 && gap < 9 && side < 2.1 && before >= 2.1) cutIn.push(`${def.id} at ${difficulty}: ${r.name}, ${gap.toFixed(1)} m ahead`);
+        was.set(r.index, side);
+      }
+    }
+    return cutIn;
+  };
+  for (const def of TRACKS) it(`${def.name}: nobody cuts across a player who holds their lane off the line`, () => {
+    for (const difficulty of [0, 25, 50, 75, 100]) for (const late of [0, 0.25]) expect(start(def, difficulty, late)).toEqual([]);
+  });
+  it('rivals do not drive into each other', () => {
+    for (const def of TRACKS) {
+      const race = new Race({ track: def, playerCar: 'zenra', difficulty: 75, seed: 3, mode: 'race', laps: 2, bot: true });
+      let touching = 0;
+      race.start();
+      for (let t = 0; t < 45; t += SIM_DT) {
+        race.step(SIM_DT, idleInput());
+        for (const a of race.cars) for (const b of race.cars) if (a.index < b.index && !a.isPlayer && Math.abs(a.progress - b.progress) * race.track.ds < 4.4 && Math.abs(a.car.d - b.car.d) < 1.95) touching += SIM_DT;
+      }
+      expect(touching, def.id).toBeLessThan(0.25);
     }
   });
 });

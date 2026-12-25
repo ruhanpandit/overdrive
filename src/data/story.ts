@@ -44,10 +44,10 @@ export const DRIVER_CARS: Record<string, CarId> = { Vega: 'zenra', Onyx: 'quinqu
 export const EPISODES: Episode[] = [
   {
     name: 'Late Entry', offset: -20, prize: 'retura',
-    about: 'A driver drops out an hour before the season opener. The producers call you.',
+    about: 'A year ago the leader\'s car exploded on live television. Tonight you get the empty seat.',
     events: [
       { id: '1-1', kind: 'race', name: 'Cold Open', track: 'neon-city', laps: 2,
-        brief: [['Juno', 'Welcome to Overdrive Live. Five names you know, and one that was added to the board an hour ago.'], ['Vega', 'That seat was my teammate\'s. Finish in the top three and they\'ll let you keep it.']],
+        brief: [['Juno', 'Welcome to Overdrive Live. I\'m Juno. Tonight, five names you know, and one we added an hour ago.'], ['Vega', 'That seat was my teammate\'s. Finish in the top three and they\'ll let you keep it.']],
         won: ['Juno', 'The late entry is on the board. Somebody find out how to spell the name.'] },
       { id: '1-2', kind: 'hotlap', name: 'Screen Test', track: 'overdrive-oval', laps: 2,
         brief: [['Juno', 'Empty stadium, two laps, every camera on you. Your best one goes on the board.']],
@@ -59,7 +59,7 @@ export const EPISODES: Episode[] = [
   },
   {
     name: 'Hard Contact', offset: -12, prize: 'goliath',
-    about: 'Kestrel drives a wrecking ball and doesn\'t like new faces.',
+    about: 'Somebody is paying Kestrel to put you in a wall.',
     events: [
       { id: '2-1', kind: 'race', name: 'Dusk Shift', track: 'desert-run', laps: 2,
         brief: [['Vega', 'The desert is all long bends. Whoever keeps their speed through them wins.'], ['Kestrel', 'Or whoever is left.']],
@@ -69,16 +69,16 @@ export const EPISODES: Episode[] = [
         won: ['Prism', 'You were never last when it mattered. I checked the data.'] },
       { id: '2-3', kind: 'duel', name: 'Grudge Match', track: 'reactor-loop', laps: 2, rival: 'Kestrel',
         brief: [['Kestrel', 'Just us, half a mile underground. Nowhere to hide.'], ['Juno', 'One car against one car. Only the winner gets paid.']],
-        won: ['Kestrel', 'Take the Goliath. I have three more.'] },
+        won: ['Kestrel', 'Fair. Take the envelope. Take the Goliath too, I have three more.'] },
     ],
   },
   {
     name: 'On Location', offset: -5, prize: 'quinque',
-    about: 'Glass gardens, open sky, polar ice. The ratings follow you out.',
+    about: 'Glass gardens, open sky, polar ice. Somewhere out there is the proof.',
     events: [
       { id: '3-1', kind: 'hotlap', name: 'Hothouse', track: 'glasshouse', laps: 2,
-        brief: [['Prism', 'I hold the show\'s lap record in these gardens. I would like to see the attempt.']],
-        won: ['Prism', 'That was not a lucky lap. I have recalculated my season.'] },
+        brief: [['Prism', 'I hold the lap record in these gardens. Please break it. Loudly, and in front of everybody.']],
+        won: ['Prism', 'Two minutes exactly. I have most of my files back, and you have my record.'] },
       { id: '3-2', kind: 'knockout', name: 'Lights Out', track: 'skybridge',
         brief: [['Juno', 'Six cars start above the clouds. One leaves every twenty seconds. By road, we hope.'], ['Halo', 'Don\'t look down.']],
         won: ['Juno', 'I have been told to stop asking what is under the clouds.'] },
@@ -89,17 +89,17 @@ export const EPISODES: Episode[] = [
   },
   {
     name: 'House Rules', offset: 0,
-    about: 'Someone upstairs would like the champion to stay champion.',
+    about: 'Vane would like the champion to stay champion.',
     events: [
       { id: '4-1', kind: 'race', name: 'Prime Time', track: 'reactor-loop', laps: 3,
         brief: [['Vega', 'Back down to the reactor. Everyone else got new engines this morning. We got a memo.'], ['Juno', 'I just read the cards they hand me. Drive well.']],
         won: ['Vega', 'New engines, same result. I kept the memo.'] },
       { id: '4-2', kind: 'duel', name: 'Proof', track: 'desert-run', laps: 2, rival: 'Prism',
-        brief: [['Prism', 'I was asked to slow you down. I said I would rather race you.'], ['Prism', 'Beat me, and I will tell you who asked.']],
-        won: ['Prism', 'The order came from Onyx\'s team. Now you know what I know.'] },
+        brief: [['Prism', 'I was asked to slow you down. I said I would rather race you.'], ['Prism', 'Beat me, and the files are yours.']],
+        won: ['Prism', 'Every command, every date, and Vane\'s name on all of it. Now you know what I know.'] },
       { id: '4-3', kind: 'knockout', name: 'Sudden Death', track: 'glasshouse',
         brief: [['Onyx', 'I never asked them for help.'], ['Juno', 'It is warm in the gardens tonight, and not from the lamps. Last car out, every twenty seconds, no second chances.']],
-        won: ['Onyx', 'I sacked my team this morning. Next time there are no excuses for either of us.'] },
+        won: ['Onyx', 'I sacked my team this morning. From now on, whatever I win, I win.'] },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const EPISODES: Episode[] = [
   },
   {
     name: 'Season Finale', offset: 12,
-    about: 'The last night leaves the planet. Four titles against one season.',
+    about: 'Win the title, and you get sixty seconds on air that nobody can cut.',
     events: [
       { id: '6-1', kind: 'race', name: 'Zero Hour', track: 'orbital-ring', laps: 3,
         brief: [['Juno', 'Final night, and we have run out of planet. Everyone races the ring once before the title.']],
@@ -129,7 +129,7 @@ export const EPISODES: Episode[] = [
         won: ['Prism', 'Updated the model.'] },
       { id: '6-3', kind: 'duel', name: 'The Title', track: 'orbital-ring', laps: 3, rival: 'Onyx',
         brief: [['Vega', 'No traffic, no weather, no ground. Just you and Onyx.'], ['Onyx', 'No team orders, no memo. Show me.']],
-        won: ['Onyx', 'It was getting dull at the top. Congratulations, champion.'] },
+        won: ['Onyx', 'You have sixty seconds, champion. Make them count.'] },
     ],
   },
 ];

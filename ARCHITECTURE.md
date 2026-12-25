@@ -103,3 +103,6 @@ Headless browsers often use software rendering, which is very slow. In e2e tests
 
 ## Hosting
 Static `dist/` with relative asset paths (`base: './'`). Include a `netlify.toml` with the build command, publish folder and long-lived caching for hashed files. Do not deploy.
+
+## Cutscenes
+`src/data/scenes.ts` is the script: shots with a camera, a place, cars, people, a line and optional extra angles. `render/cinema.ts` places everybody and moves the camera, `render/people.ts` builds the characters in code, `render/sets.ts` builds the rooms 400 m above the track, and `render/fx/blast.ts` does explosions. All of it is made on demand and freed when a race starts. Rooms change the colour and direction of the existing lights rather than adding any, so no shader is rebuilt.

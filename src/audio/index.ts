@@ -146,7 +146,19 @@ export class AudioSystem {
     }
   }
 
-  sceneShot(clip: string, electric: boolean[], opts: { title: boolean; plate: boolean; cheer: boolean }): void {
+  /** Another angle while the same line goes on. */
+  sceneCut(electric: boolean[], indoors: boolean): void {
+    this.scene?.shot(electric, { title: false, plate: false, cheer: false, indoors });
+  }
+
+  boom(): void {
+    if (!this.mix) return;
+    blip(this.mix, 92, 1.5, 0.8, 'sine', 24);
+    burst(this.mix, 1500, 1.7, 0.75);
+    burst(this.mix, 4200, 0.35, 0.3, 'bandpass');
+  }
+
+  sceneShot(clip: string, electric: boolean[], opts: { title: boolean; plate: boolean; cheer: boolean; indoors: boolean }): void {
     const s = this.scene;
     if (!s) return;
     s.quiet();

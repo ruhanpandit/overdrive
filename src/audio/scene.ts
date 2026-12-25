@@ -22,6 +22,7 @@ export class SceneSounds {
   private voice: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
   private wasBoosting = false;
   private cheer = 0;
+  private indoors = false;
   private t = 0;
 
   constructor(private readonly mix: Mixer, theme: ThemeId) {
@@ -33,7 +34,8 @@ export class SceneSounds {
   }
 
   /** A new shot with these cars, nearest to the action first. True means electric. */
-  shot(electric: boolean[], opts: { title: boolean; plate: boolean; cheer: boolean }): void {
+  shot(electric: boolean[], opts: { title: boolean; plate: boolean; cheer: boolean; indoors: boolean }): void {
+    this.indoors = opts.indoors;
     this.dropCars();
     const { ctx } = this.mix;
     this.cars = electric.map((e, k) => {
@@ -51,7 +53,7 @@ export class SceneSounds {
 
   update(dt: number, heard: Heard[], top: number): void {
     this.t += dt;
-    this.air.set(this.airLevel * (0.8 + 0.2 * Math.sin(this.t * 0.7)), 1 + 0.12 * Math.sin(this.t * 0.43));
+    this.air.set(this.airLevel * (this.indoors ? 0.25 : 1) * (0.8 + 0.2 * Math.sin(this.t * 0.7)), 1 + 0.12 * Math.sin(this.t * 0.43));
     this.cheer = Math.max(0, this.cheer - dt / 7);
     this.crowd.set(this.cheer * (0.3 + 0.07 * Math.sin(this.t * 9) * Math.sin(this.t * 2.3)), 1 + this.cheer * 0.3);
     this.cars.forEach((c, k) => {

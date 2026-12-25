@@ -216,20 +216,20 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   await onScreen(page, 'scene');
   const line = () => page.locator('.caption > span > span').innerText();
   await expect(page.locator('.title')).toContainText('Late Entry');
+  await expect(page.locator('.caption')).toContainText('Host of Overdrive Live');
   const first = await line();
-  // By itself.
-  await advance(page, 11);
-  const second = await line();
-  expect(second).not.toBe(first);
-  await expect(page.locator('.plate')).toContainText('Vega');
+  // By itself, through the explosion, to the host.
+  await advance(page, 14);
+  expect(await line()).toContain('your host');
+  await expect(page.locator('.plate')).toContainText('Juno');
   // Enter moves on, but a double tap does not swallow a line.
   await page.waitForTimeout(300);
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
-  await expect.poll(line).toContain('anybody in that seat');
+  await expect.poll(line).toContain('Nobody ever explained');
   await page.waitForTimeout(200);
   const third = await line();
-  expect(third).toContain('anybody in that seat');
+  expect(third).toContain('Nobody ever explained');
   // The same line comes back after the graphics do.
   await page.evaluate(() => {
     const g = document.querySelector('canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!;
@@ -244,9 +244,9 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   await page.evaluate(() => window.__overdrive.renderOnce());
   await page.screenshot({ path: 'test-results/shots/story-scene.png' });
   // Left alone, it reaches the briefing.
-  await advance(page, 60);
+  await advance(page, 75);
   await onScreen(page, 'briefing');
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('overdrive.v1')!).seen)).toEqual(['open-1', 'before-1-1']);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('overdrive.v1')!).seen)).toEqual(['ep1-open', 'ep1-1']);
   await page.keyboard.press('Escape');
   await onScreen(page, 'season');
   await page.locator('[data-nav="1-1"]').click();
@@ -320,7 +320,7 @@ test('cutscenes are spoken over engine sound, stop cleanly, and only click when 
 
 test('the season can be restarted, after asking, and nothing else is lost', async ({ page }) => {
   await page.addInitScript((story) => {
-    if (!localStorage.getItem('overdrive.v1')) localStorage.setItem('overdrive.v1', JSON.stringify({ version: 1, story, seen: ['open-1', 'before-1-1'], settings: { units: 'mph' }, records: { 'neon-city': { lap: 45, car: 'retura', ghost: null } }, last: { track: 'neon-city', car: 'goliath', difficulty: 70 } }));
+    if (!localStorage.getItem('overdrive.v1')) localStorage.setItem('overdrive.v1', JSON.stringify({ version: 1, story, seen: ['ep1-open', 'ep1-1'], settings: { units: 'mph' }, records: { 'neon-city': { lap: 45, car: 'retura', ghost: null } }, last: { track: 'neon-city', car: 'goliath', difficulty: 70 } }));
   }, Object.fromEntries(STORY_EVENTS.slice(0, 7).map((e) => [e.id, 3])));
   const save = () => page.evaluate(() => JSON.parse(localStorage.getItem('overdrive.v1')!));
   await open(page);

@@ -15,7 +15,7 @@ import { damageRow, row, strengthRow, unitsRow } from './settings';
 export interface StoryOutcome { event: StoryEvent; race: Race; stars: Stars; strength: number; /** What this result opened, in plain words. */ opened: string[]; champion: boolean }
 
 const stars = (n: number, of = 3) => h('span', { class: 'stars', role: 'img', 'aria-label': `${n} of ${of} stars` }, ...Array.from({ length: of }, (_, i) => h('i', { class: i < n ? 'on' : '' })));
-const says = (lines: Line[]) => h('dl', { class: 'says' }, ...lines.flatMap(([who, text]) => [h('dt', {}, who), h('dd', {}, text)]));
+const says = (lines: Line[]) => h('dl', { class: 'says' }, ...lines.flatMap(([who, text]) => [h('dt', {}, who === 'Juno' ? 'Juno, your host' : who), h('dd', {}, text)]));
 
 /** What one, two and three stars take. */
 function goals(e: StoryEvent, strength: number): [stars: number, text: string][] {

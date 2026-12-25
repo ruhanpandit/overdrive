@@ -76,11 +76,11 @@ export const SHOCK_FADE = 40;
 
 export const AI = {
   /** These three are for rival strength 0, 25, 50, 75 and 100. Fraction of latAccel used to plan corner speed: */
-  cornerGrip: [0.55, 0.7, 0.82, 0.91, 0.98],
+  cornerGrip: [0.557, 0.713, 0.838, 0.93, 0.995],
   /** How much of the racing line they use. */
   lineUse: [0, 0.3, 0.55, 0.8, 1],
   /** Planned braking. The cars can do 32. */
-  planBrake: [18, 20, 23, 26, 28],
+  planBrake: [18, 20, 23.5, 27, 29.5],
   maxGrip: 1,
   /** Metres kept between the racing line and the wall. */
   lineMargin: 3,
@@ -94,6 +94,11 @@ export const AI = {
   rubberBand: 0.04,
   lineOffset: 0.3,
   avoidDistance: 25,
+  /** Clear road a rival leaves before moving in front of somebody: metres, plus seconds at the speed they are catching up. */
+  cutInRoom: 9,
+  cutInTime: 0.9,
+  /** m/s of extra speed allowed per metre of gap to a car that is in the way. */
+  followGain: 2.4,
 };
 
 /** Reads a five-entry table at a rival strength from 0 to 100. */

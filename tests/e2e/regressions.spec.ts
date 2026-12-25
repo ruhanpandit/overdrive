@@ -156,3 +156,33 @@ test('car select and results fit small windows', async ({ page }) => {
   }
   expect(problems).toEqual([]);
 });
+
+test('the mini-map can turn with the player, and the choice is changed mid-race and saved', async ({ page }) => {
+  const problems = watch(page);
+  await open(page, 'track=neon-city&bot=1&autostart=1');
+  await advance(page, 5);
+  const turn = () => page.locator('.hud-map svg > g').getAttribute('transform');
+  expect(await turn()).toBeNull();
+  await expect(page.locator('.hud-map .arrow')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await page.locator('[data-nav=settings]').click();
+  await expect(page.locator('[data-nav=minimap] b')).toHaveText('Whole track');
+  await page.locator('[data-nav=minimap]').click();
+  await expect(page.locator('[data-nav=minimap] b')).toHaveText('Turns with you');
+  await page.keyboard.press('Escape');
+  await page.locator('[data-nav=resume]').click();
+  for (const s of [1, 7, 5]) {
+    await advance(page, s);
+    // Heading at the top: the map is turned by exactly the car's own heading.
+    const yaw = (((await me(page)).yaw * 180) / Math.PI) % 360, angle = Number(/rotate\(([-\d.]+)/.exec((await turn())!)![1]) % 360;
+    expect(Math.abs(((angle - yaw + 540) % 360) - 180)).toBeLessThan(1);
+    // And the player's arrow stays put, pointing up.
+    const map = (await page.locator('.hud-map').boundingBox())!, arrow = (await page.locator('.hud-map .arrow').boundingBox())!;
+    expect(Math.abs(arrow.x + arrow.width / 2 - map.x - map.width / 2)).toBeLessThan(2);
+    expect(arrow.y + arrow.height / 2).toBeGreaterThan(map.y + map.height * 0.55);
+  }
+  await shot(page, 'hud-turning-map');
+  await open(page);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('overdrive.v1')!).settings.miniMap)).toBe('turn');
+  expect(problems).toEqual([]);
+});

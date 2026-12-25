@@ -252,10 +252,13 @@ export class Game implements GameApi {
     this.stage = 'menu';
     this.audio.music(trackById(e.track).theme);
     const { data } = this.store, owned = storyCars(data.story), car = owned.includes(data.last.car) ? data.last.car : owned[0]!;
-    this.audio.startScene(trackById(e.track).theme, scene.shots.map((_, i) => clipOf(scene.id, i)));
-    this.cutscene = new Cutscene(scene, (shot, take) => {
-      this.world?.shoot(shot, take, car);
-      this.audio.sceneShot(clipOf(scene.id, take), shot.cars.slice(0, 2).map((n) => carById(sceneCar(n, car)).electric), { title: take === 0 && !!scene.title, plate: !!shot.intro, cheer: take === 0 && scene.id.startsWith('after') });
+    this.audio.startScene(trackById(e.track).theme, scene.shots.flatMap((x, i) => (x.line ? [clipOf(scene.id, i)] : [])));
+    this.cutscene = new Cutscene(scene, (view, take, shot, cut) => {
+      this.world?.shoot(view, take, car, shot.line?.[0], !!shot.boom && cut === 0);
+      const electric = view.cars.slice(0, 2).map((n) => carById(sceneCar(n, car)).electric);
+      // Later angles of the same shot leave the voice running.
+      if (cut) this.audio.sceneCut(electric, view.at !== 'road');
+      else this.audio.sceneShot(shot.line ? clipOf(scene.id, scene.shots.indexOf(shot)) : '', electric, { title: !!shot.title || !!shot.big, plate: !!shot.intro, cheer: view.at === 'stage', indoors: view.at !== 'road' });
     }, () => {
       if (!data.seen.includes(scene.id)) { data.seen.push(scene.id); this.store.save(); }
       this.play(e, scenes.slice(1), then);
@@ -446,7 +449,10 @@ export class Game implements GameApi {
       // Another screen may be in front, such as controller setup.
       if (this.router.current !== this.cutscene.screen) { this.audio.hushScene(); return; }
       this.cutscene.tick(dt);
-      if (this.cutscene && this.world) this.audio.updateScene(dt, this.world.film(dt, this.calm.matches));
+      if (this.cutscene && this.world) {
+        this.audio.updateScene(dt, this.world.film(dt, this.calm.matches));
+        if (this.world.bang) this.audio.boom();
+      }
     } else this.world?.cruise(dt);
   }
 
@@ -492,7 +498,7 @@ export class Game implements GameApi {
     world.viewport = this.renderer.height;
     world.camera.shakeAmount = settings.shake && !this.calm.matches ? 1 : 0;
     world.update(race, this.accumulator / SIM_DT, dt, { lookBack: this.input.lookBack, streaks: !this.calm.matches, ghost: g ? { ...g, u: this.nearest(g.x, g.z) } : null });
-    this.hud.update(race, this.store.data.records[race.def.id]?.lap ?? 0, settings.units, dt);
+    this.hud.update(race, this.store.data.records[race.def.id]?.lap ?? 0, settings, dt);
     this.audio.updateRace(race, dt, true, race.phase === 'countdown' ? input.throttle : p.input.throttle);
 
     if (this.resultsIn > 0) {

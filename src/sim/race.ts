@@ -115,8 +115,9 @@ export class Race {
       const params = { ...def.params };
       const spread = count > 1 ? ((i % RACE.cars) / (RACE.cars - 1)) * 2 - 1 : 0;
       const car = createCar(track, track.n - samplesBack, lane);
-      const driver = createDriver(track, params, opts.difficulty, rng, isPlayer ? 0 : spread * AI.lineOffset);
-      driver.offset = lane;
+      const driver = createDriver(track, params, opts.difficulty, rng, isPlayer ? 0 : Math.sign(lane) * Math.abs(spread) * AI.lineOffset);
+      // Pull away straight ahead: everyone's own lane is on the side of the road they start from.
+      driver.offset = lane - driver.path[car.i]!;
       this.cars.push({
         index: i, name: isPlayer ? 'You' : (entry?.name ?? RIVAL_NAMES[i - 1]!), def, isPlayer, params, car, input: idleInput(), driver,
         progress: -samplesBack, nextCheckpoint: 0, lapsDone: 0, lapStart: 0, lastLap: 0, bestLap: 0,
