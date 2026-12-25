@@ -226,6 +226,8 @@ for (const [width, height] of [[800, 600], [600, 1000], [640, 360], [1024, 600]]
       await page.keyboard.press('Enter');
       await page.waitForTimeout(60);
       if ((await state(page)).screen === 'scene') await fits();
+      // The title may come up later in its shot. Wait for it rather than walk past it.
+      if (!titles && (await page.evaluate(() => document.querySelector('.screen-scene .title')?.textContent))) { await expect(page.locator('.screen-scene .title')).toBeVisible(); await fits(); }
     }
     expect(steps).toBeGreaterThan(15);
     expect(titles).toBeGreaterThan(0);
