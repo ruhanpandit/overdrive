@@ -45,3 +45,33 @@ Compared with `0001-0300.mkv`, `OVERDRIVE-RENDER.png` and the Instagram renders.
 - `tests/e2e/content.spec.ts` scripts a drift, a boost and a wall hit and checks smoke, skid marks, field of view, streaks and sparks. Screenshots looked at.
 - Drift smoke was almost invisible at speed because it was left behind too fast. Fixed.
 - After 12 track changes, geometries and textures are flat and one audio source (menu music) remains.
+
+## Changes after the player's first session (passed)
+Asked for by the player. `SPEC.md` and `PHYSICS.md` were edited to match.
+- **Collisions:** the two-circle contact in `PHYSICS.md` left gaps at the waist and corners, so racing cars overlapped by up to 1.12 m. Cars are now oriented boxes sized from the converted models, against each other and the walls. Worst overlap in full races is 0.002 m (`tests/unit/contact.test.ts`).
+- **Damage:** Off, Light (default) or Realistic, for every car. Front, rear, left and right are tracked separately and cost top speed, acceleration and grip. Realistic adds a steering pull. Bodywork crumples, lights go out, a wrecked nose smokes, and the HUD shows the four zones. A wrecked car keeps at least 70% of its top speed, so a race can always be finished. Time Trial has none, so best laps stay comparable.
+- **Rival strength:** 0 to 100 in steps of 5, default 50. The old Easy, Normal and Hard are 25, 50 and 75, and old saves are converted. Mean lap time falls at every step of 25 on every track.
+- Realistic races at 50 and 100 finish on all three tracks with no car stuck (`tests/unit/damage.test.ts`).
+- The first version of the box collisions raised allocations to 385 bytes per step. Passing the size object instead of two numbers brought it back to 97 (limit 150).
+
+## Phase 7: finish (11 of 12 items passed; item 9 only partly)
+Definition of done, `SPEC.md` section 9:
+
+| # | Evidence |
+|---|---|
+| 1 | Fresh `git clone`, `npm install`, `npm run check`: exit 0, 52 unit and 29 browser tests |
+| 2, 3 | `flow.spec.ts`: menu to "race again", once with keyboard only and once with a mocked pad only |
+| 4 | `content.spec.ts`: all tracks and cars |
+| 5 | `sim.test.ts`: three clean laps on every track in every car |
+| 6 | Production build with `assets/models` deleted: raced to the results screen, no console output |
+| 7 | Browser tests fail on any console message. A real-time three-lap race was also silent |
+| 8 | `saves.spec.ts`: reload, corrupt, hostile and blocked storage |
+| 9 | Whole build is 1.9 MB. At most 132 draw calls and 357k triangles. **Frame time met only while the laptop is cool**, see below. The sim step allocates about 97 bytes (boxed numbers, no objects) against a budget of none |
+| 10 | Screenshots of every screen and track looked at. Comparison notes under Phase 4 |
+| 11 | No match in `src`, `index.html`, `public`, `README.md` or the build |
+| 12 | `README.md` |
+
+- **Frame time** (High, 1080p, Radeon 780M, on battery, waiting for the GPU every frame): the median was about 11.5 ms on a cool machine and 17 to 22 ms once it throttled, p95 27 to 29 ms. So 60 fps is not guaranteed on High on this laptop. The Auto quality setting is there for that. The build from before damage was added, alternated with the new one, gave the same figures. Not measured on mains power.
+- Rebuilding a dented body takes about 3 to 8 ms, once per hit, with a few peaks of 17 ms.
+- **Independent test** by a fresh agent, before the changes above: all 12 items passed, with p95 frame time marginal. It found ten defects, all fixed and covered by `regressions.spec.ts`.
+- **Not verified:** physical controllers, Firefox and Safari, and how it feels to a person beyond the player's first session.
