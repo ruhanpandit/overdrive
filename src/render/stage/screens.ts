@@ -1,7 +1,7 @@
 import { CanvasTexture, SRGBColorSpace } from 'three';
 
 /** What the control room's screens and the studio's big screen can show. Drawn here, in the same blocks as everything else. */
-export type Picture = 'mixed' | 'dark' | 'vega' | 'advert' | 'duel' | 'loop' | 'race' | 'hug' | 'sable' | 'juno' | 'parked' | 'odds' | 'halo' | 'closing' | 'bay';
+export type Picture = 'mixed' | 'dark' | 'vega' | 'advert' | 'duel' | 'loop' | 'twelve' | 'race' | 'hug' | 'sable' | 'juno' | 'parked' | 'odds' | 'halo' | 'closing' | 'bay';
 type G = CanvasRenderingContext2D;
 const W = 256, H = 144;
 
@@ -22,6 +22,7 @@ function draw(g: G, what: Picture, t: number, k: number, i: number): void {
   g.fillRect(0, 0, W, H);
   if (what === 'dark') return;
   if (what === 'mixed') return draw(g, (['race', 'halo', 'race', 'juno', 'odds', 'race', 'loop', 'advert', 'race', 'bay', 'race', 'odds', 'juno', 'race', 'halo', 'race'] as Picture[])[i]!, t + i * 1.3, 0, i);
+  if (what === 'twelve') return draw(g, [5, 8, 11, 14].includes(i) ? 'loop' : i === 6 ? 'race' : 'mixed', t, 0, i);
   if (what === 'vega') { g.fillStyle = '#17202a'; g.fillRect(0, 0, W, H); g.fillStyle = '#ffd98a'; g.fillRect(20, 20, 50, 30); const s = 1.4 + k * 1.9; face(g, W / 2, 62 + k * 14, s, '#c98f6a', '#241a2a', '#2c2838', { tail: true, turn: Math.sin(t * 0.6) * 0.4 }); }
   else if (what === 'advert') { g.fillStyle = '#4a1ab0'; g.fillRect(0, 0, W, H); g.fillStyle = '#f000f0'; g.fillRect(0, H - 34, W, 34); face(g, 78, 62, 2.4, '#7d4e36', '#8d5cff', '#5a1fd0', { smile: 1, crest: true }); words(g, 'ONYX', 186, 58, 40, '#ffffff'); words(g, 'DRIVES', 186, 86, 22, '#ffc766'); words(g, 'LONGSHOT', 128, H - 9, 24, '#ffffff'); }
   else if (what === 'duel') { road(g, '#2a1850', t); car(g, 104 + Math.sin(t * 2) * 3, 112, 3, '#e8e4f0'); car(g, 162 + Math.sin(t * 2.3) * 3, 112, 3, '#6a2ae0'); }

@@ -48,7 +48,7 @@ export const COMMANDS = {
 } as const;
 export const ORDERS = { person: ['drop', 'dropl', 'mute'], prop: [], car: ['boom', 'flare'], cam: [], light: [], music: [], sfx: [], fx: ['boom', 'firework', 'dust', 'sparks', 'smoke', 'snow', 'steam', 'splash'], text: [] } as const;
 export type Kind = keyof typeof COMMANDS;
-export const THEMES = ['drive', 'drums', 'studio', 'bay', 'bay2', 'band', 'none'] as const;
+export const THEMES = ['drive', 'drums', 'studio', 'bay', 'bayoff', 'bay2', 'band', 'none'] as const;
 export type Theme = (typeof THEMES)[number];
 export const SOUNDS = [
   'applause', 'cheer', 'gasp', 'murmur', 'static', 'click', 'clunk', 'tap', 'taps', 'paper', 'tear', 'wrench', 'ratchet', 'dog', 'ring', 'beep', 'buzz', 'drip', 'steps', 'step', 'thump', 'groan', 'creak', 'hose', 'pour', 'hum', 'humup', 'bird', 'boom', 'bang', 'door', 'gravel', 'wind',

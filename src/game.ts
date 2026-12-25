@@ -152,6 +152,9 @@ export class Game implements GameApi {
   /** What was on screen when the graphics went, and the timer for giving up on them. */
   private lost: { screen: Screen | null; track: TrackId; timer: number } | null = null;
 
+  /** Gets the current world ready for the scene that is playing. */
+  private rehearse: () => void = () => {};
+
   private graphicsLost(): void {
     if (this.lost) return;
     // A race waits, paused. The results countdown carries on afterwards.
@@ -190,7 +193,8 @@ export class Game implements GameApi {
       this.router.show(carScreen(this));
     } else if (screen) {
       this.router.show(screen);
-      this.cutscene?.refilm();
+      // The new world knows nothing of the scene yet.
+      if (this.cutscene) { this.rehearse(); this.cutscene.refilm(); }
     } else this.router.show(pauseScreen(this, 'The graphics were interrupted. Your race is still here.'), false);
     this.lastFrame = 0;
   }
@@ -272,7 +276,8 @@ export class Game implements GameApi {
     const { theme } = trackById(track), { data } = this.store, owned = storyCars(data.story), car = owned.includes(data.last.car) ? data.last.car : owned[0]!, episode = Number(scene.id[2]) - 1;
     this.audio.music(theme);
     this.audio.startScene(theme, scene.shots.flatMap((x, i) => timing(scene.id, x, i).steps.map((s) => s.clip)));
-    this.world!.rehearse(car, episode, { sound: (x) => this.audio.cue(x as Sound), music: (x, level) => this.audio.score(x as Theme | null, level) });
+    this.rehearse = () => this.world!.rehearse(car, episode, { sound: (x) => this.audio.cue(x as Sound), music: (x, level) => this.audio.score(x as Theme | null, level) });
+    this.rehearse();
     this.cutscene = new Cutscene(scene, {
       film: (take, t, opens) => {
         const w = this.world!, { set } = take.take;

@@ -85,10 +85,10 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 10. ep2-end
 
-- [ ] ep2-end shot 1: It's what I had. Don't laugh at the frogs.
-- [ ] ep2-end shot 2: Vane. 
-- [ ] ep2-end shot 3: It looks like a straight win. T.B.C. just went faster.
-- [ ] ep2-end shot 4: NEXT TIME
+- [x] ep2-end shot 1: It's what I had. Don't laugh at the frogs.
+- [x] ep2-end shot 2: Vane. 
+- [x] ep2-end shot 3: It looks like a straight win. T.B.C. just went faster.
+- [x] ep2-end shot 4: NEXT TIME
 
 ### 11. ep3-open
 

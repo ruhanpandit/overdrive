@@ -23,9 +23,15 @@ export function smallRoom(room: Room, surface: SurfaceMaterial): StageSet {
       b.box(1.5, 0.012, 16, { color: 0x8a2a3a, rough: 1 }, at(0, 0.01, 0));
       for (const [s, z] of [[1, -1.6], [1, -5.6], [-1, -5.6], [1, 2.4]] as const) { b.box(0.06, 2.1, 0.95, { color: 0x5a3426, rough: 0.6 }, at(s * 1.66, 1.05, z)); b.box(0.05, 0.12, 0.18, { color: 0xe8c878, glow: 0.3 }, at(s * 1.64, 1.6, z)); }
       // The open door, and the room behind it turned over.
-      b.box(0.9, 2.1, 0.06, { color: 0x5a3426, rough: 0.6 }, at(-1.35, 1.05, -2.6)); b.box(3.6, 0.1, 4, { color: 0x4a3a3c }, at(-3.6, -0.04, -1.6)); b.box(0.1, 3, 4, { color: 0xb09078 }, at(-5.2, 1.5, -1.6));
-      b.box(1.6, 0.4, 2, { color: 0xeceaf6 }, at(-4, 0.5, -1.9, 0.3, 0, 0.5)); b.box(0.7, 0.9, 0.5, { color: 0x6a4430 }, at(-2.6, 0.3, -1, 0.6, 0, 1.3));
-      for (let i = 0; i < 16; i++) b.box(0.22, 0.01, 0.28, { color: i % 3 ? 0xf5f2ff : 0x0d6e8c, rough: 0.9 }, at(-3.6 + rnd() * 2.4, 0.03 + rnd() * 0.03, -2.6 + rnd() * 2, rnd() * 3));
+      const paper: Finish = { color: 0xb09078, rough: 0.95 }, wood: Finish = { color: 0x5a3426, rough: 0.6 };
+      for (const e of [-1, 1]) { b.box(0.15, 3, 0.25, side, at(-1.75, 1.5, -1.6 + e * 0.875)); b.box(0.2, 2.2, 0.07, wood, at(-1.74, 1.1, -1.6 + e * 0.75)); b.box(3.5, 3, 0.1, paper, at(-3.55, 1.5, -1.6 + e * 2)); }
+      b.box(0.15, 0.85, 1.6, side, at(-1.75, 2.6, -1.6)); b.box(0.2, 0.07, 1.57, wood, at(-1.74, 2.2, -1.6)); b.box(0.9, 2.1, 0.05, wood, at(-2.25, 1.05, -0.82));
+      b.box(3.6, 0.1, 4, { color: 0x4a3a3c }, at(-3.6, -0.04, -1.6)); b.box(3.6, 0.1, 4, { color: 0xc4b09a }, at(-3.6, 3, -1.6)); b.box(0.1, 3, 4, paper, at(-5.2, 1.5, -1.6));
+      // Mattress on its side, drawers in a stack, and a lamp still on.
+      b.box(0.24, 1.35, 1.9, { color: 0xeceaf6, rough: 0.95 }, at(-4.75, 0.72, -2.5, 0, 0, 0.14)); b.box(1.2, 0.3, 1.9, { color: 0x6a4430 }, at(-4.0, 0.15, -2.6));
+      for (let i = 0; i < 4; i++) { b.box(0.45, 0.17, 0.62, { color: i % 2 ? 0x7a5038 : 0x6a4430, rough: 0.7 }, at(-3.6, 0.09 + i * 0.18, -0.85, i * 0.13 - 0.2)); b.box(0.02, 0.03, 0.12, { color: 0xe8c878 }, at(-3.37, 0.09 + i * 0.18, -0.85, i * 0.13 - 0.2)); }
+      b.cylinder(0.03, 0.09, 0.3, 8, { color: 0xb8863c }, at(-3.6, 0.87, -0.85)); b.cylinder(0.1, 0.19, 0.24, 9, neon(0xffd08a, 1.7), at(-3.6, 1.12, -0.85));
+      for (let i = 0; i < 16; i++) b.box(0.22, 0.01, 0.28, { color: i % 3 ? 0xf5f2ff : 0x0d6e8c, rough: 0.9 }, at(-3.6 + rnd() * 1.6, 0.03 + rnd() * 0.03, -2.2 + rnd() * 1.4, rnd() * 3));
     } else {
       for (let i = 0; i < 6; i++) for (const s of [-1, 1]) b.cylinder(0.03, 0.03, 15.6, 5, { color: [0x15131c, 0x4a1c2a, 0x1c3a4a][i % 3]! }, at(s * 1.6, 2.2 + i * 0.08, 0, 0, Math.PI / 2));
       for (let i = 0; i < 4; i++) b.box(0.6, 0.62, 0.5, { color: 0x1b1824, rough: 0.5 }, at(1.3, 0.31 + (i % 2) * 0.63, -3.4 - Math.floor(i / 2) * 0.7));

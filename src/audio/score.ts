@@ -3,7 +3,7 @@ import type { Mixer } from './mixer';
 
 const hz = (midi: number): number => 440 * 2 ** ((midi - 69) / 12);
 /** Beats a minute, and beats before it starts again. */
-const TIME: Record<Exclude<Theme, 'none'>, [bpm: number, beats: number]> = { drive: [132, 32], drums: [132, 8], studio: [150, 16], bay: [74, 32], bay2: [74, 32], band: [82, 32] };
+const TIME: Record<Exclude<Theme, 'none'>, [bpm: number, beats: number]> = { drive: [132, 32], drums: [132, 8], studio: [150, 16], bay: [74, 32], bayoff: [74, 32], bay2: [74, 32], band: [82, 32] };
 const DRIVE = [33, 33, 29, 31], SHOW = [[72, 76, 79, 84], [77, 81, 84, 81], [79, 83, 86, 83], [84, 79, 76, 72]];
 /** Eight bars of picking: G, Em, C, D, G, Bm, C, G. */
 const CHORDS = [[43, 59, 62, 67], [40, 59, 64, 67], [48, 60, 64, 67], [50, 57, 62, 66], [43, 59, 62, 71], [47, 59, 62, 66], [48, 60, 64, 72], [43, 59, 62, 67]], PICK = [0, 2, 1, 3, 2, 1, 3, 2];
@@ -68,7 +68,7 @@ export class Score {
       if (q === 12) for (const n of c) this.tone(t, n + 12, s * 3, 0.02, 'triangle', 5000);
     } else {
       const c = CHORDS[bar % 8]!;
-      if (q % 2 === 0) this.pluck(t, c[PICK[q / 2]!]!, q ? 0.2 : 0.3);
+      if (q % 2 === 0) this.pluck(t, c[PICK[q / 2]!]! + (theme === 'bayoff' && i === 28 ? 1 : 0), q ? 0.2 : 0.3); // One wrong note, once round the tune.
       if (theme === 'bay2' || theme === 'band') for (const [b, n] of TUNE) if (Math.round(b * 4) === i) this.pluck(t, n, 0.26);
       if (theme !== 'band') return;
       if (q === 0 || q === 10) this.kick(t, 0.3);
