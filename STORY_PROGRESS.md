@@ -37,9 +37,9 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 3. ep1-2
 
-- [ ] ep1-2 shot 1: Tomorrow, T.B.C. does two laps all alone at the Oval, so tha
-- [ ] ep1-2 shot 2: See the gap? That was Sable. Thirty-one two.
-- [ ] ep1-2 shot 3: The report said "out of respect." Go on. Go and put somethin
+- [x] ep1-2 shot 1: Tomorrow, T.B.C. does two laps all alone at the Oval, so tha
+- [x] ep1-2 shot 2: See the gap? That was Sable. Thirty-one two.
+- [x] ep1-2 shot 3: The report said "out of respect." Go on. Go and put somethin
 
 ### 4. ep1-3
 
@@ -50,11 +50,11 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 5. ep1-end
 
-- [ ] ep1-end shot 1: And how do you feel? 
-- [ ] ep1-end shot 2: That's not ours. Ours is over there. That's...
-- [ ] ep1-end shot 3: UNKNOWN SIGNAL
-- [ ] ep1-end shot 4: They played that on the news. "How's the weather." They play
-- [ ] ep1-end shot 5: NEXT TIME
+- [x] ep1-end shot 1: And how do you feel? 
+- [x] ep1-end shot 2: That's not ours. Ours is over there. That's...
+- [x] ep1-end shot 3: UNKNOWN SIGNAL
+- [x] ep1-end shot 4: They played that on the news. "How's the weather." They play
+- [x] ep1-end shot 5: NEXT TIME
 
 ### 6. ep2-open
 

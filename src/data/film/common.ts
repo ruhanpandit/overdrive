@@ -8,3 +8,5 @@ export const SABLE_PEG = '0 #label_SABLE at=3.41,1.66,-1.35,-90';
 export const BAY_CAR = '0 @You at=0.2,0.5,0 lights=0';
 /** Your seat, from the first episode to the last. */
 export const CRATE = '0 #crate at=2.75,0,0.75,8';
+/** Bay 6 from across the yard, at two in the morning. The first episode ends with this shot, and so does the last. */
+export const YARD = '0 cam at=-3.1,1.55,12.6 to=0.75,1.22,3 f=20 hand=0';

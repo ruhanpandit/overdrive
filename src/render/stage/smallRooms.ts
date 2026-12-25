@@ -52,7 +52,7 @@ export function smallRoom(room: Room, surface: SurfaceMaterial): StageSet {
     if (truck) {
       // Two piles of money, a drawing on the sun visor, and a gap where the second half goes.
       for (let i = 0; i < 4; i++) b.box(0.17, 0.014, 0.08, { color: i % 2 ? 0x7ac08a : 0x5a9c6c, rough: 0.9 }, at(-0.36, 0.93 + i * 0.015, 0.98, i * 0.12)); b.box(0.22, 0.012, 0.13, { color: 0xe9dfc4 }, at(0.38, 0.93, 0.98, 0.2));
-      b.box(0.46, 0.2, 0.02, { color: 0x4a4450 }, at(0, 1.82, 0.42, 0, 0.5)); b.box(0.2, 0.15, 0.012, { color: 0xf5f2ff, glow: 0.25 }, at(0, 1.8, 0.45, 0, 0.5)); b.box(0.1, 0.05, 0.012, { color: 0xc8102e, glow: 0.3 }, at(-0.02, 1.785, 0.462, 0, 0.5)); b.cylinder(0.022, 0.022, 0.012, 8, { color: 0xffb43c, glow: 0.6 }, at(0.065, 1.83, 0.445, 0, 2.07));
+      b.box(0.46, 0.2, 0.02, { color: 0x4a4450 }, at(0, 1.82, 0.42, 0, 0.5));
       b.box(0.12, 0.05, 0.12, neon(0xffdca8, 2.4), at(-0.75, 1.84, 0.2));
     } else b.box(0.3, 0.09, 0.02, neon(PALETTE.cyan, 0.8), at(0, 0.98, 0.86));
     // Street lights going by outside.

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { beforeEvent, openingOf, SCENES, timing, type Scene } from '../../src/data/scenes';
+import { clean } from '../../src/data/speech';
 import { EPISODES, STORY_EVENTS } from '../../src/data/story';
 import { advance, info, installPad, me, onScreen, open, press, shot, state, watch } from './helpers';
 
@@ -52,7 +53,7 @@ test('story with the keyboard: season, briefing, car, race, stars, and it is all
   await expect(page.locator('.radio')).toBeHidden();
   await advance(page, 12);
   await expect(page.locator('.radio')).toBeVisible();
-  await expect(page.locator('.radio')).toHaveText(`${call.who}${call.says}`);
+  await expect(page.locator('.radio')).toHaveText(`${call.who}${clean(call.says)}`);
   await shot(page, 'story-radio');
   await advance(page, 10);
   await expect(page.locator('.radio')).toBeHidden();
@@ -60,7 +61,7 @@ test('story with the keyboard: season, briefing, car, race, stars, and it is all
   await onScreen(page, 'story-results');
   await shot(page, 'story-results');
   await expect(page.locator('.odds')).toContainText(STORY_EVENTS[0]!.odds);
-  for (const l of STORY_EVENTS[0]!.won) await expect(page.locator('.results')).toContainText(l.says);
+  for (const l of STORY_EVENTS[0]!.won) await expect(page.locator('.results')).toContainText(clean(l.says));
   const p = await me(page);
   expect(p.laps).toBe(2);
   expect(p.position).toBeLessThanOrEqual(3);
@@ -208,12 +209,12 @@ for (const [width, height] of [[800, 600], [600, 1000], [640, 360], [1024, 600]]
       expect(c.y, 'caption stays inside the black bar').toBeGreaterThanOrEqual(height - bar);
       expect(c.y + c.height).toBeLessThanOrEqual(keys.y);
       expect(c.x + c.width).toBeLessThanOrEqual(width);
-      const [plate, card] = await page.evaluate(() => ['.plate', '.titled .title'].map((q) => { const e = document.querySelector<HTMLElement>(`.screen-scene${q.startsWith('.titled') ? q : ` ${q}`}`); const b = e?.getBoundingClientRect(); return b && b.height ? { y: b.y, height: b.height } : null; }));
+      const [plate, card] = await page.evaluate(() => ['.plate', '.title'].map((q) => { const e = document.querySelector<HTMLElement>(`.screen-scene ${q}`); const b = e?.getBoundingClientRect(); return b && b.height ? { y: b.y, height: b.height } : null; }));
       if (card) titles++;
       if (plate && card) expect(card.y + card.height, 'title clear of the name plate').toBeLessThanOrEqual(plate.y);
     };
     // The longest line of the season first, in place of the one on screen.
-    const longest = SCENES.flatMap((s) => s.shots.flatMap((x) => x.lines.map((l) => l.says))).reduce((m, t) => (t.length > m.length ? t : m));
+    const longest = SCENES.flatMap((s) => s.shots.flatMap((x) => x.lines.map((l) => clean(l.says)))).reduce((m, t) => (t.length > m.length ? t : m));
     await page.evaluate((t) => { document.querySelector('.caption')!.classList.add('long'); document.querySelector('.caption > span > span')!.textContent = t; }, longest);
     await fits();
     // Then a real walk through both scenes, line by line.
@@ -242,13 +243,16 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   await page.locator('[data-nav="1-1"]').click();
   await onScreen(page, 'scene');
   const line = () => page.locator('.caption > span > span').innerText();
-  await expect(page.locator('.caption')).toContainText('Host of Overdrive Live');
-  const first = await line();
-  expect(first).toContain('Last lap!');
+  // Words come up as they are spoken. This is the whole line, with what has not been said yet.
+  const whole = () => page.locator('.caption > span > span').textContent();
+  await expect(page.locator('.caption')).toContainText('JunoOn air');
+  const first = await whole();
+  expect(first).toBe(clean(openingOf(0).shots[0]!.lines[0]!.says));
+  expect(await line()).toContain('This is the last lap!');
   // By itself, through the crash, to the host.
   const opening = openingOf(0);
   await advance(page, lasts(opening, 4) + 1);
-  expect(await line()).toContain("I'm Juno");
+  await expect.poll(line).toContain("I'm Juno");
   await expect(page.locator('.plate')).toContainText('Juno');
   // Enter moves on, but a double tap does not swallow a line.
   await page.waitForTimeout(300);
@@ -256,9 +260,9 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   await page.keyboard.press('Enter');
   await advance(page, 0.6);
   await expect.poll(line).toContain('A year ago tonight');
-  await expect(page.locator('.titled .title')).toContainText('Late Entry');
-  await page.waitForTimeout(200);
-  const third = await line();
+  await expect(page.locator('.screen-scene .title')).toBeVisible();
+  await expect(page.locator('.screen-scene .title')).toContainText('Late Entry');
+  const third = await whole();
   expect(third).toContain('A year ago tonight');
   // The same line comes back after the graphics do.
   await page.evaluate(() => {
@@ -268,7 +272,7 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   });
   await page.waitForTimeout(500);
   await onScreen(page, 'scene');
-  expect(await line()).toBe(third);
+  expect(await whole()).toBe(third);
   await expect(page.locator('.screen-scene > .hints')).toHaveCount(1);
   await advance(page, 0.5);
   await page.evaluate(() => window.__overdrive.renderOnce());
@@ -284,7 +288,7 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   await page.locator('[data-nav=watch]').click();
   await onScreen(page, 'scene');
   await advance(page, 0.6);
-  expect(await line()).toBe(first);
+  expect(await whole()).toBe(first);
   await page.locator('[data-nav=skip]').click();
   await page.waitForTimeout(150);
   await page.locator('[data-nav=skip]').click();

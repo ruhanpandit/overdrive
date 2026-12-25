@@ -23,9 +23,9 @@ export const RIGS: Record<string, Rig> = {
   // Deep red from above, cold blue from the screens, and Vane's lamp, the only warm thing in the room.
   control: { hemi: [0x9a6070, 0x2a2438, 1.35], sun: [0xff5a4c, 2.1, 0.15, 0.9, 0.55], env: 0.05, fixed: true, lamp: [0x7aa8ff, 13, -0.4, 2.2, -2.3, 8], second: [0xffb45a, 8, 3.55, 1.0, 1.0, 4.5] },
   empty: { hemi: [0x3a3848, 0x14121c, 0.6], sun: [0xd8d4e8, 0.8, 0.9, 0.5, 0.6], env: 0.05, fixed: true, lamp: [0xf4e8d0, 12, 4.0, 1.6, 2.4, 8] },
-  stage: { hemi: [0xd8b0f0, 0x3a2050, 0.75], sun: [0xfff4ec, 1.7, -0.25, 0.9, 0.9], env: 0.2, lamp: [0xff40e0, 30, -3, 3.4, -3.6, 12], second: [0x40d8ff, 30, 3, 3.4, -3.6, 12] },
+  stage: { hemi: [0xd8b0f0, 0x3a2050, 0.75], sun: [0xfff4ec, 1.7, -0.25, 0.9, 0.9], env: 0.2, lamp: [0xff40e0, 7, -3.4, 3.4, -4.4, 12], second: [0x40d8ff, 7, 3.4, 3.4, -4.4, 12] },
   corridor: { hemi: [0xe8e4f4, 0x3a3648, 0.8], sun: [0xf8f4ff, 1, 0.4, 0.9, 0.8], env: 0.15 }, backstage: { hemi: [0xd8c4f0, 0x2a2238, 0.65], sun: [0xf4ecff, 1, 0.5, 0.8, 0.8], env: 0.12, lamp: [0xffe0b0, 10, 0, 2.4, 1.2, 8] },
-  bedroom: { hemi: [0x8a94c8, 0x2a2436, 0.45], sun: [0xc8d4ff, 0.5, 0.5, 0.7, 0.8], env: 0.08, lamp: [0xffc880, 9, 0.6, 1.4, 0.6, 6] }, truck: { hemi: [0xb8c4e8, 0x2a2838, 0.55], sun: [0xe8ecff, 0.9, 0.4, 0.8, 0.9], env: 0.1, lamp: [0xffd8a0, 5, 0, 2, 0.6, 5] },
+  bedroom: { hemi: [0x8a94c8, 0x2a2436, 0.45], sun: [0xc8d4ff, 0.5, 0.5, 0.7, 0.8], env: 0.08, lamp: [0xffc880, 9, 0.6, 1.4, 0.6, 6] }, truck: { hemi: [0xb8c4e8, 0x2a2838, 0.55], sun: [0xe8ecff, 0.9, 0.4, 0.8, 0.9], env: 0.1, lamp: [0xffd8a0, 2.6, -0.75, 1.9, 1.25, 5] },
   cabin: { hemi: [0xe0d8f0, 0x3a3448, 1.1], sun: [0xffe8f0, 1.3, -0.7, 0.5, 0.6], env: 0.15, lamp: [0xff70d0, 0.7, -0.3, 1.4, 1.2, 3] }, ceiling: { hemi: [0x6a6478, 0x201c28, 0.4], sun: [0xc8c4d8, 0.4, 0.3, 1, 0.4], env: 0.06, lamp: [0xff5040, 7, 0, 0.5, 0, 5] },
   /** Bay 6 with a car door open, and the small light inside it on. */
   door: { hemi: [0xffdca8, 0x3a2a20, 0.6], sun: [0xffe2b8, 1.25, 0.5, 0.75, 0.8], env: 0.12, lamp: BAY.lamp, second: [0xffd08a, 5, -0.75, 1.05, 0.5, 3.5] },

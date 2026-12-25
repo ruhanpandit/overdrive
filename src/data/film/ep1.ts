@@ -1,4 +1,4 @@
-import { BAY_CAR, CRATE, PEG, ROADSIDE, SABLE_PEG } from './common';
+import { BAY_CAR, CRATE, PEG, ROADSIDE, SABLE_PEG, YARD } from './common';
 import { shot, type Plan } from './lang';
 
 export const ep1: Record<string, Plan[]> = {
@@ -449,7 +449,7 @@ export const ep1: Record<string, Plan[]> = {
         0 sfx wind
         5 sfx wind
         10 sfx wind
-        0 @You at=-1.95,-1.5,0 lights=1
+        0 @You at=-2.0,-2.3,-38 lights=1
         0 #six at=0.99,0.62,0.0,90 on=@You
         0 You at=0.16,1.0,184 look=Onyx
         0 Onyx at=0.12,-0.95,8 look=#six both=behind face=blank mood=still
@@ -488,5 +488,162 @@ export const ep1: Record<string, Plan[]> = {
         L2"about sixty times"-0.2/0.4 Vega r=0.3,0.86,0.3 look=^0,1.5,-14 face=smile
         L2"about sixty times"+0.2 Vega wave
         0 cam at=0.02,1.5,3.1 to=0,1.42,-1 f=33` }),
+  ],
+  'ep1-end': [
+    shot({ gap: { 1: 1, 2: 1.9 }, tail: 1.2, live: true },
+      { set: 'stage', play: `
+        0 music play=drive
+        0 sfx cheer
+        0 sfx applause
+        2.2 sfx murmur
+        0 #bedsheet at=2.75,1.35,-4.7,-14
+        0 CrewB at=3.95,-4.95,-10 r=^3.85,1.9,-4.75 l=rest face=grin look=You
+        0 CrewC at=1.4,-5.0,8 l=^1.62,1.95,-4.7 r=rest face=grin look=You
+        0 You at=0.72,-3.95,-14,0.6 look=^0.5,0.5,-2.6 r=rest l=rest
+        0 Juno at=-0.12,-3.3,38,0.4 hold=mic r=mouth l=out face=tv look=cam
+        L1"And how" Juno look=You l=open
+        L1"do you feel"-0.1/0.5 Juno r=^0.42,2.08,-3.62 face=smile
+        L1"do you feel"+0.2/0.7 You look=^0.4,2.1,-3.5
+        L1"feel"+0.6/0.8 You bow
+        L1$+0.9/0.8 You stand
+        L1"feel"+0.6 sfx murmur
+        L1$+0.4 Juno face=worry
+        L1$+1.2 Juno face=smile bigNod
+        L2-0.15/0.4 Juno r=mouth turn=10 look=cam face=tv
+        L2 Juno l=up
+        L2 sfx cheer
+        L2"Goodnight" Juno l=wheel
+        L2"Goodnight"/0.3 Juno l=high
+        L2+0.5 You look=0,-20
+        0 cam at=0.55,1.95,0.6 to=0.7,1.75,-3.8 f=40
+        0~L1"feel"+0.8 cam at=0.3,2.1,-2.45
+        0~L1"feel"+0.8 cam to=0.46,2.08,-3.75 f=34
+        L2-0.05/0.45 cam at=0.5,1.95,0.2
+        L2-0.05/0.45 cam to=0.5,1.75,-3.8 f=40
+        E-0.02 music play=none` }),
+    shot({ gap: { 1: 4.2, 2: 0.5 }, tail: 0.5 },
+      { set: 'garage', outside: true, play: `
+        0 music play=none
+        ${BAY_CAR}
+        ${CRATE}
+        0 #label_SABLE at=3.41,1.66,-1.35,-90
+        0 #handset at=3.2,1.95,-1.75,-60 k=0
+        0 #gloves at=3.3,1.36,-1.35,-90
+        0 #rain at=-1,0,8.4 k=0
+        2 #rain k=1
+        0 light second=2.9,2.1,-1.6
+        0 light dim=1
+        0 You at=2.85,0.75,-60 slump both=knee look=^1.9,0.4,2.2 hold=napkin
+        0 Vega at=1.55,1.95,30 floor holdl=noodles hold=chopsticks l=0.08,0.36,0.3 r=0.05,0.42,0.34 face=chew look=^2.4,0.6,3.2
+        0.2 Vega chew
+        1.7 Vega chew
+        1.6/0.6 You r=^2.2,0.72,1.45
+        1.9/0.5 Vega r=^2.12,0.72,1.55
+        2.45 You drop
+        2.5/0.5 You r=knee
+        2.55/0.6 Vega r=mouth
+        3.2/0.6 Vega r=0.05,0.42,0.34
+        0 sfx drip
+        1.1 sfx drip
+        2.2 sfx drip
+        L1-0.9 #handset k=1
+        L1-0.9 sfx static
+        L1-0.4/0.2 Vega look=#handset face=calm
+        L1-0.2 You look=#handset
+        L1"Ours is" Vega r=^2.2,1.05,0.7
+        L1"That's..." Vega face=shock r=near
+        L2$-0.3/1 Vega stand
+        L2$-0.2 sfx static
+        ${YARD}` }),
+    shot({ gap: { 1: 0.8, 2: 1.7 }, tail: 2.4 },
+      { set: 'garage', play: `
+        ${BAY_CAR}
+        0 music play=none
+        0 #handset at=3.26,1.95,-1.62,196 k=1
+        0 Vega at=1.9,1.5,150 holdl=noodles hold=chopsticks l=0.08,0.38,0.3 r=0.08,0.6,0.3 face=shock look=#handset
+        0 #chopsticks k=0
+        0.2~1.6 Vega go=2.55,0.55,168
+        0 sfx static
+        1.6 sfx crackle
+        L1"Somebody's" sfx crackle
+        L1"Say no" sfx crackle
+        L2-0.3 sfx crackle
+        L2"weather"+0.1/0.7 #chopsticks k=1
+        L2$-0.1/1.2 Vega face=fear
+        L2$+0.35 #handset k=0
+        L2$+0.35 sfx click
+        L2$+0.4/0.5 light dim=0.35
+        L2$+0.5 sfx hum
+        L1$ text big=0
+        0 cam at=2.86,2.08,-2.24 to=3.17,2.09,-1.62 f=27 blur=0.9 focus=#handset
+        0~L1$ cam at=2.88,2.08,-2.16
+        L1$+0.2/0.9 cam focus=Vega to=2.66,1.62,0.55
+        L1$+0.2/1.4 cam f=20` }),
+    shot({ gap: { 1: 3.4, 2: 1.3 }, tail: 2.1 },
+      { set: 'garage', play: `
+        ${BAY_CAR}
+        ${SABLE_PEG}
+        0 #gloves at=3.3,1.36,-1.35,-90
+        0 #handset at=3.24,1.95,-2.2,-90 k=0
+        0 You at=2.62,-0.85,202 look=Vega
+        0 Vega at=1.75,-2.92,176 both=near holdl=noodles look=^1.6,1,-3.6
+        0 #drawer at=1.1,0.74,-3.47
+        0.1/0.8 Vega l=^1.62,1.07,-3.42 r=^1.78,1.04,-3.42
+        0.85 #noodles at=1.7,1.0,-3.5
+        0.9 sfx tap
+        1.0/0.25 Vega r=^1.8,1.03,-3.48
+        1.0/0.25 #noodles at=1.7,1.0,-3.5,20
+        1.25/0.2 #noodles go=1.7,1.0,-3.5,0
+        1.5/0.7 Vega go=2.55,-2.5,110 r=^3.2,2.0,-2.2 look=#handset
+        2.3 Vega hold=handset
+        2.35 sfx clunk
+        2.4/0.8 Vega go=1.3,-2.88,180 r=0.06,0.38,0.34 look=#handset
+        3.1/0.4 Vega l=0.02,0.4,0.36
+        L1"the news"+0.1 Vega pull
+        L1"the news"+0.3 sfx click
+        L1"the news"+0.2 Vega holdl=battery
+        L1"How's the weather"/0.5 #drawer k=1
+        L1"How's the weather" sfx creak
+        L1"They played it"-0.3/0.5 Vega l=^1.05,0.85,-3.2 look=^1.05,0.8,-3.2
+        L1"They played it"+0.3 Vega dropl
+        L1"They played it"+0.35 sfx clunk
+        L1"They played it"+0.7/0.5 Vega r=^1.5,1.04,-3.5
+        L1"Anybody" #handset at=1.62,0.96,-3.55,150
+        L1"Anybody"/0.6 Vega r=^1.15,0.8,-3.06 l=^0.95,0.8,-3.06
+        L1$+0.1/0.45 #drawer k=0
+        L1$+0.1/0.45 Vega r=^1.2,0.76,-3.4 grip=flat
+        L1$+0.5 sfx clunk
+        L1$+0.6 Vega l=rest look=0,-24
+        L2 Vega sigh
+        L2$-0.3 Vega tremble
+        0 cam at=2.35,1.76,0.4 to=1.5,1.24,-2.95 f=31 blur=0.35 focus=Vega.back hand=0
+        E-0.03 fx black=1` }),
+    shot({ gap: { 1: 3 }, tail: 1.7 },
+      { set: 'truck', play: `
+        0 sfx hum
+        0.5 sfx drip
+        0 Kestrel at=0,0,0 drive look=^0.2,0.95,1 hold=cash holdl=envelope r=0.02,0.32,0.5 l=0.06,0.28,0.44 face=calm
+        0 #dad at=0.02,1.76,0.46,0 rot=18,0,-4 scale=1.15
+        0 #wetglass at=0,1.45,1.55
+        0.4 Kestrel count
+        1.4 Kestrel count
+        1.2 sfx paper
+        2.2 sfx paper
+        L1-0.5/0.4 Kestrel r=^-0.34,1.02,0.95
+        L1-0.05 Kestrel drop
+        L1 #cash_b at=-0.34,0.96,0.96
+        L1"Half when" Kestrel r=^0.36,1.03,0.94 grip=point look=^0.36,0.95,1
+        L1"Half when"+0.4 sfx tap
+        L1"it's done" sfx tap
+        L1$+0.3/0.5 Kestrel r=^-0.34,1.0,0.95 look=^-0.6,0.8,0.9 grip=grip
+        L1$+0.8 #cash_b vis=0
+        L1$+0.8/0.4 Kestrel r=^-0.6,0.85,0.95
+        E-0.15 sfx click
+        1 text big=0
+        E-1.2 text big=1
+        0 cam at=-0.35,1.7,3.1 to=0.03,1.74,0.42 f=12 blur=0.8 focus=#dad
+        1.2~2.8 cam to=0.02,1.38,0.3 at=-0.25,1.5,3.2 f=24
+        1.4 cam focus=Kestrel
+        E-0.03 fx black=1` }),
   ],
 };
