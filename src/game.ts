@@ -272,9 +272,8 @@ export class Game implements GameApi {
     const { theme } = trackById(track), { data } = this.store, owned = storyCars(data.story), car = owned.includes(data.last.car) ? data.last.car : owned[0]!, episode = Number(scene.id[2]) - 1;
     this.audio.music(theme);
     this.audio.startScene(theme, scene.shots.flatMap((x, i) => timing(scene.id, x, i).steps.map((s) => s.clip)));
-    let film: Cutscene | null = null;
-    this.world!.rehearse(car, episode, { sound: (x) => this.audio.cue(x as Sound), music: (x, level) => this.audio.score(x as Theme | null, level), text: (what, on) => film?.text(what, on) });
-    this.cutscene = film = new Cutscene(scene, {
+    this.world!.rehearse(car, episode, { sound: (x) => this.audio.cue(x as Sound), music: (x, level) => this.audio.score(x as Theme | null, level) });
+    this.cutscene = new Cutscene(scene, {
       film: (take, t, opens) => {
         const w = this.world!, { set } = take.take;
         w.shoot(take, t);

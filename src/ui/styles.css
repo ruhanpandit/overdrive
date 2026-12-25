@@ -144,6 +144,7 @@ th, td { text-align: left; padding: 0.3rem 0.6rem; font-weight: 500; } thead th 
 .shout b { display: inline-block; max-width: 11em; animation: slam 0.32s cubic-bezier(0.2, 0.9, 0.3, 1); } @keyframes slam { from { opacity: 0; transform: scale(1.7) skewX(-8deg); } }
 .plate { position: absolute; left: 4rem; bottom: calc(24% + 1.6rem); padding: 0.6rem 1.3rem 0.7rem; background: var(--panel); border-left: 5px solid var(--magenta); animation: enter 0.45s ease-out; }
 .plate b { display: block; font-size: 2.1rem; font-style: italic; font-weight: 700; line-height: 1.1; }
+.title { transform-origin: 30% 60%; transition: transform 0.45s ease-in; } .title.tipped { transform: rotate(82deg); }
 .logo-wipe { position: absolute; inset: 11% -40% 24%; display: grid; place-items: center; background: linear-gradient(100deg, var(--magenta), #6a1cc8); transform: skewX(-14deg); animation: logo-wipe 0.7s linear both; } .logo-wipe[hidden] { display: none; } .logo-wipe b { font-size: 5rem; font-style: italic; text-transform: uppercase; color: #fff; transform: skewX(14deg); } @keyframes logo-wipe { from { translate: -120%; } 45%, 60% { translate: 0; } to { translate: 0; } }
 .title { position: absolute; left: 4rem; top: 34%; animation: fade 0.7s; text-shadow: 0 0 1.2rem var(--ink), 0 2px 4px var(--ink); } @keyframes fade { from { opacity: 0; } }
 .minute { position: absolute; right: 4rem; top: 13%; padding: 0.1rem 1.1rem; font-size: 4rem; font-weight: 700; font-style: italic; line-height: 1.15; background: var(--panel); border-bottom: 5px solid var(--amber); }

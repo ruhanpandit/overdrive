@@ -27,7 +27,7 @@ const v = new Vector3(), w = new Vector3(), q = new Quaternion(), e = new Euler(
 /** The picture as a whole, for the last pass over it. */
 export interface Look { focus: number; blur: number; black: number; white: number; grain: number; green: number; tear: number; grey: number }
 /** What a take can ask for that is not in the picture. */
-export interface Ears { sound(name: string): void; music(name: string | null, level: number | null): void; text(what: string, on: boolean): void }
+export interface Ears { sound(name: string): void; music(name: string | null, level: number | null): void }
 export interface Stagehand {
   scene: Scene; camera: PerspectiveCamera; track: Track; themeId: ThemeId; theme: Theme; surface: SurfaceMaterial; lights: Lights; smoke: Particles; sparks: Particles;
   car(name: string): CarView;
@@ -188,7 +188,7 @@ export class Director {
       // Music is a state, so it has to be right after a skip as well.
       else if (kind === 'music') this.ears.music(verb === 'play' ? arg : null, verb === 'level' ? Number(arg) : null);
       else if (kind === 'sfx') { if (!late) this.ears.sound(verb); }
-      else if (kind === 'text') this.ears.text(verb, arg !== '0');
+      else if (kind === 'text') break; // Written over the picture by the screen itself.
       else if (verb === 'at') this.burst = nums(arg); else if (verb === 'size') this.size = Number(arg); else if (verb === 'freeze') this.frozen = arg === '1' ? t : null;
       else if (arg) this.fx[verb]?.set(t, [Number(arg)], d ?? 0);
       else if (!late || t > this.t - 1) this.effect(verb, d ?? 1);

@@ -118,6 +118,9 @@ const MAKE: Record<string, Make> = {
   mortars: ({ b }) => { for (let i = 0; i < 9; i++) { b.cylinder(0.09, 0.11, 0.55, 8, i % 2 ? { color: 0xc8102e } : { color: 0xf5f2ff }, at(0, 0.28, -8 + i * 2)); b.box(0.02, 0.02, 0.02, glow(0xff2a2a, 5), at(0, 0.58, -8 + i * 2)); if (i) b.box(0.02, 0.02, 2, DARK, at(0.12, 0.05, -9 + i * 2)); } },
   /** The number on your door. */
   six: ({ text }) => { text('6', 0.5, 0.5, 0, 0, 0, '#15131c', null, 1); },
+  /** Far-off lights, for when they are only a blur behind somebody. */
+  farlights: ({ b, variant }) => { const cs = variant === 'harbor' ? [0xffa040, 0x19c0d0, 0xffa040] : [0xff40d0, 0x40d8ff, 0xffb43c]; for (let i = 0; i < 26; i++) b.box(0.3 + (i % 3) * 0.3, 0.5 + (i % 4) * 0.5, 0.1, glow(cs[i % 3]!, 1.6), at((i * 0.618 % 1) * 24 - 12, 0.4 + (i * 0.7549 % 1) * 7, -(i % 5))); },
+  hanglamp: ({ b }) => { b.cylinder(0.008, 0.008, 1.2, 4, DARK, at(0, 0.7, 0)); b.cylinder(0.05, 0.2, 0.16, 10, { color: 0x7a3a24, rough: 0.5 }, at(0, 0.06, 0)); b.cylinder(0.08, 0.08, 0.03, 9, glow(0xffc878, 3), at(0, -0.02, 0)); },
   /** Painted in a hurry on a bedsheet: the B has run. */
   bedsheet: ({ b, text }) => { b.box(2.3, 1.15, 0.02, { color: 0xeceaf6, rough: 1 }, at(0, 0, 0)); b.box(2.3, 0.03, 0.03, { color: 0xd0ccdc, rough: 1 }, at(0, 0.58, 0)); text('T.', 0.6, 0.7, -0.72, 0.08, 0.013, '#c8102e', null, 0.95, true); text('B.', 0.6, 0.7, -0.02, 0.08, 0.013, '#c8102e', null, 0.95, true); text('C.', 0.6, 0.7, 0.68, 0.08, 0.013, '#c8102e', null, 0.95, true); for (const [x, l] of [[-0.18, 0.34], [-0.1, 0.22], [-0.03, 0.42], [0.05, 0.28]] as const) b.box(0.018, l, 0.006, { color: 0xc8102e, rough: 0.6 }, at(x, -0.16 - l / 2, 0.012)); },
   /** Falling rain, over an area of eight metres by six. */
@@ -131,10 +134,18 @@ const MAKE: Record<string, Make> = {
   /** One drawer of the bench, which slides out as k grows. */
   drawer: ({ part, run }) => { const d = part((m) => { m.box(1.1, 0.2, 0.02, { color: 0x6a6678, rough: 0.6 }, at(0, 0, 0)); m.box(0.24, 0.03, 0.03, STEEL, at(0, 0, 0.02)); m.box(1.04, 0.02, 0.5, { color: 0x4a4650 }, at(0, -0.09, -0.26)); for (const s of [-1, 1]) m.box(0.02, 0.16, 0.5, { color: 0x4a4650 }, at(s * 0.52, -0.02, -0.26)); m.box(0.12, 0.05, 0.2, { color: 0xffb43c }, at(-0.3, -0.05, -0.2)); }); run((k) => { d.position.z = k * 0.36; }); },
   /** Daylight or a bright corridor behind a doorway. */
-  daylight: ({ b }) => { b.box(7, 4.4, 0.05, glow(0xe4ecff, 0.95), at(0, 2.1, 0)); },
+  daylight: ({ b, variant }) => { b.box(7, 4.4, 0.05, glow(variant === 'red' ? 0xc8402c : variant === 'gold' ? 0xf0a860 : 0xe4ecff, variant ? 0.8 : 0.95), at(0, 2.1, 0)); if (variant === 'red') { b.box(7, 0.9, 0.06, glow(0x5a1c3a, 0.7), at(0, 0.4, 0.01)); b.cylinder(0.5, 0.5, 0.04, 18, glow(0xffc070, 1.8), at(-1.2, 1.5, 0.02, 0, Math.PI / 2)); } },
+  /** Pizza box lid with the truck park drawn on it, and bottle caps for trucks. */
+  trucks: ({ b, text }) => { b.box(0.62, 0.03, 0.62, { color: 0xc89a68, rough: 0.95 }, at(0, 0.015, 0)); const ink = { color: 0x1b1824, rough: 1 }; for (const [x, z, w, d] of [[0, -0.27, 0.54, 0.008], [0, 0.27, 0.54, 0.008], [-0.27, 0, 0.008, 0.54], [0.27, 0, 0.008, 0.54], [-0.05, -0.02, 0.4, 0.006], [0.1, 0.12, 0.006, 0.28]] as const) b.box(w, 0.002, d, ink, at(x, 0.032, z)); for (let i = 0; i < 9; i++) if (i !== 4) b.cylinder(0.021, 0.024, 0.012, 10, { color: [0xc8102e, 0xffb43c, 0x2f7a4a][i % 3]!, metal: 0.3, rough: 0.5 }, at(-0.19 + (i % 3) * 0.17, 0.038, -0.17 + Math.floor(i / 3) * 0.15)); void text; },
+  bottlecap: ({ b }) => { b.cylinder(0.021, 0.024, 0.012, 10, { color: 0xf5f2ff, metal: 0.4, rough: 0.4 }, at(0, 0.006, 0)); },
+  /** One of the show's flare packs. */
+  flares: ({ b }) => { b.box(0.3, 0.2, 0.2, { color: 0xc8102e, rough: 0.6 }, at(0, 0.1, 0)); for (let i = 0; i < 4; i++) b.cylinder(0.025, 0.025, 0.12, 6, { color: 0xf5f2ff }, at(-0.1 + i * 0.066, 0.25, 0)); },
+  fire: ({ part, run }) => { const f = [0, 1, 2, 3, 4].map((i) => part((m) => block(m, [0.012, 0.012], [0.05, 0.05], 0.15, glow([0xffd27a, 0xffa030, 0xff6a1c][i % 3]!, 2.4), Math.sin(i * 2.4) * 0.035, 0, Math.cos(i * 2.4) * 0.035))); run((k, t) => f.forEach((x, i) => { x.visible = k > 0.03; x.scale.set(k, k * (0.75 + 0.4 * Math.sin(t * (17 + i * 3) + i)), k); })); },
   /** One that has come off a car. */
   wheel: ({ b }) => { b.cylinder(0.34, 0.34, 0.26, 14, { color: 0x111015, rough: 0.95 }, at(0, 0, 0, 0, 0, Math.PI / 2)); b.cylinder(0.2, 0.2, 0.27, 10, STEEL, at(0, 0, 0, 0, 0, Math.PI / 2)); },
   mirror: ({ b, part, run }) => { b.box(0.05, 0.05, 0.06, DARK, at(-0.03, 0.06, 0)); const m = part((q) => { q.box(0.008, 0.16, 0.008, DARK, at(0, -0.08, 0)); q.box(0.09, 0.12, 0.17, { color: 0xd8d4e6, rough: 0.4 }, at(0.01, -0.2, 0)); q.box(0.07, 0.09, 0.01, { color: 0x9ac0e8, metal: 0.8, rough: 0.1 }, at(0.01, -0.2, -0.09)); }); m.position.y = 0.06; run((_, t) => { const w = Math.abs(Math.sin(t * Math.PI * 3)); m.rotation.z = 0.08 + w * 0.5; m.rotation.x = 0.25 + Math.sin(t * 5) * 0.15; }); },
+  /** A mirror with a truck's face in it. */
+  mirrorfull: ({ b }) => { b.box(0.12, 0.04, 0.05, DARK, at(-0.06, -0.02, 0.02)); b.box(0.26, 0.16, 0.08, { color: 0xd8d4e6, rough: 0.4 }, at(0.12, 0, 0.02)); b.box(0.23, 0.13, 0.01, glow(0xa01424, 0.8), at(0.12, 0, -0.025)); for (let i = 0; i < 7; i++) b.box(0.012, 0.05, 0.004, { color: 0x15131c }, at(0.03 + i * 0.03, -0.02, -0.032)); for (const s of [-1, 1]) b.box(0.05, 0.016, 0.004, glow(0xfff2c8, 3), at(0.12 + s * 0.08, 0.022, -0.032)); b.box(0.2, 0.006, 0.004, glow(0xffb43c, 2), at(0.12, 0.045, -0.032)); },
   plank: ({ b }) => b.box(1, 0.04, 0.2, WOOD),
 };
 

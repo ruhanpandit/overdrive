@@ -44,7 +44,7 @@ export const COMMANDS = {
   music: ['play', 'level'], sfx: [],
   /** Fades to a colour, and tricks of the picture, from 0 to 1. `at` is where the next burst goes off. */
   fx: ['black', 'white', 'grain', 'green', 'tear', 'grey', 'at', 'size', 'speed', 'freeze'],
-  text: ['big', 'title', 'plate', 'live', 'clock', 'caption', 'logo'],
+  text: ['big', 'title', 'plate', 'live', 'clock', 'caption', 'logo', 'tip'],
 } as const;
 export const ORDERS = { person: ['drop', 'dropl', 'mute'], prop: [], car: ['boom', 'flare'], cam: [], light: [], music: [], sfx: [], fx: ['boom', 'firework', 'dust', 'sparks', 'smoke', 'snow', 'steam', 'splash'], text: [] } as const;
 export type Kind = keyof typeof COMMANDS;
@@ -146,6 +146,12 @@ export function time(clips: string[], says: string[], recorded: (clip: string, s
       return { t: at, dur: until ? Math.max(0, moment(until, steps, total) - at) : lasts ?? null, who, acts, source };
     });
     return { from, take, events: events.map((e, i) => [e, i] as const).sort(([a, i], [b, j]) => a.t - b.t || i - j).map(([e]) => e) };
+  });
+  // What was playing goes on playing over a cut, also for somebody who skips straight to the later take.
+  stages.forEach((s, i) => {
+    const before = stages.slice(0, i).flatMap((x) => x.events).filter((e) => e.who === 'music' && e.t <= s.from);
+    const acts = ['play', 'level'].flatMap((verb) => before.flatMap((e) => e.acts).filter((a) => a.verb === verb).slice(-1));
+    if (acts.length) s.events.unshift({ t: s.from, dur: null, who: 'music', acts, source: 'still playing' });
   });
   return { steps, total, stages, clock: (plan.clock ?? []).map(([w, n]) => [moment(w, steps, total), n]) };
 }

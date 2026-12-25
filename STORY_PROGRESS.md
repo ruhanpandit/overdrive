@@ -58,11 +58,11 @@ After a compaction: read this file, then the scene being worked on in the transc
 
 ### 6. ep2-open
 
-- [ ] ep2-open shot 1: PREVIOUSLY
-- [ ] ep2-open shot 2: Episode 2: Hard Contact
-- [ ] ep2-open shot 3: How are the kids? How's the truck?
-- [ ] ep2-open shot 4: It's a good story. Nobody from nowhere. But it's all going u
-- [ ] ep2-open shot 5: Same money as last year?
+- [x] ep2-open shot 1: PREVIOUSLY
+- [x] ep2-open shot 2: Episode 2: Hard Contact
+- [x] ep2-open shot 3: How are the kids? How's the truck?
+- [x] ep2-open shot 4: It's a good story. Nobody from nowhere. But it's all going u
+- [x] ep2-open shot 5: Same money as last year?
 
 ### 7. ep2-1
 

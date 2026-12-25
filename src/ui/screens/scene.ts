@@ -36,6 +36,7 @@ export class Cutscene {
   private caption = '';
   /** What is written over the picture, unless the directions say otherwise. */
   private readonly texts: Record<string, boolean> = {};
+  private writing: { t: number; what: string; on: boolean }[] = [];
   private over = false;
 
   constructor(private readonly scene: Scene, private readonly crew: Crew, private readonly done: () => void) {
@@ -59,11 +60,12 @@ export class Cutscene {
     if (++this.index >= this.scene.shots.length) return this.finish();
     const { shot } = this, acts = shot.plan.takes.map((x) => x.play).join('\n'), directed = (what: string) => new RegExp(`\\btext\\b.*\\b${what}=1`).test(acts);
     this.time = timing(this.scene.id, shot, this.index);
+    this.writing = this.time.stages.flatMap((s) => s.events).filter((e) => e.who === 'text').flatMap((e) => e.acts.map((a) => ({ t: e.t, what: a.verb, on: a.arg !== '0' }))).sort((a, b) => a.t - b.t);
     this.t = 0;
     this.take = this.spoken = -1;
     // Words that the directions bring in later start hidden. Everything else is there from the first frame.
     for (const what of ['big', 'title', 'plate', 'clock', 'caption']) this.texts[what] = !directed(what);
-    this.texts.live = true; this.texts.logo = false;
+    this.texts.live = true; this.texts.logo = this.texts.tip = false;
     this.big.replaceChildren(shot.big ? h('b', {}, shot.big) : '');
     this.title.replaceChildren(...(shot.title ? [h('small', {}, shot.title.over), h('h1', {}, shot.title.name)] : []));
     if (shot.plate) { const { name, role } = shot.plate, car = DRIVER_CARS[name]; this.plate.replaceChildren(h('b', {}, name), role ? h('span', {}, role) : '', car ? h('small', {}, carById(car).name) : ''); }
@@ -71,8 +73,6 @@ export class Cutscene {
     this.run();
   }
 
-  /** From the directions: shows or hides something written over the picture. */
-  text(what: string, on: boolean): void { this.texts[what] = on; }
   /** Films the current take again, also after the graphics came back. */
   refilm(): void { const s = this.time.stages[this.take]; if (s) this.crew.film(s, this.t, { title: false, plate: false }); }
 
@@ -97,7 +97,10 @@ export class Cutscene {
 
   /** Brings the picture, the voice and the writing up to this moment. */
   private run(): void {
-    const { t, shot, texts, time: { steps, stages } } = this, take = stages.findLastIndex((s) => t >= s.from);
+    const { t, shot, texts, time: { steps, stages } } = this;
+    // Worked out from the start every time, so that a skip past a direction does not lose it.
+    for (const w of this.writing) if (w.t <= t) texts[w.what] = w.on;
+    const take = stages.findLastIndex((s) => t >= s.from);
     if (take !== this.take) {
       const first = this.take < 0;
       this.take = take;
@@ -112,6 +115,7 @@ export class Cutscene {
     this.title.hidden = !shot.title || !texts.title;
     this.plate.hidden = !shot.plate || !texts.plate;
     this.logo.hidden = !texts.logo;
+    this.title.classList.toggle('tipped', !!texts.tip);
     const n = this.minute;
     this.clock.hidden = n === null || !texts.clock;
     if (n !== null) this.clock.textContent = String(n);

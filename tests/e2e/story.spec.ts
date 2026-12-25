@@ -252,14 +252,21 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   // By itself, through the crash, to the host.
   const opening = openingOf(0);
   await advance(page, lasts(opening, 4) + 1);
-  await expect.poll(line).toContain("I'm Juno");
+  // Time stands still between advances, so step on until the words are heard.
+  const hear = async (words: string) => {
+    const heard = () => page.evaluate(() => document.querySelector<HTMLElement>('.caption > span > span')?.innerText ?? '');
+    for (let i = 0; i < 80 && !(await heard()).includes(words); i++) await advance(page, 0.25);
+    expect(await heard()).toContain(words);
+  };
+  await hear("I'm Juno");
   await expect(page.locator('.plate')).toContainText('Juno');
   // Enter moves on, but a double tap does not swallow a line.
   await page.waitForTimeout(300);
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
-  await advance(page, 0.6);
-  await expect.poll(line).toContain('A year ago tonight');
+  await hear('A year ago tonight');
+  // The title comes up over the same line.
+  await hear('The inquiry');
   await expect(page.locator('.screen-scene .title')).toBeVisible();
   await expect(page.locator('.screen-scene .title')).toContainText('Late Entry');
   const third = await whole();

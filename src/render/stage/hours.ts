@@ -8,6 +8,7 @@ const c = (hex: number, k = 1): Color => new Color(hex).multiplyScalar(k);
 export const HOURS: Record<string, Hour> = {
   // Flat and pale, the only plain daylight there is.
   day: { fog: c(0xc4ccd8, 0.75), mid: c(0xa8bcd4, 0.75), top: c(0x7c9cc4, 0.7), stars: 0, thick: 0.0018, neon: 0.12, empty: true },
+  harbor: { fog: c(0x0f5f78, 0.42), mid: c(0x123a6a, 0.45), top: c(0x050a18), stars: 0.3, thick: 0.02, neon: 1, empty: false },
   dawn: { fog: c(0xd8b8c0, 0.62), mid: c(0x9a9cb8, 0.55), top: c(0x4c5880, 0.5), stars: 0.05, thick: 0.004, neon: 0.55, empty: true },
   dusk: { fog: c(0xd9583f, 0.5), mid: c(0x8c2f7a, 0.55), top: c(0x1c1250), stars: 0.25, thick: 0.0024, neon: 0.8, empty: false },
   sunset: { fog: c(0xff8a5c, 0.6), mid: c(0xb85a90, 0.6), top: c(0x2c2470), stars: 0.1, thick: 0.0018, neon: 0.7, empty: false },
