@@ -1,6 +1,6 @@
 # Overdrive
 
-A neon arcade racer for the browser: three tracks, four low-poly supercars, keyboard and controller. It revives an unfinished 2021-22 Unity game by M.O.N.C.H. Studios, using the team's original Blender models. Static site, no backend, nothing loaded from other domains.
+A neon arcade racer for the browser: nine tracks, four low-poly supercars, keyboard and controller. It revives an unfinished 2021-22 Unity game by M.O.N.C.H. Studios, using the team's original Blender models. Static site, no backend, nothing loaded from other domains.
 
 ## Run it
 
@@ -47,7 +47,7 @@ Drifting through a corner fills the boost bar. Browsers hide a controller until 
 | `npm test` | Headless simulation, music and allocation tests |
 | `npm run e2e` | Real-browser flows, every track and car, screenshots in `test-results/shots/`. Needs a build first |
 | `npm run check` | Lint, unit tests, build, then e2e |
-| `node tools/perf.mjs [width height]` | Frame cost on High for each track, from the production build |
+| `node tools/perf.mjs [width height [tracks]]` | Frame cost on High for each track, from the production build |
 
 ## Converting the models
 

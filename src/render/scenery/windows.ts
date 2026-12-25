@@ -13,11 +13,11 @@ export interface BuildingSpec {
 }
 
 /** Windows are computed per pixel from the instance size, so every tower keeps square windows. */
-export function windowMaterial(brightness = 1): MeshStandardMaterial {
+export function windowMaterial(brightness = 1, [first, second] = [0xf06cf0, 0x9fe8ff]): MeshStandardMaterial {
   const m = new MeshStandardMaterial({ color: 0x0b0813, roughness: 0.5, metalness: 0.3 });
   m.onBeforeCompile = (s) => {
-    s.uniforms.uPink = { value: new Color(0xf06cf0).multiplyScalar(0.72 * brightness) };
-    s.uniforms.uBlue = { value: new Color(0x9fe8ff).multiplyScalar(0.72 * brightness) };
+    s.uniforms.uPink = { value: new Color(first).multiplyScalar(0.72 * brightness) };
+    s.uniforms.uBlue = { value: new Color(second).multiplyScalar(0.72 * brightness) };
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>
         attribute vec4 aDim; attribute float aFacade; attribute float aRound;

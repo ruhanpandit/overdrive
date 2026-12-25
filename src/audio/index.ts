@@ -57,7 +57,12 @@ export class AudioSystem {
     this.wanted = theme;
     const mix = this.mix;
     if (!mix || this.playing?.theme === theme) return;
-    if (!this.songs.has(theme)) this.songs.set(theme, renderSong(theme));
+    if (!this.songs.has(theme)) {
+      this.songs.set(theme, renderSong(theme));
+      // About 9 MB each: keep the menu's and the latest three.
+      const old = [...this.songs.keys()].filter((k) => k !== 'city' && k !== theme && k !== this.playing?.theme);
+      if (this.songs.size > 4 && old[0]) this.songs.delete(old[0]);
+    }
     void this.songs.get(theme)!.then((buffer) => {
       if (this.wanted !== theme || this.playing?.theme === theme) return;
       const t = mix.ctx.currentTime, old = this.playing;

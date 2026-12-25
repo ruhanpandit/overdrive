@@ -14,12 +14,16 @@ test('keyboard only: menu, track, car, countdown, 3 laps, results, race again', 
   await page.keyboard.press('ArrowRight');
   await expect.poll(async () => (await state(page)).focus).toBe('desert-run');
   await page.keyboard.press('ArrowLeft');
-  await page.keyboard.press('ArrowDown');
-  await expect.poll(async () => (await state(page)).focus).toBe('difficulty');
+  for (const id of ['harbor-nine', 'skybridge', 'difficulty']) {
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(async () => (await state(page)).focus).toBe(id);
+  }
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('[data-nav=difficulty] b')).toHaveText('45');
-  await page.keyboard.press('ArrowUp');
-  await expect.poll(async () => (await state(page)).focus).toBe('neon-city');
+  for (const id of ['skybridge', 'harbor-nine', 'neon-city']) {
+    await page.keyboard.press('ArrowUp');
+    await expect.poll(async () => (await state(page)).focus).toBe(id);
+  }
   await shot(page, 'screen-tracks');
   await page.keyboard.press('Enter');
   await onScreen(page, 'cars');

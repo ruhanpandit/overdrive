@@ -89,3 +89,13 @@ Reported by the player: "sometimes in the middle of the race the game just reloa
 - When the browser dropped the 3D context, the only button was "Reload", and drift (Space, or A on a pad) pressed it. The game now pauses, rebuilds the scene and offers the same race. If the graphics never return, Reload appears after 6 s and ignores presses for its first second.
 - The Vite dev server reloads the page when a source file is saved or the server restarts. Live reload is now off.
 - `content.spec.ts` loses the context mid-race, in the menu and on car select while drift and Enter are being tapped.
+
+## Six new tracks (passed)
+Asked for by the player: "build your own tracks that follow the same futuristic theme to also implement in story mode". Harbor Nine, Reactor Loop, Glasshouse, Skybridge, Polar Array and Orbital Ring. `SPEC.md` and `PHYSICS.md` were edited to match.
+- **Decisions:** each has its own layout, palette, sky, ground, scenery and song, all built in code with no new files to download. The first three tracks are unchanged. They are open in Play and Time Trial from the start. The season now uses each of the nine tracks exactly twice, never back to back. Event ids are the same, so saved stars survive, but five of the six main events moved track.
+- Track select is a 3 by 3 grid. The first version ran off the edge at 600x1000 and 640x360 and the test missed it, so the test now checks that every item is on screen.
+- `sim.test.ts` checks every layout's bends, slopes and spacing. The reference lap table still covers only the three tracks in the original `PHYSICS.md`.
+- Songs take about 9 MB each in memory, so at most four are kept.
+- Whole laps of each looked at in screenshots. High, 1080p, same laptop: median 10.4 ms on Harbor Nine, 11.7 on Glasshouse and 11.5 on Polar Array, against 12.2 on Neon City. At most 174 draw calls and 402k triangles, both on Glasshouse. The other three were not timed; their draw calls and triangles are lower.
+- **Not verified:** how the new tracks feel to a person, and how the songs sound beyond the automatic checks for clipping, silence and seams.
+- Final run: 119 unit tests and 58 browser tests pass, build and lint clean.

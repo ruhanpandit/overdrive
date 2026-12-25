@@ -10,7 +10,7 @@ You pick a track and a car, then race five AI rivals over three laps through a n
 **In v1**
 - Modes: Race (you + 5 AI, 3 laps) and Time Trial (solo, endless laps, best-lap ghost)
 - Story: a season of six episodes, three events each (added at the player's request)
-- Three tracks and four cars
+- Nine tracks and four cars
 - Keyboard and controller play, including every menu
 - Settings, pause, results, saved best times
 
@@ -23,7 +23,7 @@ This follows the team's original UI map: Start Screen > Play > Track Selection >
 |---|---|
 | Loading | Emblem on black with a progress bar. Real progress, not a fake timer |
 | Start | OVERDRIVE wordmark over a live 3D city scene with a slow camera. Play, Story, Time Trial, Settings. Small credit: "M.O.N.C.H. Studios" |
-| Track select | Three tracks: name, length, map outline drawn from the spline, your best lap |
+| Track select | Nine tracks: name, length, map outline drawn from the spline, your best lap |
 | Season | Story only. Six episodes, their three events with stars, rival strength and damage |
 | Briefing | Story only. The event's track live behind the dialogue, the rules, and what each star takes |
 | Car select | Rotating 3D car on a reflective floor, four stat bars (speed, acceleration, grip, drift) |
@@ -102,6 +102,14 @@ Rivals drive with the same physics and the same input format as the player. Riva
 | Neon City | 2.24 km | Night, purple haze, towers of lit windows, magenta and amber road edges | 41.5 s |
 | Desert Run | 2.87 km | Dusk, orange to violet sky, mountains, long sweepers and elevation | 52.2 s |
 | Overdrive Oval | 2.18 km | Stadium night race, floodlights, wide and flat-out | 32.1 s |
+| Harbor Nine | 2.75 km | Container port at night: stacks, cranes, ships and city lights over water | 49.8 s |
+| Reactor Loop | 1.95 km | Underground, orange on black, ribs over the road, a live core inside the lap | 32.9 s |
+| Glasshouse | 2.48 km | Glowing trees and mushrooms, glass domes and tunnels, green and violet | 47.0 s |
+| Skybridge | 3.05 km | Dusk above the clouds, tower tops, flying traffic | 48.0 s |
+| Polar Array | 2.73 km | Snow, ice, radar domes and dishes under an aurora | 51.6 s |
+| Orbital Ring | 2.46 km | Space station beside a planet, open void below, very fast | 35.5 s |
+
+The last six were added at the player's request. In the story every track appears exactly twice.
 
 Each needs a start gantry, direction chevrons on sharp corners, continuous edge lighting and roadside objects dense enough to sell the speed.
 
@@ -138,7 +146,7 @@ Every item must be verified, not assumed.
 1. From a clean clone, `npm install && npm run check` passes.
 2. Start to finish works in a real browser: menu, track, car, countdown, 3 laps, results, race again.
 3. The same flow works with a mocked controller only, and with keyboard only.
-4. All three tracks and all four cars load and can be raced.
+4. All nine tracks and all four cars load and can be raced.
 5. Bots complete 3 clean laps on every track in every car.
 6. With `public/assets/models` removed, the game still loads and races on fallbacks.
 7. No console errors or warnings during a full race.

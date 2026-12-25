@@ -40,14 +40,14 @@ function roadGeometry(track: Track): BufferGeometry {
   return g;
 }
 
-function roadMaterial(id: ThemeId, t: Theme, length: number): MeshStandardMaterial {
+function roadMaterial(t: Theme, length: number): MeshStandardMaterial {
   const m = new MeshStandardMaterial({ color: t.road, roughness: 0.5, metalness: 0, envMapIntensity: 0.35 });
   m.onBeforeCompile = (s) => {
     s.uniforms.uStrip = { value: t.strip };
     s.uniforms.uRailL = { value: t.railL };
     s.uniforms.uRailR = { value: t.railR };
     s.uniforms.uLength = { value: length };
-    s.uniforms.uWet = { value: id === 'desert' ? 0.12 : 1 };
+    s.uniforms.uWet = { value: t.wet };
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nattribute vec3 aRoad; varying vec3 vRoad; varying vec3 vWorld;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRoad = aRoad; vWorld = position;');
@@ -115,12 +115,12 @@ export interface TrackViewOptions { track: Track; theme: ThemeId; colors: Theme;
 
 export function createTrackView({ track, theme, colors, surface, emblem }: TrackViewOptions): Group {
   const group = new Group();
-  const road = new Mesh(roadGeometry(track), roadMaterial(theme, colors, track.length));
+  const road = new Mesh(roadGeometry(track), roadMaterial(colors, track.length));
   road.receiveShadow = true;
   group.add(road);
 
   // Barriers in chunks, so parts behind the camera are culled.
-  const wall: Finish = { color: theme === 'desert' ? 0x3a2430 : 0x16131f, rough: 0.55, metal: 0.3 };
+  const wall: Finish = { color: colors.wall, rough: 0.55, metal: 0.3 };
   const chunk = 90;
   for (let from = 0; from < track.n; from += chunk) {
     const to = Math.min(track.n, from + chunk), b = new Builder();
@@ -130,6 +130,7 @@ export function createTrackView({ track, theme, colors, surface, emblem }: Track
         [0, 0, wall], [0.06, RAIL_HEIGHT - 0.16, glow], [0.06, RAIL_HEIGHT, wall], [0.4, RAIL_HEIGHT, wall], [0.7, -2.5, wall],
       ]);
     }
+    if (colors.floor === 'clouds' || colors.floor === 'void') deck(b, track, from, to, wall, colors);
     chevrons(b, track, from, to);
     const m = new Mesh(b.build(), surface);
     m.receiveShadow = true;
@@ -137,6 +138,23 @@ export function createTrackView({ track, theme, colors, surface, emblem }: Track
   }
   group.add(gantry(track, theme, surface, emblem));
   return group;
+}
+
+/** The underside of a road that hangs in the air, with a light along each lower edge. */
+function deck(b: Builder, track: Track, from: number, to: number, f: Finish, colors: Theme): void {
+  for (let i = from; i < to; i += 3) {
+    const point = (j: number, side: number, o: number, y: number) => {
+      const s = track.samples[j % track.n]!, d = side * (s.w / 2 + o);
+      return new Vector3(s.x - s.tz * d, s.y + y, s.z + s.tx * d);
+    };
+    const j = Math.min(to, i + 3);
+    b.quad(point(i, -1, 0.7, -2.5), point(j, -1, 0.7, -2.5), point(j, 1, 0.7, -2.5), point(i, 1, 0.7, -2.5), f);
+    for (const side of [-1, 1]) {
+      const g: Finish = { color: side > 0 ? colors.railR : colors.railL, glow: 1.8 };
+      const a = point(i, side, 0.8, -1.7), c = point(j, side, 0.8, -1.7), d = point(j, side, 0.8, -1.35), e = point(i, side, 0.8, -1.35);
+      if (side > 0) b.quad(a, c, d, e, g); else b.quad(a, e, d, c, g);
+    }
+  }
 }
 
 /** Arrow boards on the outside of corners tighter than 75 m. */

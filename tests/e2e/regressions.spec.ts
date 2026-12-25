@@ -83,8 +83,10 @@ test('rival strength runs 0 to 100, damage has three levels, and both are saved'
   await expect(strength).toHaveText('50');
   await expect(damage).toHaveText('Light');
   await shot(page, 'screen-tracks-sliders');
-  await page.keyboard.press('ArrowDown');
-  await expect.poll(async () => (await state(page)).focus).toBe('difficulty');
+  for (const id of ['harbor-nine', 'skybridge', 'difficulty']) {
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(async () => (await state(page)).focus).toBe(id);
+  }
   for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
   await expect(strength).toHaveText('100');
   for (let i = 0; i < 22; i++) await page.keyboard.press('ArrowLeft');
@@ -135,6 +137,13 @@ test('car select and results fit small windows', async ({ page }) => {
     await page.keyboard.press('Enter');
     await onScreen(page, 'tracks');
     await shot(page, `size-${width}x${height}-tracks`);
+    const hints = (await page.locator('.screen-tracks .hints').boundingBox())!;
+    for (const item of await page.locator('.screen-tracks h1, .screen-tracks [data-nav]').all()) {
+      const b = (await item.boundingBox())!;
+      expect(Math.min(b.x, b.y)).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width).toBeLessThanOrEqual(width);
+      expect(b.y + b.height).toBeLessThanOrEqual(hints.y);
+    }
     await page.keyboard.press('Enter');
     await onScreen(page, 'cars');
     const panel = (await page.locator('.info').boundingBox())!, tabs = (await page.locator('.tabs').boundingBox())!;

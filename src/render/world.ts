@@ -59,7 +59,7 @@ export class World {
     const t = (this.theme = THEMES[def.theme]), q = renderer.preset;
     this.track = buildTrack(def.points);
     addSky(this.scene, t);
-    this.env = makeEnvironment(renderer.gl, t, def.theme === 'desert' ? 0.25 : 1);
+    this.env = makeEnvironment(renderer.gl, t, t.panels);
     this.scene.environment = this.env.texture;
     this.scene.environmentIntensity = t.env;
     this.scene.add(new HemisphereLight(t.hemi.sky, t.hemi.ground, t.hemi.intensity));
@@ -73,10 +73,13 @@ export class World {
     this.sun.shadow.normalBias = 0.03;
     this.scene.add(this.sun, this.sun.target);
 
-    const ground = new Ground(this.track, def.theme);
-    const floor = new Mesh(ground.mesh(def.theme === 'desert' ? 13 : 16, def.theme === 'desert' ? 900 : 700), groundMaterial(def.theme, t));
-    floor.receiveShadow = true;
-    this.scene.add(floor);
+    const ground = new Ground(this.track, t);
+    if (t.floor !== 'void') {
+      const [cell, margin] = t.relief ? [13, 900] : t.floor === 'clouds' ? [24, 1500] : [16, 700];
+      const floor = new Mesh(ground.mesh(cell, margin), groundMaterial(t));
+      floor.receiveShadow = t.floor !== 'clouds';
+      this.scene.add(floor);
+    }
     this.scene.add(createTrackView({ track: this.track, theme: def.theme, colors: t, surface: this.surface, emblem }));
     const placer = new Placer(this.track, ground, createRng(def.id.length * 977 + 5));
     this.scene.add(buildScenery(def.theme, { placer, colors: t, surface: this.surface, density: q.density, models, emblem, onFrame: (f) => this.frame.push(f) }));

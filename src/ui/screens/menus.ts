@@ -52,19 +52,22 @@ const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 
 export function trackScreen(g: GameApi): Screen {
   const { last, records } = g.store.data, race = g.mode === 'race';
+  const about = h('p', { class: 'about', 'aria-live': 'polite' }, trackById(last.track).blurb);
   const cards = TRACKS.map((t) => {
     const m = mapShape(trackOf(t)), rec = records[t.id];
-    return h('button', { class: 'card', type: 'button', 'data-nav': t.id, 'data-initial': t.id === last.track, onclick: () => { g.chooseTrack(t.id); g.goCars(); } },
-      h('div', { class: 'card-map' }, svg(`<svg viewBox="${m.viewBox}" aria-hidden="true"><path class="edge" d="${m.path}"/><path class="line" d="${m.path}"/><path class="start" d="M-26 0H26" transform="translate(${m.start.x} ${m.start.y}) rotate(${m.start.angle + 90})"/></svg>`)),
-      h('h2', {}, t.name), h('p', {}, t.blurb),
-      h('dl', {}, h('dt', {}, 'Length'), h('dd', { class: 'num' }, `${(trackOf(t).length / 1000).toFixed(2)} km`),
-        h('dt', {}, 'Best lap'), h('dd', { class: 'num' }, rec ? formatTime(rec.lap) : 'None yet')));
+    const card = h('button', { class: 'card track', type: 'button', 'data-nav': t.id, 'data-initial': t.id === last.track, onclick: () => { g.chooseTrack(t.id); g.goCars(); } },
+      svg(`<svg viewBox="${m.viewBox}" aria-hidden="true"><path class="edge" d="${m.path}"/><path class="line" d="${m.path}"/><path class="start" d="M-26 0H26" transform="translate(${m.start.x} ${m.start.y}) rotate(${m.start.angle + 90})"/></svg>`),
+      h('div', {}, h('h2', {}, t.name),
+        h('dl', {}, h('dt', {}, 'Length'), h('dd', { class: 'num' }, `${(trackOf(t).length / 1000).toFixed(2)} km`),
+          h('dt', {}, 'Best lap'), h('dd', { class: 'num' }, rec ? formatTime(rec.lap) : 'None yet'))));
+    card.addEventListener('focused', () => { about.textContent = t.blurb; });
+    return card;
   });
   const save = () => { g.store.save(); g.settingsChanged(); };
   return {
     name: 'tracks', hints: { move: 'Move', confirm: 'Select', back: 'Back' }, back: () => g.goStart(),
     el: h('div', {}, h('header', {}, h('h1', {}, 'Select track'), h('p', {}, race ? 'Three laps against five rivals.' : 'Solo, endless laps. Chase your best.')),
-      h('div', { class: 'cards' }, ...cards), race && h('div', { class: 'under' }, row(strengthRow(g), save), row(damageRow(g), save))),
+      h('div', { class: 'cards tracks' }, ...cards), about, race && h('div', { class: 'under' }, row(strengthRow(g), save), row(damageRow(g), save))),
   };
 }
 

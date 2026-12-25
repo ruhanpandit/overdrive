@@ -127,7 +127,7 @@ test('a main event hands over its car and opens the next episode; the last one c
   await upTo(page, '1-3');
   await open(page, 'bot=1&laps=1');
   await play('1-3');
-  await advance(page, 60);
+  await advance(page, 75);
   await onScreen(page, 'story-results');
   await expect(page.locator('.opened li')).toHaveText(['Retura-E is yours to drive', `Episode 2 open: ${EPISODES[1]!.name}`]);
   await shot(page, 'story-unlock');

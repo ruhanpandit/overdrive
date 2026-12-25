@@ -89,6 +89,17 @@ Bot laps use `speedProfile(track, latAccel * 0.85, 20, vTop)`, flying lap, no dr
 | Desert Run | 2872 m | 36 m | 52.15 s | 52.73 s | 51.79 s | 53.70 s |
 | Overdrive Oval | 2179 m | 99 m | 32.13 s | 31.90 s | 32.43 s | 32.57 s |
 
+Six more tracks were laid out later. Their points are in `src/data/tracks.ts`, and these times come from the finished game with the same bot. Every layout keeps its radius above 30 m, its slope below 8% and its legs more than 60 m apart (`sim.test.ts`).
+
+| Track | Length | Tightest radius | Zenra | Quinque | Retura-E | Goliath |
+|---|---|---|---|---|---|---|
+| Harbor Nine | 2749 m | 50 m | 49.80 s | 50.35 s | 49.49 s | 51.27 s |
+| Reactor Loop | 1954 m | 67 m | 32.92 s | 33.18 s | 32.79 s | 33.80 s |
+| Glasshouse | 2478 m | 31 m | 47.02 s | 47.60 s | 46.58 s | 48.44 s |
+| Skybridge | 3047 m | 74 m | 48.02 s | 48.22 s | 48.03 s | 49.14 s |
+| Polar Array | 2732 m | 33 m | 51.64 s | 52.32 s | 51.21 s | 53.25 s |
+| Orbital Ring | 2465 m | 147 m | 35.52 s | 35.61 s | 35.66 s | 36.31 s |
+
 Base car on open ground: 0 to 100 km/h in 1.82 s, top speed 78 m/s (281 km/h), 89.5 m/s after 2.9 s of boost, 67 m to stop from top speed.
 
 Full right steer and full throttle for 1.5 s:

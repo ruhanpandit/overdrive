@@ -22,19 +22,17 @@ for (const track of TRACKS) test(`${track.name}: every car loads its original mo
 });
 
 for (const [how, reply] of [['missing', { status: 404, body: '' }], ['broken', { status: 200, body: 'not a model' }]] as const) {
-  test(`with ${how} models every track still races on fallbacks`, async ({ page }) => {
+  for (const track of TRACKS) test(`with ${how} models ${track.name} still races on fallbacks`, async ({ page }) => {
     const problems = watch(page, [/Failed to load resource.*404/]);
     await page.route('**/assets/models/**', (r) => r.fulfill(reply));
-    for (const track of TRACKS) {
-      await open(page, `track=${track.id}&car=goliath&autostart=1&quality=high`);
-      await giveTrack(page, track.id);
-      await driveLaps(page, 3, 'keyboard');
-      const s = await state(page);
-      expect(s.missing.length).toBeGreaterThan(5);
-      expect(s.race!.cars.every((c) => !c.original)).toBe(true);
-      expect(s.race!.phase).toBe('finished');
-      await shot(page, `fallback-${track.id}-${how}`);
-    }
+    await open(page, `track=${track.id}&car=goliath&autostart=1&quality=high`);
+    await giveTrack(page, track.id);
+    await driveLaps(page, 3, 'keyboard');
+    const s = await state(page);
+    expect(s.missing.length).toBeGreaterThan(5);
+    expect(s.race!.cars.every((c) => !c.original)).toBe(true);
+    expect(s.race!.phase).toBe('finished');
+    await shot(page, `fallback-${track.id}-${how}`);
     expect(problems).toEqual([]);
   });
 }
@@ -72,19 +70,19 @@ test('drift, boost and wall hits show their effects', async ({ page }) => {
   await shot(page, 'fx-wall');
 });
 
-test('ten track changes leak no GPU memory or audio sources', async ({ page }) => {
+for (const set of [0, 3, 6]) test(`twelve track changes leak no GPU memory or audio sources (tracks ${set + 1} to ${set + 3})`, async ({ page }) => {
   const problems = watch(page), seen: Record<string, { geometries: number; textures: number; sources: number }[]> = {};
   await open(page);
   await page.keyboard.press('Enter');
   await onScreen(page, 'tracks');
   for (let i = 0; i < 12; i++) {
-    const track = TRACKS[i % 3]!.id;
+    const track = TRACKS[set + (i % 3)]!.id;
     await page.locator(`[data-nav="${track}"]`).click();
     await onScreen(page, 'cars');
     await page.keyboard.press('Enter');
     await expect.poll(async () => (await state(page)).stage).toBe('race');
     await advance(page, 5);
-    await expect.poll(async () => (await info(page)).audio.song).toBe(TRACKS[i % 3]!.theme);
+    await expect.poll(async () => (await info(page)).audio.song).toBe(TRACKS[set + (i % 3)]!.theme);
     await page.evaluate(() => window.__overdrive.renderOnce());
     const n = await info(page);
     expect(n.audio.state).toBe('running');

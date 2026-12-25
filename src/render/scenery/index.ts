@@ -5,7 +5,13 @@ import type { Theme } from '../palette';
 import type { SurfaceMaterial } from '../surface';
 import type { Placer } from './place';
 import { buildCity } from './city';
+import { buildClouds } from './clouds';
 import { buildDesert } from './desert';
+import { buildGarden } from './garden';
+import { buildHarbor } from './harbor';
+import { buildOrbit } from './orbit';
+import { buildPolar } from './polar';
+import { buildReactor } from './reactor';
 import { buildStadium } from './stadium';
 
 export interface SceneryContext {
@@ -20,8 +26,10 @@ export interface SceneryContext {
   onFrame: (f: (t: number) => void) => void;
 }
 
+const BUILDERS: Record<ThemeId, (ctx: SceneryContext) => Group> = {
+  city: buildCity, desert: buildDesert, stadium: buildStadium, harbor: buildHarbor, sky: buildClouds, garden: buildGarden, polar: buildPolar, reactor: buildReactor, orbit: buildOrbit,
+};
+
 export function buildScenery(theme: ThemeId, ctx: SceneryContext): Group | Object3D {
-  if (theme === 'desert') return buildDesert(ctx);
-  if (theme === 'stadium') return buildStadium(ctx);
-  return buildCity(ctx);
+  return BUILDERS[theme](ctx);
 }

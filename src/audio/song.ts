@@ -8,6 +8,12 @@ const SONGS: Record<ThemeId, Song> = {
   city: { bpm: 112, root: 33, chords: [[0, 'min'], [-4, 'maj'], [3, 'maj'], [-2, 'maj']], lead: [12, 15, 19, 22, 24, 22, 19, 15], feel: 'arp' },
   desert: { bpm: 100, root: 38, chords: [[0, 'min'], [5, 'min'], [-4, 'maj'], [-2, 'maj']], lead: [12, 19, 17, 15, 12, 15, 10, 12], feel: 'gallop' },
   stadium: { bpm: 126, root: 40, chords: [[0, 'min'], [-2, 'maj'], [-4, 'maj'], [-5, 'min']], lead: [24, 19, 15, 19, 22, 19, 15, 12], feel: 'pulse' },
+  harbor: { bpm: 118, root: 36, chords: [[0, 'min'], [3, 'maj'], [-2, 'maj'], [-5, 'min']], lead: [12, 19, 24, 22, 19, 15, 17, 15], feel: 'gallop' },
+  sky: { bpm: 108, root: 41, chords: [[0, 'maj'], [-3, 'min'], [-7, 'maj'], [-5, 'maj']], lead: [24, 19, 16, 12, 16, 19, 24, 28], feel: 'arp' },
+  garden: { bpm: 96, root: 35, chords: [[0, 'min'], [-4, 'maj'], [-7, 'min'], [-2, 'maj']], lead: [15, 12, 19, 15, 22, 19, 24, 19], feel: 'arp' },
+  polar: { bpm: 104, root: 37, chords: [[0, 'min'], [-2, 'maj'], [3, 'maj'], [-4, 'maj']], lead: [24, 22, 15, 19, 12, 15, 22, 19], feel: 'pulse' },
+  reactor: { bpm: 132, root: 33, chords: [[0, 'min'], [1, 'maj'], [0, 'min'], [-2, 'maj']], lead: [12, 13, 12, 19, 18, 12, 15, 13], feel: 'gallop' },
+  orbit: { bpm: 122, root: 38, chords: [[0, 'min'], [-4, 'maj'], [-2, 'maj'], [3, 'maj']], lead: [24, 15, 19, 26, 24, 19, 22, 15], feel: 'arp' },
 };
 
 export const SONG_RATE = 32000;

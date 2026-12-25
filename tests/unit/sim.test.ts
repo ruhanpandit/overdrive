@@ -51,7 +51,9 @@ describe('1. port matches the reference', () => {
     'desert-run': [52.15, 52.73, 51.79, 53.7],
     'overdrive-oval': [32.13, 31.9, 32.43, 32.57],
   };
-  for (const { def, track } of tracks) {
+  // PHYSICS.md gives reference laps for the three original tracks only.
+  it('covers the three original tracks', () => expect(tracks.filter((t) => table[t.def.id])).toHaveLength(3));
+  for (const { def, track } of tracks.filter((t) => table[t.def.id])) {
     it(def.name, () => {
       CARS.forEach((car, i) => {
         const flying = botLaps(track, car.params, 2).times[1]!;
@@ -59,6 +61,21 @@ describe('1. port matches the reference', () => {
       });
     });
   }
+});
+
+describe('track layouts', () => {
+  for (const { def, track } of tracks) it(`${def.name} has drivable bends, gentle slopes and room between its legs`, () => {
+    const s = track.samples;
+    let apart = Infinity;
+    for (let i = 0; i < track.n; i += 2) for (let j = i + 1; j < track.n; j += 2) {
+      if (Math.min(j - i, track.n - j + i) * track.ds > 150) apart = Math.min(apart, Math.hypot(s[i]!.x - s[j]!.x, s[i]!.z - s[j]!.z));
+    }
+    const radius = 1 / Math.max(...s.map((p) => Math.abs(p.k))), grade = Math.max(...s.map((p) => Math.abs(p.grade)));
+    console.log(def.id, track.length.toFixed(0), 'radius', radius.toFixed(0), 'grade', (grade * 100).toFixed(1), 'apart', apart.toFixed(0), 'laps', CARS.map((c) => botLaps(track, c.params, 2).times[1]!.toFixed(2)).join(' '));
+    expect(radius).toBeGreaterThan(30);
+    expect(grade).toBeLessThan(0.08);
+    expect(apart).toBeGreaterThan(60);
+  });
 });
 
 describe('2. every car and track pair is clean over 3 laps', () => {

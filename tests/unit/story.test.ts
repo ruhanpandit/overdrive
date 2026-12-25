@@ -95,4 +95,9 @@ describe('story', () => {
     }
     console.log(tally.join('\n'));
   });
+
+  it('uses every track twice, never back to back', () => {
+    for (const t of TRACKS) expect(STORY_EVENTS.filter((e) => e.track === t.id), t.id).toHaveLength(2);
+    STORY_EVENTS.slice(1).forEach((e, i) => expect(e.track, e.id).not.toBe(STORY_EVENTS[i]!.track));
+  });
 });

@@ -1,10 +1,10 @@
-// node tools/perf.mjs [width height]: full frame cost (sim, effects, HUD and GPU) on High over 15 s of racing, against the production build.
+// node tools/perf.mjs [width height [track,track]]: full frame cost (sim, effects, HUD and GPU) on High over 15 s of racing, against the production build.
 import { chromium } from '@playwright/test';
 import { preview } from 'vite';
 const [w = 1920, h = 1080] = process.argv.slice(2).map(Number);
 const server = await preview({ preview: { port: 4399, strictPort: true }, logLevel: 'silent' });
 const b = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-gpu', '--disable-gpu-vsync', '--disable-frame-rate-limit'] });
-for (const track of ['neon-city', 'desert-run', 'overdrive-oval']) {
+for (const track of (process.argv[4] ?? 'neon-city,desert-run,overdrive-oval,harbor-nine,reactor-loop,glasshouse,skybridge,polar-array,orbital-ring').split(',')) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   await p.goto(`http://localhost:4399/?test=1&seed=3&quality=high&autostart=1&track=${track}`);
   await p.waitForFunction(() => window.__overdrive?.getState().stage === 'race');

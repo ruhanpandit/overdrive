@@ -1,8 +1,9 @@
+import { TRACKS } from '../../src/data/tracks';
 import { describe, expect, it } from 'vitest';
 import { composeSong, SONG_RATE } from '../../src/audio/song';
 
 describe('generated music', () => {
-  for (const theme of ['city', 'desert', 'stadium'] as const) it(`${theme} loops without a seam, clipping or silence`, () => {
+  for (const theme of TRACKS.map((t) => t.theme)) it(`${theme} loops without a seam, clipping or silence`, () => {
     const t = performance.now(), [l, r] = composeSong(theme), took = performance.now() - t;
     expect(took).toBeLessThan(8000);
     expect(l.length / SONG_RATE).toBeGreaterThan(25);
