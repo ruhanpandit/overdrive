@@ -22,6 +22,10 @@ export class Hud {
   private readonly best = new Label(h('b', { class: 'num' }));
   private readonly speed = new Label(h('b', { class: 'num' }));
   private readonly unit = new Label(h('span'));
+  /** Extra top-right figure: a lap time to beat, or the seconds to the next cut. */
+  private readonly aim = new Label(h('b', { class: 'num' }));
+  private readonly aimName = h('small');
+  private readonly aimBox = h('div', { class: 'aim', hidden: true }, this.aimName, this.aim.el);
   private readonly boost = h('i');
   private readonly boostBox = h('div', { class: 'boost' }, this.boost);
   private readonly count = h('div', { class: 'count', 'aria-live': 'assertive' });
@@ -41,14 +45,19 @@ export class Hud {
   constructor(readonly root: HTMLElement) {
     root.append(
       h('div', { class: 'hud-tl' }, this.posBox, h('div', { class: 'hud-lap' }, h('small', {}, 'Lap'), h('div', {}, this.lap.el, this.lapOf.el))),
-      h('div', { class: 'hud-tr' }, h('div', {}, h('small', {}, 'Lap time'), this.cur.el), h('div', {}, h('small', {}, 'Best'), this.best.el)),
+      h('div', { class: 'hud-tr' }, this.aimBox, h('div', {}, h('small', {}, 'Lap time'), this.cur.el), h('div', {}, h('small', {}, 'Best'), this.best.el)),
       this.map, this.wreckBox,
       h('div', { class: 'hud-br' }, h('div', { class: 'speed' }, this.speed.el, this.unit.el), this.boostBox, h('small', {}, 'Boost')),
       this.count, this.message, this.wrong,
     );
   }
 
-  begin(race: Race): void {
+  begin(race: Race, target = 0): void {
+    const knockout = race.nextCut < Infinity;
+    this.aimBox.hidden = !knockout && !target;
+    this.aimBox.classList.remove('danger');
+    this.aimName.textContent = knockout ? 'Next cut' : 'Three stars';
+    this.aim.set(knockout ? '' : formatTime(target));
     const m = mapShape(race.track);
     this.project = m.project;
     const el = svg(`<svg viewBox="${m.viewBox}" aria-hidden="true"><path class="edge" d="${m.path}"/><path class="line" d="${m.path}"/>
@@ -86,11 +95,15 @@ export class Hud {
 
   update(race: Race, best: number, units: Settings['units'], dt: number): void {
     if (this.countLeft > 0 && (this.countLeft -= dt) <= 0) this.setCount('');
-    const p = race.player, trial = race.mode === 'trial';
+    const p = race.player;
     this.pos.set(ordinal(p.position));
-    this.posOf.set(`/ ${race.cars.length}`);
+    this.posOf.set(`/ ${Math.max(race.running, p.position)}`);
+    if (race.nextCut < Infinity) {
+      this.aim.set(race.phase === 'finished' ? '-' : (race.nextCut - race.time).toFixed(1));
+      this.aimBox.classList.toggle('danger', race.phase === 'racing' && p.position === race.running);
+    }
     this.lap.set(String(Math.min(p.lapsDone + 1, race.laps)));
-    this.lapOf.set(trial ? '' : `/ ${race.laps}`);
+    this.lapOf.set(race.laps < Infinity ? `/ ${race.laps}` : '');
     this.cur.set(p.nextCheckpoint > 0 && race.phase === 'racing' ? formatTime(Math.max(0.001, race.time - p.lapStart)) : race.phase === 'finished' ? formatTime(p.lastLap) : '0:00.000');
     this.best.set(formatTime(best));
     const v = Math.hypot(p.car.vf, p.car.vr) * (units === 'mph' ? 2.23694 : 3.6);
@@ -108,6 +121,7 @@ export class Hud {
       q.el.style.fill = v === 0 ? '' : `hsl(${46 - v * 4.6} 100% 56%)`;
     }
     race.cars.forEach((c, i) => {
+      if (c.gone) { this.dots[i]?.setAttribute('visibility', 'hidden'); return; }
       const [x, y] = this.project(c.car.x, c.car.z);
       this.dots[i]?.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
     });

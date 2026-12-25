@@ -1,7 +1,7 @@
 import { Color, DirectionalLight, HemisphereLight, InstancedMesh, Mesh, Scene, type Material, type Object3D, type Texture } from 'three';
 import type { CarId } from '../data/cars';
 import type { TrackDef } from '../data/tracks';
-import type { Race, RaceCar } from '../sim/race';
+import { RIVAL_NAMES, type Race, type RaceCar } from '../sim/race';
 import { createRng } from '../sim/rng';
 import { buildTrack, emptySample, sampleAt, wrapIndex, type Track } from '../sim/track';
 import { RaceCamera } from './camera';
@@ -101,7 +101,7 @@ export class World {
     this.sparks.clear();
     this.skid.clear();
     this.shown = race.cars.map((r) => {
-      const view = new CarView(this.models, r.def.id, r.isPlayer ? undefined : RIVAL_LIVERIES[r.index - 1]).addTo(this.scene);
+      const view = new CarView(this.models, r.def.id, r.isPlayer ? undefined : RIVAL_LIVERIES[RIVAL_NAMES.indexOf(r.name)]).addTo(this.scene);
       return { view, x: r.car.x, y: 0, z: r.car.z, yaw: r.car.yaw, grade: 0, lastVf: 0, accel: 0, smoke: 0, hurt: 0 };
     });
     if (ghostCar) {
@@ -131,6 +131,16 @@ export class World {
     const n = this.track.n;
     for (let i = 0; i < race.cars.length; i++) {
       const r = race.cars[i]!, v = this.shown[i]!, c = r.car;
+      if (r.gone) {
+        if (v.view.root.visible) {
+          v.view.root.visible = false;
+          for (let k = 0; k < 26; k++) {
+            this.sparks.emit(v.x, v.y + 0.7, v.z, (Math.random() - 0.5) * 16, 2 + Math.random() * 8, (Math.random() - 0.5) * 16, 0.12 + Math.random() * 0.14, 0.4 + Math.random() * 0.5, 1, SPARK);
+            this.smoke.emit(v.x + Math.random() * 2 - 1, v.y + 0.6, v.z + Math.random() * 3 - 1.5, (Math.random() - 0.5) * 3, 0.8 + Math.random() * 1.6, (Math.random() - 0.5) * 3, 0.9 + Math.random() * 0.6, 0.8 + Math.random() * 0.7, 0.35, SMOKE);
+          }
+        }
+        continue;
+      }
       v.x = r.px + (c.x - r.px) * alpha;
       v.z = r.pz + (c.z - r.pz) * alpha;
       const dy = Math.atan2(Math.sin(c.yaw - r.pyaw), Math.cos(c.yaw - r.pyaw));

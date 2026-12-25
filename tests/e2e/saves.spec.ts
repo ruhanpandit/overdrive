@@ -15,6 +15,7 @@ test('best laps, ghosts and settings survive a reload', async ({ page }) => {
 
   await open(page);
   await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await onScreen(page, 'tracks');
   const shown = await page.locator('[data-nav=overdrive-oval] dd').nth(1).textContent();

@@ -1,6 +1,7 @@
 import { TextureLoader, SRGBColorSpace, type Texture } from 'three';
 import { AudioSystem } from './audio';
 import { carById, type CarId } from './data/cars';
+import { DRIVER_CARS, EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, starsFor, starsOf, storyCars, storyStrength, type StoryEvent } from './data/story';
 import { trackById, type TrackId } from './data/tracks';
 import { DAMAGE_LEVELS, MAX_STEPS_PER_FRAME, SIM_DT, type DamageLevel } from './data/tuning';
 import { InputManager } from './input/manager';
@@ -12,12 +13,13 @@ import { World } from './render/world';
 import { GhostPlayer, GhostRecorder } from './save/ghost';
 import { Store } from './save/storage';
 import { idleInput, type CarInput } from './sim/car';
-import { Race, type RaceMode } from './sim/race';
+import { Race, RIVAL_NAMES, type RaceMode } from './sim/race';
 import { formatTime, ordinal } from './ui/dom';
 import { Hud } from './ui/hud';
 import { Router } from './ui/router';
 import type { GameApi } from './ui/screens/api';
 import { carScreen, loadingScreen, messageScreen, pauseScreen, resultsScreen, startScreen, trackScreen } from './ui/screens/menus';
+import { briefingScreen, seasonScreen, storyResultScreen, type StoryOutcome } from './ui/screens/story';
 import { remapScreen } from './ui/screens/settings';
 
 type Stage = 'boot' | 'menu' | 'showroom' | 'race';
@@ -28,6 +30,7 @@ export class Game implements GameApi {
   readonly input = new InputManager(window);
   readonly router: Router;
   mode: RaceMode = 'race';
+  event: StoryEvent | null = null;
 
   private readonly hud: Hud;
   private readonly audio = new AudioSystem();
@@ -45,6 +48,9 @@ export class Game implements GameApi {
   private laps = 0;
   private startedLap = false;
   private record = false;
+  private outcome: StoryOutcome | null = null;
+  private lastOut: Race['lastOut'] = null;
+  private cutBeep = 0;
   private resultsIn = 0;
   private readonly recorder = new GhostRecorder();
   private ghost: GhostPlayer | null = null;
@@ -135,6 +141,7 @@ export class Game implements GameApi {
 
   goStart(): void {
     this.endRace();
+    this.event = null;
     this.showroom?.dispose();
     this.showroom = null;
     this.useWorld('neon-city');
@@ -145,10 +152,33 @@ export class Game implements GameApi {
 
   goTracks(mode = this.mode): void {
     this.mode = mode;
+    this.event = null;
     this.endRace();
     this.stage = 'menu';
     this.audio.music('city');
     this.router.show(trackScreen(this));
+  }
+
+  goStory(): void {
+    const from = this.event;
+    this.endRace();
+    this.event = null;
+    this.stage = 'menu';
+    this.audio.music('city');
+    this.router.show(seasonScreen(this, from), false);
+  }
+
+  openEvent(e: StoryEvent): void {
+    this.event = e;
+    this.mode = e.kind === 'hotlap' ? 'trial' : 'race';
+    this.useWorld(e.track);
+    this.stage = 'menu';
+    this.router.show(briefingScreen(this, e), false);
+  }
+
+  quit(): void {
+    if (this.event) this.goStory();
+    else this.goStart();
   }
 
   goCars(): void {
@@ -174,25 +204,29 @@ export class Game implements GameApi {
   }
 
   startRace(): void {
-    const { track, car, difficulty } = this.store.data.last, q = this.query;
+    const { last } = this.store.data, e = this.event, q = this.query, car = last.car;
+    const track = e?.track ?? last.track, difficulty = e ? storyStrength(e, last.difficulty) : last.difficulty;
     this.endRace();
     this.showroom?.dispose();
     this.showroom = null;
     this.useWorld(track);
     const world = this.world!, def = trackById(track);
-    const laps = this.testing && q.has('laps') ? Number(q.get('laps')) : undefined;
-    this.race = new Race({ track: def, mode: this.mode, playerCar: car, difficulty, damage: this.damage, seed: this.seed++, laps, bot: this.testing && q.get('bot') === '1' }, world.track);
+    const laps = this.testing && q.has('laps') ? Number(q.get('laps')) : e?.laps;
+    const field = e && RIVAL_NAMES.filter((n) => e.kind !== 'duel' || n === e.rival).map((name) => ({ name, car: DRIVER_CARS[name]! }));
+    this.race = new Race({ track: def, mode: this.mode, playerCar: car, difficulty, damage: this.damage, seed: this.seed++, laps, field: field ?? undefined, knockout: e?.kind === 'knockout' ? KNOCKOUT : undefined, bot: this.testing && q.get('bot') === '1' }, world.track);
     const saved = this.store.data.records[track]?.ghost;
-    this.ghost = this.mode === 'trial' && saved ? new GhostPlayer(saved) : null;
+    this.ghost = !e && this.mode === 'trial' && saved ? new GhostPlayer(saved) : null;
     world.setRace(this.race, this.ghost?.ghost.car ?? null);
     this.stage = 'race';
     this.paused = false;
     this.accumulator = this.resultsIn = this.laps = 0;
     this.lastCount = 4;
     this.startedLap = this.record = false;
+    this.outcome = this.lastOut = null;
+    this.cutBeep = 0;
     this.recorder.reset();
     this.router.clear();
-    this.hud.begin(this.race);
+    this.hud.begin(this.race, e?.kind === 'hotlap' ? hotLapTargets(e.track, difficulty)[2] : 0);
     this.input.mute(true);
     this.audio.music(def.theme);
     this.audio.startRace(this.race);
@@ -341,6 +375,13 @@ export class Game implements GameApi {
       this.audio.beep(true);
     }
 
+    // Tick down the last three seconds for whoever is about to be cut.
+    const left = race.phase === 'racing' && p.position === race.running ? Math.ceil(race.nextCut - race.time) : 0;
+    if (left !== this.cutBeep) {
+      this.cutBeep = left;
+      if (left > 0 && left <= 3) this.audio.beep(false);
+    }
+
     this.feedback(impact, p.bump, dt);
     p.car.impact = impact;
     p.bump = 0;
@@ -358,7 +399,7 @@ export class Game implements GameApi {
         this.resultsIn = -1;
         this.hud.hide();
         this.input.mute();
-        this.router.show(resultsScreen(this, { race, record: this.record, best: p.bestLap }), false);
+        this.router.show(this.outcome ? storyResultScreen(this, this.outcome) : resultsScreen(this, { race, record: this.record, best: p.bestLap }), false);
       }
     }
   }
@@ -380,6 +421,34 @@ export class Game implements GameApi {
   /** Lap bookkeeping, checked after every sim step so times are exact. */
   private afterStep(race: Race): void {
     const p = race.player;
+    this.lapDone(race);
+    if (race.lastOut !== this.lastOut) {
+      this.lastOut = race.lastOut;
+      if (race.phase === 'racing') this.hud.say(`${race.lastOut!.name} is out`, 'info', 2.5);
+      this.audio.thud(9);
+    }
+    if (race.phase !== 'finished' || this.resultsIn) return;
+    if (this.event) this.outcome = this.settle(this.event, race);
+    const text = race.lastOut ? (p.outAt ? 'You are out' : 'Last one running') : race.mode === 'trial' ? `Best lap  ${formatTime(p.bestLap)}` : `Finished ${ordinal(p.position)}`;
+    this.hud.say(text, 'good', RESULTS_DELAY);
+    this.resultsIn = RESULTS_DELAY;
+    this.audio.chime(!this.outcome || this.outcome.stars > 0);
+  }
+
+  /** Saves the stars for a finished event at once, and works out what they opened. */
+  private settle(event: StoryEvent, race: Race): StoryOutcome {
+    const p = this.store.data.story, i = episodeOf(event), main = EPISODES[i]!.events[2], next = EPISODES[i + 1];
+    const strength = storyStrength(event, this.store.data.last.difficulty), stars = starsFor(event, strength, race.player);
+    const before = { cars: storyCars(p), main: eventOpen(p, main), next: next && episodeOpen(p, i + 1), won: starsOf(p, event.id) > 0 };
+    if (stars > starsOf(p, event.id)) { p[event.id] = stars; this.store.save(); }
+    const opened = storyCars(p).filter((c) => !before.cars.includes(c)).map((c) => `${carById(c).name} is yours to drive`);
+    if (!before.main && eventOpen(p, main)) opened.push(`Main event open: ${main.name}`);
+    if (next && !before.next && episodeOpen(p, i + 1)) opened.push(`Episode ${i + 2} open: ${next.name}`);
+    return { event, race, stars, strength, opened, champion: !next && event === main && stars > 0 && !before.won };
+  }
+
+  private lapDone(race: Race): void {
+    const p = race.player;
     if (!this.startedLap) {
       if (p.nextCheckpoint === 0) return;
       this.startedLap = true;
@@ -392,16 +461,12 @@ export class Game implements GameApi {
       this.ghostHint = -1;
       const record = this.store.submitLap(race.def.id, p.def.id, lap, ghost);
       this.record ||= record;
-      if (race.mode === 'trial' && record && ghost) {
+      if (!this.event && race.mode === 'trial' && record && ghost) {
         this.ghost = new GhostPlayer(ghost);
         this.world!.setGhost(ghost.car);
       }
       const delta = old ? ` (${lap < old ? '-' : '+'}${Math.abs(lap - old).toFixed(3)})` : '';
-      if (race.phase === 'finished') {
-        this.hud.say(`Finished ${ordinal(p.position)}`, 'good', RESULTS_DELAY);
-        this.resultsIn = RESULTS_DELAY;
-        this.audio.chime(true);
-      } else {
+      if (race.phase !== 'finished') {
         this.hud.say(`${record ? 'New best lap' : `Lap ${this.laps}`}  ${formatTime(lap)}${delta}${this.laps === race.laps - 1 ? '  Final lap' : ''}`, record ? 'good' : 'info', 3);
         this.audio.chime(record);
       }
@@ -448,8 +513,8 @@ export class Game implements GameApi {
         fx: this.world ? { smoke: this.world.smoke.alive, sparks: this.world.sparks.alive, skid: this.world.skid.laid, streaks: this.world.streaks.strength, fov: this.world.camera.camera.fov } : null,
         input: { ...this.lastInput },
         race: this.race && {
-          track: this.race.def.id, mode: this.race.mode, phase: this.race.phase, time: this.race.time, countdown: this.race.countdown, n: this.race.track.n,
-          cars: this.race.cars.map((r) => ({ name: r.name, car: r.def.id, original: this.models.cars[r.def.id].original, ...r.car, progress: r.progress, laps: r.lapsDone, position: r.position, best: r.bestLap, finish: r.finishTime, resets: r.resets, damage: { ...r.damage }, wear: { ...r.wear } })),
+          track: this.race.def.id, mode: this.race.mode, phase: this.race.phase, time: this.race.time, countdown: this.race.countdown, n: this.race.track.n, running: this.race.running, nextCut: this.race.nextCut,
+          cars: this.race.cars.map((r) => ({ name: r.name, car: r.def.id, original: this.models.cars[r.def.id].original, ...r.car, progress: r.progress, laps: r.lapsDone, position: r.position, best: r.bestLap, finish: r.finishTime, resets: r.resets, out: r.outAt, damage: { ...r.damage }, wear: { ...r.wear } })),
         },
       }),
       /** Steps input, sim, effects and HUD in 1/60 s frames without waiting or drawing. */

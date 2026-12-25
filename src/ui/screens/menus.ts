@@ -1,10 +1,11 @@
 import { CARS } from '../../data/cars';
+import { storyCars } from '../../data/story';
 import { TRACKS, trackById } from '../../data/tracks';
 import { formatTime, h, ordinal, svg } from '../dom';
 import type { Screen } from '../router';
 import { mapShape, trackOf } from '../trackMap';
 import type { FinishSummary, GameApi } from './api';
-import { damageRow, row, settingsScreen } from './settings';
+import { damageRow, row, settingsScreen, strengthRow } from './settings';
 
 const img = (name: string) => `${import.meta.env.BASE_URL}assets/img/${name}`;
 export const button = (id: string, label: string, onclick: () => void, extra: Record<string, string | boolean> = {}) =>
@@ -32,6 +33,7 @@ export function startScreen(g: GameApi): Screen {
       h('h1', { class: 'wordmark' }, h('img', { src: img('wordmark.webp'), alt: 'Overdrive', width: 1400, height: 224 })),
       h('nav', { class: 'list big', 'aria-label': 'Main menu' },
         button('play', 'Play', () => g.goTracks('race')),
+        button('story', 'Story', () => g.goStory()),
         button('trial', 'Time Trial', () => g.goTracks('trial')),
         button('settings', 'Settings', () => g.router.show(settingsScreen(g, () => g.goStart())))),
       h('p', { class: 'tip' }, 'Using a controller? Press any button to wake it.'),
@@ -52,18 +54,16 @@ export function trackScreen(g: GameApi): Screen {
         h('dt', {}, 'Best lap'), h('dd', { class: 'num' }, rec ? formatTime(rec.lap) : 'None yet')));
   });
   const save = () => { g.store.save(); g.settingsChanged(); };
-  const rivals = row({
-    id: 'difficulty', label: 'Rival strength', ticks: 20, text: () => String(last.difficulty), level: () => last.difficulty / 100,
-    step: (d) => { last.difficulty = Math.min(100, Math.max(0, Math.round(last.difficulty / 5 + d) * 5)); },
-  }, save);
   return {
     name: 'tracks', hints: { move: 'Move', confirm: 'Select', back: 'Back' }, back: () => g.goStart(),
     el: h('div', {}, h('header', {}, h('h1', {}, 'Select track'), h('p', {}, race ? 'Three laps against five rivals.' : 'Solo, endless laps. Chase your best.')),
-      h('div', { class: 'cards' }, ...cards), race && h('div', { class: 'under' }, rivals, row(damageRow(g), save))),
+      h('div', { class: 'cards' }, ...cards), race && h('div', { class: 'under' }, row(strengthRow(g), save), row(damageRow(g), save))),
   };
 }
 
 export function carScreen(g: GameApi): Screen {
+  const e = g.event, cars = e ? CARS.filter((c) => storyCars(g.store.data.story).includes(c.id)) : CARS;
+  const initial = cars.find((c) => c.id === g.store.data.last.car) ?? cars[0]!;
   const stats = h('div', { class: 'stats' }), name = h('h2'), blurb = h('p');
   const show = (id: string) => {
     const c = CARS.find((x) => x.id === id)!;
@@ -76,15 +76,15 @@ export function carScreen(g: GameApi): Screen {
     }));
     g.previewCar(c.id);
   };
-  const tabs = CARS.map((c) => {
-    const b = button(c.id, c.name, () => { g.store.data.last.car = c.id; g.store.save(); g.startRace(); }, { 'data-initial': c.id === g.store.data.last.car });
+  const tabs = cars.map((c) => {
+    const b = button(c.id, c.name, () => { g.store.data.last.car = c.id; g.store.save(); g.startRace(); }, { 'data-initial': c === initial });
     b.addEventListener('focused', () => show(c.id));
     return b;
   });
-  show(g.store.data.last.car);
+  show(initial.id);
   return {
-    name: 'cars', hints: { move: 'Move', confirm: 'Race', back: 'Back' }, back: () => g.goTracks(),
-    el: h('div', {}, h('header', {}, h('h1', {}, 'Select car'), h('p', {}, trackById(g.store.data.last.track).name)),
+    name: 'cars', hints: { move: 'Move', confirm: 'Race', back: 'Back' }, back: () => (e ? g.openEvent(e) : g.goTracks()),
+    el: h('div', {}, h('header', {}, h('h1', {}, 'Select car'), h('p', {}, e ? `${e.name}, ${trackById(e.track).name}${cars.length < CARS.length ? '. Win main events for more cars.' : ''}` : trackById(g.store.data.last.track).name)),
       h('section', { class: 'panel info' }, name, blurb, stats), h('nav', { class: 'tabs', 'aria-label': 'Cars' }, ...tabs)),
   };
 }
@@ -97,7 +97,7 @@ export function pauseScreen(g: GameApi, notice: string | null): Screen {
         button('resume', 'Resume', () => g.resume(), { 'data-initial': true }),
         button('restart', 'Restart', () => g.startRace()),
         button('settings', 'Settings', () => g.router.show(settingsScreen(g, () => g.router.show(pauseScreen(g, null))))),
-        button('quit', 'Quit', () => g.goStart())))),
+        button('quit', g.event ? 'Back to season' : 'Quit', () => g.quit())))),
   };
 }
 

@@ -1,12 +1,12 @@
 import { expect, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
-export interface CarInfo { name: string; car: string; original: boolean; x: number; z: number; yaw: number; vf: number; vr: number; d: number; i: number; boost: number; hits: number; drifting: boolean; boosting: boolean; progress: number; laps: number; position: number; best: number; finish: number; resets: number; damage: { front: number; rear: number; left: number; right: number }; wear: { speed: number; accel: number; grip: number; pull: number } }
+export interface CarInfo { name: string; car: string; original: boolean; x: number; z: number; yaw: number; vf: number; vr: number; d: number; i: number; boost: number; hits: number; drifting: boolean; boosting: boolean; progress: number; laps: number; position: number; best: number; finish: number; resets: number; out: number; damage: { front: number; rear: number; left: number; right: number }; wear: { speed: number; accel: number; grip: number; pull: number } }
 export interface State {
   stage: string; screen: string | null; focus: string | null; paused: boolean; device: string; camera: string; missing: string[]; ghost: number | null;
   fx: { smoke: number; sparks: number; skid: number; streaks: number; fov: number };
   input: { throttle: number; brake: number; steer: number; drift: boolean; boost: boolean };
-  race: { track: string; mode: string; phase: string; time: number; countdown: number; n: number; cars: CarInfo[] } | null;
+  race: { track: string; mode: string; phase: string; time: number; countdown: number; n: number; running: number; nextCut: number; cars: CarInfo[] } | null;
 }
 export interface Info { calls: number; triangles: number; geometries: number; textures: number; programs: number; level: string; audio: { state: string; sources: number; song: string | null } }
 interface Hook { getState(): State; advance(s: number): void; renderOnce(): void; info(): Info; setInput(i: object | null): void; setCar(i: object): void; setCamera(m: string): void; angle(a: number): void; realtime(): void }
@@ -66,7 +66,8 @@ export async function press(page: Page, button: number): Promise<void> {
     const frames = async (n: number) => { for (let i = 0; i < n; i++) await new Promise((r) => requestAnimationFrame(r)); };
     window.__pad.connected = true;
     window.__pad.buttons[b] = 1;
-    await frames(4);
+    // Short, so that slow frames do not turn a press into a held, repeating one.
+    await frames(2);
     window.__pad.buttons[b] = 0;
     await frames(4);
   }, button);

@@ -1,4 +1,5 @@
 import { CARS, type CarId } from '../data/cars';
+import { STORY_EVENTS, type StoryProgress } from '../data/story';
 import { TRACKS, type TrackId } from '../data/tracks';
 import { DAMAGE_LEVELS, type DamageLevel, type Difficulty } from '../data/tuning';
 import { PAD_ACTIONS, type PadBinding, type PadMapping } from '../input/types';
@@ -19,6 +20,7 @@ export interface SaveData {
   records: Partial<Record<TrackId, TrackRecord>>;
   pads: Record<string, PadMapping>;
   last: { track: TrackId; car: CarId; difficulty: Difficulty };
+  story: StoryProgress;
 }
 
 export const defaults = (): SaveData => ({
@@ -26,6 +28,7 @@ export const defaults = (): SaveData => ({
   settings: { master: 0.8, music: 0.6, effects: 0.8, quality: 'auto', shake: true, vibration: true, units: 'kmh', damage: 'light' },
   records: {}, pads: {},
   last: { track: 'neon-city', car: 'zenra', difficulty: 50 },
+  story: {},
 });
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -61,6 +64,10 @@ export function validate(raw: unknown): SaveData {
   }
   if (isObject(raw.pads)) for (const [id, m] of Object.entries(raw.pads).slice(0, 12)) {
     if (isObject(m) && PAD_ACTIONS.every((a) => binding(m[a]))) d.pads[id] = m as unknown as PadMapping;
+  }
+  if (isObject(raw.story)) for (const { id } of STORY_EVENTS) {
+    const n = raw.story[id];
+    if (n === 1 || n === 2 || n === 3) d.story[id] = n;
   }
   if (isObject(raw.last)) {
     d.last = {

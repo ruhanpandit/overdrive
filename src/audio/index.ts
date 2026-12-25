@@ -114,11 +114,11 @@ export class AudioSystem {
     if (s.rival) {
       let best = race.cars[1]!, near = Infinity;
       for (const r of race.cars) {
-        if (r.isPlayer) continue;
+        if (r.isPlayer || r.gone) continue;
         const d = Math.hypot(r.car.x - c.x, r.car.z - c.z);
         if (d < near) { near = d; best = r; }
       }
-      s.rival.update(dt, best.car.vf / best.def.params.vTop, best.input.throttle, best.car.boosting, on / (1 + (near / 9) ** 2));
+      s.rival.update(dt, best.car.vf / best.def.params.vTop, best.input.throttle, best.car.boosting, best.gone ? 0 : on / (1 + (near / 9) ** 2));
     }
   }
 

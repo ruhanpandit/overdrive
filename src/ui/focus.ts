@@ -8,14 +8,23 @@ export class Focus {
   private root: HTMLElement | null = null;
   current: HTMLElement | null = null;
   onMove: () => void = () => {};
+  private mouse = '';
+
+  constructor() {
+    window.addEventListener('pointermove', (e) => { this.mouse = `${e.clientX},${e.clientY}`; }, true);
+  }
 
   setRoot(root: HTMLElement, preferred?: string | null): void {
     this.root = root;
     this.current = null;
     const items = this.items();
     this.set((preferred && items.find((i) => i.dataset.nav === preferred)) || items.find((i) => 'initial' in i.dataset) || items[0] || null, true);
-    for (const el of items) {
-      el.onpointerenter = (e) => { if (e.pointerType !== 'touch') this.set(el); };
+    // Hidden pages may be shown later, so they get listeners too.
+    for (const el of root.querySelectorAll<HTMLElement>('[data-nav]')) {
+      el.onpointerenter = (e) => {
+        // A new screen under a resting mouse is not the player pointing at something.
+        if (e.pointerType !== 'touch' && this.mouse !== `${e.clientX},${e.clientY}`) this.set(el);
+      };
       el.addEventListener('focus', () => this.set(el, true));
     }
   }

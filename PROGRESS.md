@@ -75,3 +75,11 @@ Definition of done, `SPEC.md` section 9:
 - Rebuilding a dented body takes about 3 to 8 ms, once per hit, with a few peaks of 17 ms.
 - **Independent test** by a fresh agent, before the changes above: all 12 items passed, with p95 frame time marginal. It found ten defects, all fixed and covered by `regressions.spec.ts`.
 - **Not verified:** physical controllers, Firefox and Safari, and how it feels to a person beyond the player's first session.
+
+## Story mode (passed)
+Asked for by the player: "a story mode type thing similar to split/second". Built as a TV season with its own show, characters, event types and names. `SPEC.md` was edited to match.
+- **Decisions:** existing rivals became the cast, each with a fixed car and colour. The rival strength and damage settings apply inside the story, because the player asked for those controls. Unlocks exist only in the story, so nothing already playable was taken away. Player-triggered track events (the other half of Split/Second) were left out as a separate feature.
+- `tests/unit/story.test.ts`: knockout timing and order, unlocking, save validation, all 18 events run to a result, and hot lap targets that a driver of the same strength meets in every car.
+- `tests/e2e/story.spec.ts`: played with keyboard and with a mocked controller, unlocks, the final, reload, and four small window sizes. Screenshots looked at.
+- Also fixed: a mouse resting on the page could take focus from the keyboard when a new screen appeared under it.
+- **Not verified:** whether the season's difficulty curve feels right to a person.

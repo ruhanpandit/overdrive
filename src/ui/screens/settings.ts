@@ -27,6 +27,14 @@ export function row(r: Row, changed: () => void): HTMLElement {
   return el;
 }
 
+export function strengthRow(g: GameApi): Row {
+  const { last } = g.store.data;
+  return {
+    id: 'difficulty', label: 'Rival strength', ticks: 20, text: () => String(last.difficulty), level: () => last.difficulty / 100,
+    step: (d) => { last.difficulty = Math.min(100, Math.max(0, Math.round(last.difficulty / 5 + d) * 5)); },
+  };
+}
+
 export function damageRow(g: GameApi): Row {
   const s = g.store.data.settings, n = DAMAGE_LEVELS.length;
   return { id: 'damage', label: 'Damage', text: () => DAMAGE_NAMES[s.damage], step: (d) => { s.damage = DAMAGE_LEVELS[(DAMAGE_LEVELS.indexOf(s.damage) + d + n) % n]!; } };
