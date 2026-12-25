@@ -65,21 +65,9 @@ test('one controller button can be changed with the controller, and defaults com
 test('full screen turns on and off from the menu, settings and its key', async ({ page }) => {
   await open(page);
   const full = () => page.evaluate(() => !!document.fullscreenElement);
-  const corner = page.locator('[data-nav=fullscreen]');
-  await expect(corner).toHaveText('Enter full screen');
   await shot(page, 'screen-start-fullscreen-button');
-  await corner.click();
+  await page.locator('[data-nav=fullscreen]').click();
   await expect.poll(full).toBe(true);
-  await expect(corner).toHaveText('Exit full screen');
-  await shot(page, 'screen-start-fullscreen-exit');
-  // Leaving and coming back by any other way changes the words too, and so does opening the menu while already in full screen.
-  await page.evaluate(() => document.exitFullscreen());
-  await expect(corner).toHaveText('Enter full screen');
-  await page.keyboard.press('KeyF');
-  await expect(corner).toHaveText('Exit full screen');
-  await page.locator('[data-nav=settings]').click();
-  await page.keyboard.press('Escape');
-  await expect(corner).toHaveText('Exit full screen');
   await page.locator('[data-nav=settings]').click();
   await expect(page.locator('[data-nav=fullscreen] b')).toHaveText('On');
   await page.locator('[data-nav=fullscreen]').click();

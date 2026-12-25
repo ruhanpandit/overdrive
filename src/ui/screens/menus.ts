@@ -3,7 +3,7 @@ import { storyCars } from '../../data/story';
 import { TRACKS, trackById } from '../../data/tracks';
 import { keyName } from '../../input/keys';
 import { formatTime, h, ordinal, svg } from '../dom';
-import { canFullscreen, isFullscreen, toggleFullscreen } from '../fullscreen';
+import { canFullscreen, toggleFullscreen } from '../fullscreen';
 import type { Screen } from '../router';
 import { mapShape, trackOf } from '../trackMap';
 import type { FinishSummary, GameApi } from './api';
@@ -37,15 +37,7 @@ export function restoringScreen(): Screen {
 
 export function startScreen(g: GameApi): Screen {
   const tip = h('p', { class: 'tip', role: 'status' }, 'Using a controller? Press any button to wake it.');
-  const full = () => void toggleFullscreen().then((ok) => { if (!ok) tip.textContent = `Browsers only allow full screen from the keyboard or mouse. Press ${keyName(g.input.keys.map.fullscreen[0]) || 'Enter'} or click Enter full screen.`; });
-  const corner = canFullscreen() ? button('fullscreen', '', full, { class: 'item corner' }) : null;
-  if (corner) {
-    // The browser can also leave full screen by itself, so the words follow its event and not the click.
-    const paint = () => { corner.textContent = isFullscreen() ? 'Exit full screen' : 'Enter full screen'; };
-    const change = () => { if (corner.isConnected) paint(); else document.removeEventListener('fullscreenchange', change); };
-    document.addEventListener('fullscreenchange', change);
-    paint();
-  }
+  const full = () => void toggleFullscreen().then((ok) => { if (!ok) tip.textContent = `Browsers only allow full screen from the keyboard or mouse. Press ${keyName(g.input.keys.map.fullscreen[0]) || 'Enter'} or click Full screen.`; });
   return {
     name: 'start', hints: { move: 'Move', confirm: 'Select' },
     el: h('div', {},
@@ -55,7 +47,7 @@ export function startScreen(g: GameApi): Screen {
         button('story', 'Story', () => g.goStory()),
         button('trial', 'Time Trial', () => g.goTracks('trial')),
         button('settings', 'Settings', () => g.router.show(settingsScreen(g, () => g.goStart())))),
-      corner,
+      canFullscreen() ? button('fullscreen', 'Full screen', full, { class: 'item corner' }) : null,
       tip,
       h('p', { class: 'credit' }, 'M.O.N.C.H. Studios')),
   };
