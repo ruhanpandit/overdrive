@@ -3,7 +3,7 @@ import type { Race } from '../sim/race';
 import { EngineVoice } from './engine';
 import { Mixer } from './mixer';
 import { renderSong } from './music';
-import { SceneSounds, type Heard } from './scene';
+import { SceneSounds, type Heard, type SceneOptions } from './scene';
 import { blip, burst, NoiseLoop } from './sfx';
 
 interface RaceSounds { engine: EngineVoice; rival: EngineVoice | null; squeal: NoiseLoop; wind: NoiseLoop; scrape: NoiseLoop; boost: NoiseLoop; wasBoosting: boolean; scraping: number }
@@ -103,6 +103,7 @@ export class AudioSystem {
 
   stopRace(): void {
     this.pendingRace = null;
+    this.hushRadio();
     const r = this.race;
     if (!r) return;
     for (const s of [r.engine, r.rival, r.squeal, r.wind, r.scrape, r.boost]) s?.stop();
@@ -133,6 +134,16 @@ export class AudioSystem {
     }
   }
 
+  /** Fetches recordings ahead of time and forgets the ones before. */
+  loadVoices(clips: string[]): void {
+    const m = this.mix;
+    this.voices.clear();
+    if (!m) return;
+    for (const id of clips) {
+      this.voices.set(id, fetch(`${import.meta.env.BASE_URL}assets/voice/${id}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(id)))).then((b) => m.ctx.decodeAudioData(b)).catch(() => null));
+    }
+  }
+
   /** Starts the sound of a cutscene and fetches its voices. The music steps back until `endScene`. */
   startScene(theme: ThemeId, clips: string[]): void {
     this.endScene();
@@ -140,35 +151,60 @@ export class AudioSystem {
     if (!m) return;
     this.scene = new SceneSounds(m, theme);
     this.setVolumes(this.volumes);
-    this.voices.clear();
-    for (const id of clips) {
-      this.voices.set(id, fetch(`${import.meta.env.BASE_URL}assets/voice/${id}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(id)))).then((b) => m.ctx.decodeAudioData(b)).catch(() => null));
-    }
+    this.loadVoices(clips);
   }
 
-  /** Another angle while the same line goes on. */
-  sceneCut(electric: boolean[], indoors: boolean): void {
-    this.scene?.shot(electric, { title: false, plate: false, cheer: false, indoors });
+  /** Any new view. Whoever is speaking carries on. */
+  sceneShot(electric: boolean[], opts: SceneOptions): void {
+    this.scene?.shot(electric, opts);
   }
 
-  boom(): void {
+  /** An explosion of some kind. */
+  boom(what = 'boom'): void {
     if (!this.mix) return;
-    blip(this.mix, 92, 1.5, 0.8, 'sine', 24);
-    burst(this.mix, 1500, 1.7, 0.75);
+    const big = what === 'hill' || what === 'span' ? 1.6 : 1;
+    blip(this.mix, 92 / big, 1.5 * big, 0.8, 'sine', 24);
+    burst(this.mix, 1500, 1.7 * big, 0.75);
     burst(this.mix, 4200, 0.35, 0.3, 'bandpass');
   }
 
-  sceneShot(clip: string, electric: boolean[], opts: { title: boolean; plate: boolean; cheer: boolean; indoors: boolean }): void {
+  cue(what: string): void { this.scene?.cue(what); }
+
+  /** Speaks a line, or falls silent without one. */
+  say(clip: string): void {
     const s = this.scene;
     if (!s) return;
     s.quiet();
-    s.shot(electric, opts);
     this.speaking = clip;
+    if (!clip) return;
     void this.voices.get(clip)?.then((buffer) => {
       // The player may have moved on while it loaded.
       if (this.scene !== s || this.speaking !== clip) return;
       if (buffer) { s.say(buffer); this.spoken++; } else s.chirp();
     });
+  }
+
+  /** A call from the pits, over the noise of the race. */
+  radio(clip: string): void {
+    const m = this.mix, race = this.race;
+    if (!m || !race) return;
+    this.hushRadio();
+    burst(m, 2600, 0.1, 0.16, 'bandpass');
+    void this.voices.get(clip)?.then((buffer) => {
+      if (!buffer || this.race !== race) return;
+      const src = m.ctx.createBufferSource(), gain = m.ctx.createGain();
+      src.buffer = buffer;
+      gain.gain.value = 2.1;
+      src.connect(gain).connect(m.effects);
+      m.begin(src);
+      this.caller = src;
+      this.spoken++;
+    });
+  }
+  private caller: AudioBufferSourceNode | null = null;
+  hushRadio(): void {
+    try { this.caller?.stop(); } catch { /* already over */ }
+    this.caller = null;
   }
 
   updateScene(dt: number, heard: Heard[]): void {

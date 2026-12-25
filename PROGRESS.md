@@ -137,3 +137,15 @@ Asked for by the player: dim the middle lines, "add a full screen mode", "add a 
 - **Controls page:** two keys and one controller button per action. A key or button already in use swaps. Esc and menu keys are fixed so nobody can lock themselves out. The step-by-step controller setup is still there.
 - **Speedometer:** top speed already matched a GT3 car (174 mph) but corners read 105 mph and up, and 60 came up in 1.7 s. It now reads through a curve: tight corners about 45 to 80, 60 mph in 2.6 s, 165 to 184 flat out, under 200 on boost. The simulation is untouched.
 - Final run: 143 unit tests and 66 browser tests pass, build and lint clean. Settings was then tightened to fit without scrolling at 720p, and the menu and controls tests rerun.
+
+## Cutscenes rebuilt from the player's own transcript
+Asked for by the player: "i have updated the transcript to my liking. recreate the cutscenes based on this new transcript". `transcript.txt` is theirs, committed as they wrote it.
+- **Words:** imported, not retyped, so all 309 lines and 22 radio calls match the file exactly. Briefings, results lines, odds and "didn't make the cut" lines come from it too.
+- **Pictures:** all 159 shots filmed again, with new places (tent, potting shed, cargo module, corridor, bedroom, truck, car cabin, above the control room), props, poses and costume changes.
+- **New in races:** radio calls, spoken and captioned, when the transcript says. Results show a line and Longshot's price.
+- **Voices:** 331 clips. Juno has two voices; the off-air one is first heard in the episode 4 closing scene, as section 13 asks. Pell and the voice on the phone are new. The rest is stock Kokoro voices as before.
+- **Decisions:** each scene plays at its own event's track. Briefings and results lines are text only. In a duel the "missed" line comes from the rival who beat you; otherwise it is random, never the same twice running, and Sable's wait until episode 4. Shot lengths follow the recordings, so running times differ a little from the estimates in the file.
+- **Simplified:** faces are blocks, so small acting such as Kestrel's wink is not there, and some handling of small objects is implied by a pose or a cut.
+- **Checked:** every view of every shot looked at in screenshots, with captions in step. A speech recogniser went through the clips; what it got wrong was numbers written as digits and names.
+- **Not verified:** nobody has listened to the acting.
+- Final run: 148 unit tests and 69 browser tests pass, build and lint clean.

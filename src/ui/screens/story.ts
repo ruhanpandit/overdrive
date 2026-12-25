@@ -1,7 +1,7 @@
 import { carById } from '../../data/cars';
 import {
   EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets, KIND_NAMES, KNOCKOUT, MAIN_NEEDS, MAX_STARS, SHOW, starsOf, STORY_EVENTS, storyStrength, totalStars,
-  type Line, type Stars, type StoryEvent,
+  missedLine, type Line, type Stars, type StoryEvent,
 } from '../../data/story';
 import { trackById } from '../../data/tracks';
 import type { Race } from '../../sim/race';
@@ -15,7 +15,9 @@ import { damageRow, row, strengthRow, unitsRow } from './settings';
 export interface StoryOutcome { event: StoryEvent; race: Race; stars: Stars; strength: number; /** What this result opened, in plain words. */ opened: string[]; champion: boolean }
 
 const stars = (n: number, of = 3) => h('span', { class: 'stars', role: 'img', 'aria-label': `${n} of ${of} stars` }, ...Array.from({ length: of }, (_, i) => h('i', { class: i < n ? 'on' : '' })));
-const says = (lines: Line[]) => h('dl', { class: 'says' }, ...lines.flatMap(([who, text]) => [h('dt', {}, who === 'Juno' ? 'Juno, your host' : who), h('dd', {}, text)]));
+const says = (lines: Line[]) => h('dl', { class: 'says' }, ...lines.flatMap((l) => [h('dt', {}, l.who === 'Juno' ? 'Juno, your host' : l.who), h('dd', {}, l.says)]));
+/** So the same consolation is not heard twice running. */
+let lastMissed = '';
 
 /** What one, two and three stars take. */
 function goals(e: StoryEvent, strength: number): [stars: number, text: string][] {
@@ -94,7 +96,8 @@ export function briefingScreen(g: GameApi, e: StoryEvent): Screen {
 export function storyResultScreen(g: GameApi, o: StoryOutcome): Screen {
   const { event: e, race, stars: n } = o, p = race.player, win = n > 0;
   const title = e.kind === 'hotlap' ? formatTime(p.bestLap) : e.kind === 'duel' ? (win ? `You beat ${e.rival}` : `${e.rival} wins`) : e.kind === 'knockout' ? (p.position === 1 ? 'Last one running' : `Out in ${ordinal(p.position)}`) : `${ordinal(p.position)} place`;
-  const missed: Line = e.kind === 'duel' ? [e.rival!, 'Come back when you\'ve found some more speed.'] : ['Vega', e.kind === 'hotlap' ? 'Not quick enough yet. Carry more speed into the corners and try again.' : e.kind === 'knockout' ? 'Get out of last place early. Save boost for the end of the clock.' : 'Top three or nothing. Drift for boost and spend it on the straights.'];
+  const missed = missedLine(e, Math.random(), lastMissed);
+  if (!win) lastMissed = missed.says;
   const lead = race.order[0]!.finishTime;
   const time = (r: Race['player']) => e.kind === 'knockout' ? (r.outAt ? `Cut at ${formatTime(Math.round(r.outAt)).slice(0, -4)}` : r.position === 1 ? 'Winner' : 'Still in') : r.position === 1 ? formatTime(r.finishTime) : `+${(r.finishTime - lead).toFixed(3)}`;
   return {
@@ -102,7 +105,8 @@ export function storyResultScreen(g: GameApi, o: StoryOutcome): Screen {
     el: h('div', {}, h('div', { class: 'panel results' },
       h('small', {}, `${e.name}, ${KIND_NAMES[e.kind]}`),
       h('div', { class: 'verdict' }, h('h1', {}, o.champion ? 'Season champion' : title), stars(n)),
-      says([win ? e.won : missed]),
+      says(win ? e.won : [missed]),
+      win && h('p', { class: 'odds' }, h('b', {}, 'The odds'), h('span', {}, e.odds)),
       o.opened.length > 0 && h('ul', { class: 'opened' }, ...o.opened.map((t) => h('li', {}, t))),
       race.cars.length > 1
         ? h('table', {}, h('tbody', {}, ...race.order.map((r) => h('tr', { class: r.isPlayer ? 'me' : '' }, h('td', { class: 'num' }, String(r.position)), h('td', {}, r.name), h('td', {}, r.def.name), h('td', { class: 'num' }, time(r))))))

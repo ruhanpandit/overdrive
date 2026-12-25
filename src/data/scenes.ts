@@ -1,257 +1,361 @@
 import type { CarId } from './cars';
-import voiceLines from './voiceLines.json';
-import { DRIVER_CARS, EPISODES, STORY_EVENTS, type Line } from './story';
+import script from './script.json' with { type: 'json' };
+import voiceLines from './voiceLines.json' with { type: 'json' };
+import { DRIVER_CARS } from './story';
 
 /**
- * The story. A year ago Sable was about to win the final when the car exploded on live television.
- * Vane, the producer, did it: Sable meant to use the champion's sixty uncut seconds to say that the show is fixed.
- * You take the empty seat, find out why it was empty, turn the other drivers one at a time, and win those sixty seconds.
+ * How story mode is filmed. What is said and shown comes word for word from transcript.txt, through script.json (`npm run script`).
+ * This file holds the other half: a place, a camera, people, cars and props for each of its shots.
  */
 
 /** Where a shot happens. Everything but the road is a set built away from the track. */
-export type Place = 'road' | 'studio' | 'garage' | 'control' | 'stage';
+export const PLACES = ['road', 'studio', 'late', 'garage', 'potting', 'tent', 'cargo', 'control', 'empty', 'stage', 'corridor', 'backstage', 'bedroom', 'truck', 'cabin', 'ceiling'] as const;
+export type Place = (typeof PLACES)[number];
 /**
- * How a shot is filmed. The first person or car named is the star.
- * Cars. place: gliding over an empty road. grid: along a parked line-up. orbit: round a parked car.
- * face: two parked cars. front, side, chase: moving with the cars. pass: from the roadside.
- * People. talk: close. low: heroic, from the knee. two: a pair side on. over: past the second person's shoulder.
- * walk: coming toward the camera. crew: everybody in a row. desk: the host at work, or anybody standing at the front of a set.
+ * The first person or car named is the star.
+ * Cars. place: gliding over an empty road. grid: along a parked line-up. face: two parked cars. front, side, chase: moving with the cars.
+ * post: a low camera fixed at the roadside.
+ * People. talk: close. low: from the knee. two: a pair side on. over: past the second person's shoulder. walk: coming toward the camera.
+ * crew: everybody in a row. desk: medium, slowly pushing in. set: wherever `lens` says.
  */
-export type CarCam = 'place' | 'grid' | 'orbit' | 'face' | 'front' | 'side' | 'chase' | 'pass';
-export type PeopleCam = 'talk' | 'low' | 'two' | 'over' | 'walk' | 'crew' | 'desk';
-export type Cam = CarCam | PeopleCam;
-export const PEOPLE_CAMS: readonly Cam[] = ['talk', 'low', 'two', 'over', 'walk', 'crew', 'desk'];
-export interface View { cam: Cam; at: Place; cars: string[]; people: string[] }
-export interface Shot extends View {
-  /** Nobody speaks if left out. */
-  line?: Line;
-  /** Shows who the star is. */
-  intro?: boolean;
-  /** Words slammed across the picture. */
-  big?: string;
-  /** Shows the episode's title. */
-  title?: boolean;
-  /** Something explodes: the star's car, or the roadside if nobody is in shot. */
-  boom?: boolean;
-  /** More angles, cut to at even intervals while the line is spoken. */
-  cuts?: View[];
+export const CAMS = ['place', 'grid', 'face', 'front', 'side', 'chase', 'post', 'talk', 'low', 'two', 'over', 'walk', 'crew', 'desk', 'set'] as const;
+export type Cam = (typeof CAMS)[number];
+export const POSES = ['stand', 'open', 'walk', 'leave', 'cross', 'sit', 'perch', 'floor', 'crouch', 'lie', 'drive', 'lean', 'point', 'reach', 'hug', 'gasp', 'neck', 'ear', 'down', 'wave', 'hang', 'carry'] as const;
+export type Pose = (typeof POSES)[number];
+export const ITEMS = ['form', 'card', 'slip', 'cards', 'gauge', 'noodles', 'mic', 'flag', 'stick', 'apple', 'box', 'cup', 'pot', 'sandwich', 'soup', 'plate', 'clipboard', 'cash', 'camera', 'moth', 'fan', 'hose', 'glasses', 'gloves', 'letter', 'parts', 'bouquet', 'light', 'plug', 'shovel', 'hammer', 'tape', 'phone'] as const;
+export type Item = (typeof ITEMS)[number];
+export const PROPS = ['pegs', 'board', 'patch', 'barrier', 'jar', 'sign', 'console', 'chair', 'door', 'pizza', 'bench', 'hedge', 'hut', 'drum', 'crate', 'straw', 'paper', 'gap', 'span', 'sled', 'post', 'sheets', 'table', 'arch', 'trophy', 'button', 'chairs', 'dog', 'cookies', 'adverts', 'kerb', 'screen', 'calendar', 'fireworks', 'strip'] as const;
+export type Prop = (typeof PROPS)[number];
+
+/** Somebody or something in a shot. `side` is metres to their right of the centre, `along` metres toward the camera, `turn` in degrees. */
+export interface Mark { name: string; pose?: Pose; item?: Item; variant?: string; side?: number; along?: number; turn?: number }
+export interface View {
+  cam: Cam; at: Place;
+  people: Mark[]; cars: Mark[]; props: Mark[];
+  /** Camera and target as along, side, up, then the field of view. */
+  lens?: number[];
+  /** A named part of the track. */
+  spot?: string;
 }
+export interface Line { who: string; how?: string; says: string }
+interface Beat { note?: string; who?: string; how?: string; says?: string }
+interface Written { beats: Beat[]; big?: string; title?: string; plate?: string[] }
+/** Something that happens on cue: a sound, an explosion or a trick of the picture. */
+export type Cue = [beat: number, after: number, what: string];
+interface Extra {
+  /** Start of each later view in seconds. Without it, views follow the lines when there are as many, and are spread evenly otherwise. */
+  at?: number[];
+  even?: boolean;
+  /** Silence before a line, by its place in the shot. */
+  gaps?: Record<number, number>;
+  /** Length of a silent beat, by its place in the shot. */
+  holds?: Record<number, number>;
+  /** Extra time at the end, or the whole length of a silent shot. */
+  tail?: number;
+  cues?: Cue[];
+  /** Cars that drive: metres from the camera at the start, and metres a second. */
+  roll?: [from: number, speed: number];
+  /** The Minute: the clock at the start and end of the shot. */
+  clock?: [from: number, to: number];
+  /** Overrides the usual rule for the red badge. */
+  live?: boolean;
+  /** Seconds before the large words appear. */
+  bigAt?: number;
+  recap?: boolean;
+}
+export interface Shot extends Written, Extra { views: View[] }
 export interface Scene { id: string; title?: { over: string; name: string }; shots: Shot[] }
 
-/** Everyone who appears. Colours match their cars. */
-export const CAST: Record<string, { role: string; body: string; visor: string }> = {
-  You: { role: 'The late entry', body: '#cfccdf', visor: '#19f0f0' },
-  Juno: { role: 'Host of Overdrive Live', body: '#c8102e', visor: '#ffffff' },
-  Vega: { role: 'Your teammate', body: '#2c2838', visor: '#59ff3c' },
-  Onyx: { role: 'Champion, four years running', body: '#5a1fd0', visor: '#f000f0' },
-  Kestrel: { role: 'Leaves dents', body: '#b01030', visor: '#ffb43c' },
-  Prism: { role: 'Records everything', body: '#0d6e8c', visor: '#19f0f0' },
-  Halo: { role: 'Few words', body: '#d07a12', visor: '#f000f0' },
-  Sable: { role: 'Had your seat', body: '#8b879c', visor: '#ffffff' },
-  Vane: { role: 'The producer. Runs the show', body: '#15131c', visor: '#c8102e' },
-  Unknown: { role: 'Signal not recognised', body: '#15131c', visor: '#8b879c' },
+/** Everyone who is heard. Colours match their cars. */
+export const CAST: Record<string, { role: string }> = {
+  Juno: { role: 'Host of Overdrive Live' }, Vega: { role: 'Your teammate' }, Onyx: { role: 'Champion, four years running' }, Kestrel: { role: 'Leaves dents' },
+  Prism: { role: 'Records everything' }, Halo: { role: 'Few words' }, Sable: { role: 'Had your seat' }, Vane: { role: 'Producer' }, Pell: { role: 'Control room operator' },
+  Unknown: { role: 'Unknown signal' }, 'Voice on the phone': { role: 'Longshot' },
 };
 export const sceneCar = (name: string, player: CarId): CarId => (name === 'You' ? player : DRIVER_CARS[name] ?? 'zenra');
+/** Radio, recordings and voice-overs: nobody in the picture moves their mouth. */
+export const unseen = (l: Line): boolean => /voice-over|radio|under the car/.test(l.how ?? '');
 
-const list = (names: string) => (names ? names.split(' ') : []);
-const view = (cam: Cam, who: string, at: Place = 'road', cars = ''): View =>
-  PEOPLE_CAMS.includes(cam) ? { cam, at, people: list(who), cars: list(cars) } : { cam, at, people: [], cars: list(who) };
-type Extra = Partial<Pick<Shot, 'intro' | 'big' | 'title' | 'boom' | 'cuts'>>;
-/** A spoken shot. */
-const say = (v: View, who: string, says: string, extra: Extra = {}): Shot => ({ ...v, line: [who, says], ...extra });
-/** A silent one. */
-const show = (v: View, extra: Extra): Shot => ({ ...v, ...extra });
-const DRIVERS = 'You Vega Onyx Kestrel Prism Halo';
+const mark = (text: string): Mark => {
+  const m = /^(\w+)(?::([\w.]+))?(?:\+(\w+))?(?:@([-\d.,]+))?$/.exec(text);
+  if (!m) throw new Error(`Cannot read "${text}"`);
+  const [side, along, turn] = (m[4] ?? '').split(',').map((n) => (n ? Number(n) : undefined)), pose = POSES.find((p) => p === m[2]);
+  return { name: m[1]!, pose, variant: pose ? undefined : m[2], item: m[3] as Item | undefined, side, along, turn };
+};
+/** `camera[lens] place@spot | people | cars | props`, each as Name:pose+item@side,along,turn. */
+export function view(text: string): View {
+  const [head, people, cars, props] = text.split('|').map((x) => x.trim()), m = /^(\w+)(?:\[([^\]]+)\])? (\w+)(?:@(\w+))?$/.exec(head!);
+  if (!m) throw new Error(`Cannot read "${text}"`);
+  const list = (x?: string) => (x ? x.split(/\s+/).map(mark) : []);
+  return { cam: m[1] as Cam, lens: m[2]?.split(',').map(Number), at: m[3] as Place, spot: m[4], people: list(people), cars: list(cars), props: list(props) };
+}
+type Take = [views: string | string[], extra?: Extra];
 
-/** Played on entering each episode for the first time, whichever event comes first. */
-const OPENINGS: Shot[][] = [
-  [
-    say(view('chase', 'Sable Onyx'), 'Juno', 'Last lap of the final, and Sable leads the champion by half a second!', { big: 'Last season', cuts: [view('side', 'Sable Onyx'), view('front', 'Sable Onyx')] }),
-    say(view('front', 'Sable Onyx'), 'Juno', 'Four years nobody could do this. Sable is going to win it!', { cuts: [view('pass', 'Sable')] }),
-    show(view('pass', 'Sable'), { boom: true, big: 'Signal lost' }),
-    say(view('desk', 'Juno', 'studio'), 'Juno', 'Good evening. I\'m Juno, I\'m your host, and one year later, this is Overdrive Live!', { intro: true, big: 'One year later' }),
-    say(view('place', ''), 'Juno', 'Nobody ever explained that explosion. Sable was never found. Tonight, somebody new takes the empty seat.', { title: true }),
-    say(view('two', 'Vega You', 'garage', 'You'), 'Vega', 'I\'m Vega. I was Sable\'s teammate, and now I\'m yours. So here is the truth. That was no accident.', { intro: true }),
-    say(view('over', 'Vega You', 'garage', 'You'), 'Vega', 'Keep the seat, and we can find out who did it. Trust nobody upstairs.'),
-  ],
-  [
-    say(view('pass', 'Sable'), 'Juno', 'Previously, on Overdrive Live. A leader vanished, a stranger took the seat, and a dead radio started talking.', { big: 'Previously', cuts: [view('low', 'You', 'garage', 'You'), view('talk', 'Vega', 'garage', 'You')] }),
-    say(view('chase', 'Kestrel Halo'), 'Juno', 'Tonight: hot sand, long bends, and the hardest bumper in racing.', { title: true, cuts: [view('pass', 'Kestrel')] }),
-    say(view('desk', 'Vane Kestrel', 'control'), 'Vane', 'The audience likes the new driver. So I want the new driver in a wall. On camera.', { intro: true }),
-    say(view('over', 'Kestrel Vane', 'control'), 'Kestrel', 'Same price as last time?', { intro: true }),
-    say(view('over', 'Vane Kestrel', 'control'), 'Vane', 'Same as last time.'),
-  ],
-  [
-    say(view('over', 'Kestrel Vane', 'control'), 'Juno', 'Previously. Kestrel was paid to wreck a rival, and the money led all the way upstairs.', { big: 'Previously', cuts: [view('front', 'Kestrel You'), view('low', 'Vane', 'control')] }),
-    say(view('place', ''), 'Juno', 'This week we leave the city behind. Gardens, clouds, and ice. Bring a coat.', { title: true }),
-    say(view('talk', 'Prism', 'garage', 'Prism'), 'Prism', 'I record everything. One year ago, somebody sent a command to Sable\'s car. It came from our own control room.', { intro: true }),
-    say(view('over', 'Vega Prism', 'garage', 'Prism'), 'Vega', 'Can you prove it?'),
-    say(view('over', 'Prism Vega', 'garage', 'Prism'), 'Prism', 'I could, until this morning. Somebody took my files.'),
-  ],
-  [
-    say(view('walk', 'Sable'), 'Juno', 'Previously. The explosion was planned, the champion was protected, and somebody we buried walked back in.', { big: 'Previously', cuts: [view('low', 'Onyx', 'road', 'Onyx'), view('low', 'Vane', 'control')] }),
-    say(view('grid', 'Onyx Prism Kestrel Halo'), 'Juno', 'New week, new rules. For the record, I did not write them.', { title: true }),
-    say(view('talk', 'Sable', 'garage', 'You'), 'Sable', 'The champion gets sixty seconds on air. Live. Nobody can cut it. I was going to use mine to tell everyone.', { intro: true }),
-    say(view('over', 'Vega Sable', 'garage', 'You'), 'Vega', 'Tell them what?'),
-    say(view('crew', 'Vega Sable You', 'garage', 'You'), 'Sable', 'That Vane picks the winner. So win the final, and hand me the microphone.'),
-  ],
-  [
-    say(view('low', 'Onyx', 'road', 'Onyx'), 'Juno', 'Previously. The champion found out the titles were fixed, Prism got the proof, and Vane ran out of friends.', { big: 'Previously', cuts: [view('talk', 'Prism', 'garage', 'Prism'), view('low', 'Vane', 'control')] }),
-    say(view('place', ''), 'Juno', 'One seat left in the final. Two teammates. Some nights I really hate this job.', { title: true }),
-    say(view('over', 'Vane Vega', 'control'), 'Vane', 'Beat your friend, and the final is yours. All you have to do is forget about Sable.'),
-    say(view('over', 'Vega Vane', 'control'), 'Vega', 'And if I say no?'),
-    say(view('low', 'Vane', 'control'), 'Vane', 'Then I finish what I started last year.'),
-  ],
-  [
-    say(view('crew', DRIVERS), 'Juno', 'Previously. Five drivers who could not stand each other became a team. Nobody told the producer.', { big: 'Previously', cuts: [view('two', 'Vega You', 'garage', 'You'), view('low', 'Kestrel', 'road', 'Kestrel')] }),
-    say(view('place', ''), 'Juno', 'Live from orbit! Tonight is the final night of Overdrive Live!', { title: true, cuts: [view('desk', 'Juno', 'studio')] }),
-    say(view('desk', 'Vane', 'control'), 'Vane', 'If the new driver leads on the last lap, push the button. Same as last year.'),
-    say(view('crew', 'Prism Kestrel Sable Halo You', 'garage'), 'Sable', 'Prism finds the bombs. Kestrel holds the door. Halo gets me to the stage. You just have to win.'),
-  ],
-];
+// Set-ups that come back.
+const DESK = 'desk studio | Juno+card', PELL = 'Pell:sit@-1.15,0.35,155', CONTROL = (vane: string, more = '') => `desk control | ${vane} ${PELL} | | console chair@-1.15,0.35,155 ${more}`;
+const HANDSET = 'set[0.55,-0.45,2.02,-1.3,-0.5,2,30] garage | | | pegs:lit', CARD = 'set[0.72,0.05,1.46,0,0,1.38,36] late | | | paper:card', CORNER = 'set[0.4,0.1,1.37,0,0.1,1.335,34] late | | | paper:card';
+const NIGHT = 'set[6.4,0.5,1.35,0,0,0.95,40] garage';
 
-const BEFORE: Record<string, Shot[]> = {
-  '1-1': [
-    say(view('low', 'Onyx', 'road', 'Onyx'), 'Juno', 'Onyx, four times champion. Kestrel, who leaves dents. Prism, who records everything. Halo, who says nothing.', { cuts: [view('low', 'Kestrel', 'road', 'Kestrel'), view('low', 'Prism', 'road', 'Prism'), view('low', 'Halo', 'road', 'Halo')] }),
-    say(view('walk', 'You', 'road', 'You Vega'), 'Juno', 'And at the very back of the grid, a car with no name on it.', { intro: true }),
-    say(view('desk', 'Vane', 'control'), 'Vane', 'New driver, same show. Put a camera on them. If they crash, I want it in close-up.', { intro: true }),
+const FILM: Record<string, Take[]> = {
+  'ep1-open': [
+    [['chase road || Sable@0.6,0 Onyx@-1.4,-7', 'side road || Sable@-1.2,0 Onyx@-0.6,-6.4'], { cues: [[0, 0.8, 'tap'], [0, 2.3, 'tap'], [0, 3.6, 'tap'], [0, 5.2, 'tap']] }],
+    ['set[0.75,1.0,1.18,0.05,0,1.12,40] cabin | SableThen:drive | | strip', { cues: [[0, 0, 'static']], live: false }],
+    ['post road@nine | Grace+flag@6.6,-17 | Sable Onyx@1.4,-9 | barrier@5.4,-15.8', { roll: [-478, 34], gaps: { 1: 2.5 }, cues: [[1, 0.1, 'paper'], [1, 1.9, 'click']] }],
+    ['post road@nine | Grace+flag@6.6,-17 | Sable Onyx@1.4,-12 | barrier@5.4,-15.8', { roll: [-92, 34], gaps: { 0: 3.6, 1: 1.3 }, tail: 1, bigAt: 2.7, cues: [[0, 1.3, 'boom'], [0, 2.6, 'lost'], [0, 2.7, 'static']] }],
+    [DESK, { cues: [[0, 0, 'theme'], [0, 0, 'applause']], gaps: { 0: 1 } }],
+    ['place road@nine ||| patch@0,34', { gaps: { 1: 0.9 }, cues: [[1, 0.1, 'paper']] }],
+    ['set[4.4,1.5,0.62,0,0.1,0.75,42] garage | Vega:lie@0.55,0.5 You@-1.7,-2.6 | You@0,-1,90 | door@-1.9,-4.6', { gaps: { 0: 1.8 }, cues: [[0, 0.7, 'wrench']] }],
+    ['two garage | Vega:reach+form You | You'],
+    ['over garage | Vega You | | pegs'],
+    [['talk garage | Vega | You', 'low garage | Vega:reach You@0.95,-0.5 | You'], { at: [1.6], gaps: { 0: 2 } }],
   ],
-  '1-2': [
-    say(view('desk', 'Juno', 'studio'), 'Juno', 'The network wants proof that our new driver can drive. One car, one clock, and nobody to hide behind.'),
-    say(view('two', 'Vega You', 'garage', 'You'), 'Vega', 'Sable had the fastest lap here. It was wiped from the records the next morning. Give them a new one to worry about.'),
+  'ep1-1': [
+    [['set[0.75,1.0,1.2,0.05,0,1.12,40] cabin | Vega:drive', 'low road@grid | Onyx | Onyx', 'low road@grid | Kestrel | Kestrel', 'low road@grid | Prism+camera | Prism', 'low road@grid | Halo+moth | Halo'], { even: true }],
+    ['walk road@grid | You | You@1.9,-7 Vega | sign@1.9,-3.9', { gaps: { 1: 0.9 } }],
+    [CONTROL('Vane:perch+sandwich')],
   ],
-  '1-3': [
-    say(view('place', ''), 'Juno', 'The whole port is wired for tonight. Cranes, fuel, fireworks. What could possibly go wrong?', { boom: true }),
-    say(view('over', 'Onyx You', 'road', 'Onyx'), 'Onyx', 'You are sitting in a dead driver\'s seat. Leave while it\'s still warm.', { intro: true }),
-    say(view('two', 'Vega You', 'road', 'You'), 'Vega', 'Was that a threat or a warning? Finish in the top three, and we get to stay and find out.'),
+  'ep1-2': [
+    [DESK, { cues: [[0, 0.1, 'paper']] }],
+    [['set[2.6,0.7,1.35,-5,-0.6,2.75,46] road@infield | Vega@-0.75,0,165 You@0.55,0.1,190 Rigger+hose@-3.9,-2.6,140 | | board:gap@0,-5', 'over road@infield | Vega You | | board:gap@0,-5'], { cues: [[0, 0, 'hose']] }],
+    ['talk road@infield | Vega:reach | | board:gap@0.4,-5'],
   ],
-  '2-1': [
-    say(view('low', 'Kestrel', 'road', 'Kestrel'), 'Kestrel', 'Nothing personal, rookie. There\'s a bonus with your name on it.'),
-    say(view('side', 'You Kestrel'), 'Vega', 'Kestrel is coming for you. Don\'t fight in the bends. Get in front and stay there.'),
+  'ep1-3': [
+    ['place road@quay ||| fireworks@0,30', { gaps: { 1: 2 }, cues: [[1, 0, 'firework'], [1, 1.2, 'dog'], [1, 1.6, 'dog']] }],
+    ['over road@quay | Onyx You | You'],
+    ['talk road@quay | Onyx | You'],
+    ['two road@quay | Vega+gauge You Onyx:leave@0.5,-4,180 | You@-3,-6'],
   ],
-  '2-2': [
-    say(view('desk', 'Juno', 'studio'), 'Juno', 'New rule, straight from the producer. When the clock hits zero, whoever is last is out of the show.', { cuts: [view('pass', 'Halo')] }),
-    show(view('pass', 'Halo'), { boom: true, big: 'Last car out' }),
-    say(view('over', 'Vega You', 'garage', 'You'), 'Vega', 'That voice on Sable\'s radio? I traced it. The signal moves when we move. Somebody is travelling with the show.'),
+  'ep1-end': [
+    ['two stage | Juno:reach+mic You', { gaps: { 1: 2.6 }, cues: [[0, 0, 'applause']] }],
+    [`${NIGHT} | You:sit@0.75,0,-35 Vega:floor+noodles@-0.7,0.2,20 | | pegs:lit crate@0.75,-0.05 door:frame@0,4.4`, { gaps: { 0: 1.6 }, cues: [[0, 0.7, 'static']] }],
+    [[HANDSET, 'talk garage | Vega:floor+noodles | | pegs:lit'], { cues: [[0, 0, 'static'], [1, 0, 'static']], gaps: { 1: 1.4 } }],
+    ['over garage | Vega You | | pegs', { cues: [[0, 0.1, 'click']], gaps: { 0: 1.2 } }],
+    ['set[1.75,-0.3,1.62,0,0.05,1.2,44] truck | Kestrel:drive+cash', { tail: 1 }],
   ],
-  '2-3': [
-    say(view('over', 'Kestrel You', 'road', 'Kestrel'), 'Kestrel', 'I was paid to hit Sable in that final. I never got there. The car blew up first.'),
-    say(view('two', 'Vega Kestrel', 'road', 'You'), 'Vega', 'Paid by who? Kestrel. Who?'),
-    say(view('low', 'Kestrel', 'road', 'Kestrel'), 'Kestrel', 'I don\'t give things away. Beat me, and I\'ll hand you the envelope.'),
+  'ep2-open': [
+    [['set[0,0.5,3.05,-5,0.3,3.05,34] road | | | board:gap@0,-5', 'talk road | Onyx | You', HANDSET], { recap: true }],
+    [['post road || Kestrel', 'chase road || Kestrel@0,0'], { roll: [-74, 34], at: [3.4], gaps: { 0: 2.9 }, cues: [[0, 2.15, 'tip'], [0, 2.2, 'wrench']] }],
+    ['two control | Vane+pot Kestrel:open+cup | | console@0,-1.6'],
+    ['over control | Kestrel:open+cup Vane'],
+    ['over control | Vane:stand+cup Kestrel:open', { holds: { 3: 3 }, gaps: { 1: 0.5, 2: 0.7 } }],
   ],
-  '3-1': [
-    say(view('talk', 'Prism', 'road', 'Prism'), 'Prism', 'My files are on the timing computer, at the end of this garden. I need two minutes, and nobody looking at me.'),
-    say(view('desk', 'Juno', 'studio'), 'Juno', 'Hot lap in the Glasshouse! Every camera on the car, please. Every single one.', { cuts: [view('orbit', 'You')] }),
+  'ep2-1': [
+    ['set[2.6,1.3,1.0,-0.1,-0.1,1.4,42] road@grid | Kestrel:lean@0,0,40 | You@-1.55,-0.6 Kestrel@2.6,-7', { cues: [[0, 0.3, 'ratchet']] }],
+    [['set[0.75,1.0,1.18,0.05,0,1.1,40] cabin | You:drive', 'set[2.6,5.2,0.75,-2.4,0,0.7,46] road@grid || You@0,0 Kestrel:creep@0,-7', 'set[4.6,2,0.8,-2,0.1,0.8,40] road@grid || You@0,0 Kestrel@0,-5.2']],
   ],
-  '3-2': [
-    say(view('desk', 'Vane', 'control'), 'Vane', 'Prism has been in the computer. Fine. Up here, there is a very long way to fall.'),
-    say(view('low', 'Halo', 'road', 'Halo'), 'Halo', 'They wired the bridge. Don\'t be last.', { intro: true }),
-    show(view('chase', 'Halo'), { boom: true, big: 'Lights out' }),
+  'ep2-2': [
+    [DESK, { cues: [[0, 2.5, 'paper']] }],
+    [['post road@quay || Halo', 'set[5.4,1.1,1.1,0,0.3,1.35,40] road@quay | Halo:wave@0.9,0.3 | Halo@-0.9,-1.2,35'], { roll: [-54, 26], at: [3.1], gaps: { 0: 4 }, tail: 0.6, cues: [[0, 1.4, 'flare'], [0, 3.2, 'hose']] }],
+    [['set[0.9,0.35,1.75,-0.1,0,0.95,44] garage | Vega:lean@0,-0.75 | | pizza', 'over garage | Vega You | | pizza@0,0.75']],
+    ['talk garage | Vega:down | You'],
   ],
-  '3-3': [
-    say(view('place', ''), 'Juno', 'Forty below, and the ice is already cracking. Drivers, please be careful. Actually, don\'t.', { boom: true }),
-    say(view('over', 'Onyx You', 'road', 'Onyx'), 'Onyx', 'You\'ve been telling people my titles were bought. Say it to my face.'),
-    say(view('two', 'Vega You', 'road', 'You'), 'Vega', 'Onyx doesn\'t know. All these years, and nobody ever told the champion.'),
+  'ep2-3': [
+    ['set[3.5,0.75,1.2,0,0.05,1.1,40] road | Kestrel:sit+apple@-0.45,0,-12 You:sit@0.55,0,14 | Kestrel@0,-2.95', { cues: [[0, 0, 'hum']] }],
+    ['talk road | Kestrel:sit+apple | Kestrel@1.1,-4.2'],
+    ['two road | Vega+gauge Kestrel:open | Kestrel@-0.5,-4 You'],
+    ['over road | Kestrel:open Vega+gauge | Kestrel@-0.4,-3.4', { gaps: { 1: 0.5 } }],
   ],
-  '4-1': [
-    say(view('desk', 'Vane', 'control'), 'Vane', 'Give everybody a new engine this morning. Everybody except those two.'),
-    say(view('two', 'Vega You', 'garage', 'You'), 'Vega', 'We\'re down on power, and Vane is watching every move. Fine. So we out-drive them.'),
+  'ep2-end': [
+    ['over garage | Kestrel:carry+box Vega | You | bench@0,-1.6'],
+    ['talk garage | Vega+slip | You', { gaps: { 0: 1.4, 1: 0.8, 2: 0.9 } }],
+    [CONTROL('Vane')],
+    ['set[2.1,0.55,1.5,0,0.25,1.32,42] corridor | Prism+clipboard@0,0,-10', { tail: 0.8 }],
   ],
-  '4-2': [
-    say(view('over', 'Prism You', 'road', 'Prism'), 'Prism', 'Vane wants me to slow you down, and Vane is watching. So race me properly. It has to look real.'),
-    say(view('desk', 'Juno', 'studio'), 'Juno', 'Whoever wins this drives home with the secret. The win. I meant to say the win.'),
+  'ep3-open': [
+    [['talk garage | Kestrel:carry+box | You', 'talk garage | Vega+slip | You', 'talk corridor | Prism+clipboard'], { recap: true }],
+    ['place road | Rigger:cross+fan@5,27 |'],
+    ['desk potting | Prism@0,0 Vega@-1.15,-0.1,35 You@1.2,-0.2,-35', { gaps: { 1: 0.6 } }],
+    ['over potting | Vega Prism', { gaps: { 1: 0.7, 2: 0.6, 3: 0.8 } }],
+    ['two potting | Vega Prism', { gaps: { 1: 0.7 } }],
+    ['talk potting | PrismBare+glasses', { gaps: { 1: 0.7 } }],
   ],
-  '4-3': [
-    say(view('over', 'Onyx Vane', 'control'), 'Onyx', 'Four titles. Did I win any of them?'),
-    say(view('over', 'Vane Onyx', 'control'), 'Vane', 'I made you a star. Stars don\'t ask.'),
-    say(view('walk', 'Onyx', 'road', 'Onyx Prism'), 'Onyx', 'No more orders. Tonight every car out there gets a fair race. Even yours.'),
+  'ep3-1': [
+    ['over road | Prism:point You Morris@-2.6,-6.2 | | hedge@0,-1.9 hut@-3.6,-8.6'],
+    ['two backstage | Vega Juno:open'],
+    ['talk backstage | Juno:open', { gaps: { 0: 2.2 } }],
+    [DESK, { cues: [[0, 0, 'theme'], [0, 0, 'applause']] }],
   ],
-  '5-1': [
-    say(view('talk', 'Sable', 'garage', 'You'), 'Sable', 'One lap gets you to the door of the final. I did it with a wheel hanging off. You\'ll be fine.'),
-    say(view('over', 'Vega You', 'garage', 'You'), 'Vega', 'There\'s something I have to tell you. It can wait until after the lap.'),
+  'ep3-2': [
+    [CONTROL('Vane:perch+soup', 'dog@0.75,-0.55')],
+    ['talk road@bridge | Halo:reach', { gaps: { 0: 1.3, 1: 0.6 }, tail: 1.6, cues: [[0, 0.7, 'dark'], [0, 1, 'tap'], [1, 2.9, 'bright']], live: false }],
+    ['set[3.6,-0.2,1.45,0,-0.1,1.25,40] road@bridge | You@0.5,0,-25 Halo:leave@-0.6,-1,175 | You@2,-5'],
+    [['chase road@bridge || You@0,0', 'set[0,5,6,34,-7,-0.5,48] road@bridge ||| span@-10,34'], { at: [1.7], gaps: { 0: 6 }, tail: 1, cues: [[0, 3, 'span'], [0, 3.8, 'groan'], [0, 6.6, 'thump']] }],
   ],
-  '5-2': [
-    say(view('walk', 'Kestrel Halo', 'road', 'Kestrel Halo'), 'Kestrel', 'Somebody put charges under the ice. Halo and I dug up six of them last night.'),
-    say(view('talk', 'Halo', 'road', 'Halo'), 'Halo', 'There were seven.'),
-    show(view('place', ''), { boom: true, big: 'Seven' }),
+  'ep3-3': [
+    ['place road | Crew+hammer@3.4,27,150 CrewB@2.2,28,-60 |', { cues: [[0, 0.4, 'wrench'], [0, 1.2, 'wrench']] }],
+    ['over road | Onyx:open You | You'],
+    ['two road | Onyx:open+slip Vega:carry+box | You'],
+    ['talk road | Onyx:open+slip | You', { gaps: { 1: 1.3 } }],
+    ['two road | Vega:carry+box You Onyx:leave@0.3,-2.6,180 | You@-3,-6'],
   ],
-  '5-3': [
-    say(view('over', 'Vega You', 'road', 'You Vega'), 'Vega', 'Vane offered me your place in the final. I said yes, so they would stop looking for Sable.'),
-    say(view('two', 'Vega You', 'road', 'You Vega'), 'Vega', 'But I\'m not going to let you win. You\'d never forgive me, and neither would I.'),
-    say(view('grid', 'You Vega'), 'Juno', 'Two friends. One seat. Forty thousand people, and not one of them sitting down.'),
+  'ep3-end': [
+    ['desk tent | Prism@0,0 Vega@-1.25,-0.1,40 You@1.3,-0.2,-40 | | drum@0.05,0.55', { gaps: { 0: 1, 1: 0.8 } }],
+    ['talk tent | Vega+cup', { cues: [[0, 0, 'pour']], gaps: { 1: 0.8 } }],
+    [['walk road | Rigger', 'talk road | Sable:open'], { at: [3.4], tail: 5.4, cues: [[0, 0.3, 'steps'], [0, 1.4, 'steps'], [0, 2.5, 'steps']] }],
+    ['set[4.2,0.75,1.62,0,0,1.35,32] road | Sable:open Vega+cup@0.15,2.9,180', { gaps: { 0: 1 }, tail: 0.6 }],
+    [['two road | Vega Sable:open', 'two road | Vega Sable:open', 'over road | Sable:open Vega', 'over road | Sable:open Vega', 'set[2.3,3.1,1.5,0.1,-0.1,1.28,42] road | Sable:open@0.02,-0.05 Vega:hug@0,0.36,180 You:down@-1.7,1.2,60 Prism:stand@-1.9,-0.7,50'], { gaps: { 0: 1.8, 3: 0.6 }, holds: { 4: 4.2 }, cues: [[4, 0.1, 'thump'], [4, 3, 'click']] }],
+    ['set[2.1,0.62,1.98,0,0.05,1.6,34] road | Sable:hug Vega:hug@0.04,0.38,180'],
+    ['set[2.5,0.95,1.25,0,0.1,0.95,42] bedroom | Onyx:sit', { tail: 1 }],
   ],
-  '6-1': [
-    say(view('low', 'Prism', 'road', 'Prism'), 'Prism', 'Every lap we drive, I find another bomb. Nine so far. Please keep moving.'),
-    say(view('chase', DRIVERS), 'Juno', 'One full grid, one last time! Look at them go. You would almost think they were looking for something.'),
+  'ep4-open': [
+    [['talk tent | Prism', 'talk road | Onyx:open+slip | You', 'talk road | Sable:open'], { recap: true }],
+    ['grid road@grid || Onyx Prism Kestrel Halo Vega You'],
+    ['set[4.4,-0.4,1.5,0,0,1.05,42] garage | Sable:reach@0.75,-0.35,150 Vega:open+gauge@-0.55,-0.2,-50 You@-1.6,-0.7,-15 | | bench@0.6,-1.3', { gaps: { 2: 0.6 }, cues: [[0, 0.2, 'wrench']] }],
+    ['talk garage | Sable:neck'],
+    ['over garage | Sable:point You | | calendar@0,-1.4'],
+    ['two garage | Vega+form Sable:open | You', { gaps: { 1: 0.7, 2: 0.8 } }],
+    ['over garage | Sable:open Vega+form | | bench@0,-1.6', { holds: { 1: 2.6 }, cues: [[1, 0.4, 'wrench']] }],
+    ['talk garage | Sable:down', { gaps: { 0: 1 } }],
+    [['set[2.4,-0.5,1.45,-0.9,0.1,1.3,40] garage | You:reach@0,-0.55,180 | | pegs', 'set[4.2,-0.9,0.8,0,0,1.15,42] garage | You:stand+gloves@0.9,-0.6,-30 Vega@-0.9,0,40 | You@2.2,-3.4,20'], { at: [2.6], gaps: { 0: 4.8 }, cues: [[0, 0.8, 'drip'], [0, 2.4, 'drip'], [0, 4, 'drip']] }],
   ],
-  '6-2': [
-    say(view('desk', 'Juno', 'studio'), 'Juno', 'A surprise from our producer. Everybody back to Neon City, right now, for one more knockout.'),
-    say(view('talk', 'Vega', 'garage', 'You'), 'Vega', 'Vane is trying to split us up. Good. The off switch is in that control room. Keep the cameras on you.'),
-    say(view('low', 'Halo', 'control'), 'Halo', 'I\'m in.'),
+  'ep4-1': [
+    [CONTROL('Vane+slip')],
+    [['set[1.5,0.5,1.7,0,0,0.75,44] garage | Vega:lean@0,-0.95 | | straw', 'over garage | Vega+letter You | You'], { cues: [[0, 0.1, 'wrench']], gaps: { 0: 1 } }],
+    ['set[4.3,0.4,1.4,-0.4,0,1.15,38] garage | Kestrel:carry+parts@0,-0.9 Vega@-1.05,0.4,130 You@1.2,0.2,-145 | | door@0,-1.7'],
   ],
-  '6-3': [
-    say(view('over', 'Onyx You', 'road', 'Onyx You'), 'Onyx', 'No orders. No fixed finish. Whoever wins hands Sable the microphone. Agreed?'),
-    say(view('low', 'You', 'road', 'You'), 'Vega', 'This is it. Three laps. They stopped Sable right here. They are not going to stop you.'),
-    say(view('grid', 'You Onyx'), 'Juno', 'For the title! The champion! The late entry! All cameras on, and this time, they stay on!', { cuts: [view('face', 'Onyx You')] }),
+  'ep4-2': [
+    ['over road | Prism+letter You | Prism'],
+    ['talk road | Prism+letter | Prism'],
+    [[DESK, 'talk studio | Juno+card', 'desk studio | Juno:down'], { holds: { 1: 3.4 }, cues: [[0, 0, 'theme'], [1, 0.8, 'paper']], gaps: { 2: 0.5 } }],
+  ],
+  'ep4-3': [
+    [['over control | Onyx Vane | | adverts', 'over control | Onyx Vane | | adverts', 'over control | Vane Onyx', 'over control | Onyx Vane | | adverts']],
+    ['desk control | Vane:sit Onyx@-1.3,0.7,130 | | chair'],
+    ['talk control | Onyx:open', { gaps: { 0: 1.5 }, tail: 0.9 }],
+    ['two road | Onyx:open You | You'],
+  ],
+  'ep4-end': [
+    ['set[3.6,0.4,1,0,0,0.6,40] road | Onyx:floor@-0.75,0,12 You:floor@0.8,0,-12 | Onyx | kerb'],
+    ['set[4.8,-0.5,1.45,0,0,1.1,42] late | Juno:perch@0,1.45 Vega@-1.35,1.7,75 You@1.35,1.75,-75', { cues: [[0, 0, 'hum']] }],
+    [[CARD, CORNER, 'talk late | Juno:open+card'], { gaps: { 1: 0.9, 2: 0.7 } }],
+    ['over late | Juno:open Vega', { gaps: { 0: 1.8, 1: 1 } }],
+    [['talk late | Vega', 'talk late | Juno:open', 'talk late | Juno:down'], { gaps: { 1: 1, 2: 1.6 } }],
+    ['low control | Vane:carry+plate', { tail: 0.8 }],
+  ],
+  'ep5-open': [
+    [['set[0.62,0.05,1.5,0,0,1.42,34] garage | | | paper:form', CARD, 'talk control | Onyx:open'], { recap: true }],
+    ['place road@bridge ||| gap@-9.5,34,180'],
+    ['two control | Vane+pot Vega:sit | | chair@-0.52,0', { gaps: { 1: 0.7 } }],
+    ['over control | Vega:sit@0.35,0 Vane@-0.05,1.6 | | chair@0.35,0 cookies@0.45,0.8', { gaps: { 1: 0.7, 2: 0.6 } }],
+    ['talk control | Vega:sit | | chair', { gaps: { 0: 2 }, tail: 0.6 }],
+  ],
+  'ep5-1': [
+    ['set[3.3,0.35,0.95,0,0,0.6,40] garage | Sable:floor+tape@-0.5,0,12 You:floor@0.55,0,-12 | You@0,-1.35,90', { gaps: { 1: 0.6 } }],
+    ['set[2.5,0.95,1.1,-0.9,-0.1,1.12,42] garage | Sable:floor@0.6,1,200 Vega:open@-0.2,-0.9 You:floor@1.5,0.7,215 | | door@-0.2,-1.8'],
+    ['talk garage | Vega:down+gauge | You'],
+  ],
+  'ep5-2': [
+    ['walk road | Kestrel:walk Halo:walk+shovel | | sled@-1.15', { cues: [[0, 0.2, 'steps'], [0, 1.6, 'steps'], [0, 3, 'steps']], gaps: { 2: 0.5 } }],
+    ['set[3,-0.45,1.6,0,0,1.55,38] road | Halo:reach+slip@0.45,0,-60 Kestrel:open@-0.5,0,70', { gaps: { 0: 1 } }],
+    ['set[2.9,0.5,1.35,-6,-0.6,1.75,42] road ||| post@0.15,0', { tail: 6, bigAt: 3, cues: [[0, 2.2, 'bird'], [0, 3, 'hill'], [0, 3.4, 'thump']] }],
+    ['two road | KestrelSnow HaloSnow', { gaps: { 0: 1.4 } }],
+  ],
+  'ep5-3': [
+    ['over road@infield | Vega You | | board:tbc@0,-5'],
+    ['talk road@infield | Vega | | board:tbc@0.4,-5'],
+    [['two road@infield | Vega:down You', 'two road@infield | Vega You:reach+gauge'], { holds: { 1: 3.4 } }],
+    ['set[4.6,0.9,1.35,0,0,1.1,42] road@infield | Vega:crouch+gauge@0.1,0.5,-150 You@1.35,-0.1,-40 | You@-0.7,-1.5,60', { gaps: { 1: 0.7 } }],
+    ['face road@grid || You Vega | sheets@0,-7'],
+  ],
+  'ep5-end': [
+    ['two stage | Vega:open+bouquet You', { cues: [[0, 0, 'applause']], live: false }],
+    ['set[3.7,-0.6,1.5,0,0,1.2,40] control | Vane:sit Pell+slip@-0.85,-0.65 | | chair', { gaps: { 1: 0.8 } }],
+    ['desk control | Vane:sit | | chair', { gaps: { 0: 2.2, 1: 1 } }],
+    ['talk control | Pell', { gaps: { 1: 0.7 } }],
+    [[DESK, 'desk studio | Juno:lean', DESK], { holds: { 1: 2.6 }, cues: [[1, 0.2, 'paper']], tail: 0.8 }],
+  ],
+  'ep6-open': [
+    [['talk road | Kestrel:sit+apple | Kestrel@0,-2.75', 'talk garage | Vega:down | You', 'talk control | Pell'], { recap: true }],
+    ['place road'],
+    [['set[3.3,0.1,4.1,-0.2,0,0.95,46] cargo | Sable:point@0,-0.95 Kestrel@-1.5,-0.55,60 Vega@1.35,-0.75,-50 Prism@-1.3,0.65,120 Halo@1.35,0.45,-110 You@0,1.05,180 | | table', 'over cargo | Kestrel:open Sable', 'over cargo | Sable:open Kestrel:open', 'over cargo | Kestrel:open Sable']],
+    [['set[3.6,0.1,1.6,-0.8,-0.15,1.4,42] cargo | Onyx:open+sandwich@-0.25,-1 Sable:open@0.95,1.3,195 | | door@-0.25,-1.9', 'over cargo | Sable:open Onyx:open', 'over cargo | Onyx:open+sandwich Sable:open'], { gaps: { 0: 2.4, 1: 0.8, 2: 0.6 } }],
+    ['set[3.9,0.3,1.45,0,0,0.95,42] cargo | Onyx:sit+sandwich@0,-0.75 Kestrel:sit@-0.85,-0.75 Halo:sit@0.85,-0.75 Vega:sit@1.6,0.1,-70 Sable:sit@-1.6,0.1,70 | | table bench@0,-1.6', { gaps: { 0: 1, 2: 0.7 } }],
+    ['set[2,0.35,1.75,-0.4,0,1.15,38] cargo | Prism:lean@0,-0.75 Halo@0.9,-1.1 | | table:note'],
+  ],
+  'ep6-1': [
+    ['low road@grid | Prism:reach+cards Kestrel:open@-0.95,-0.25,55 Halo@1.1,-0.7 | Kestrel Halo', { gaps: { 1: 0.4 } }],
+    [['chase road || You@0,0 Prism@1.8,7 Kestrel@-1.7,13 Halo@1.7,19 Onyx@-1.6,26', 'side road || Halo@-1.2,0 You@-4.4,-5 Vega@-4,7', 'set[5.6,2.4,2.6,0,0.1,4.1,42] road | SableSuit:hang@0,0 | | arch'], { even: true, tail: 1.6 }],
+  ],
+  'ep6-2': [
+    [[DESK, 'talk studio | Juno+card'], { cues: [[0, 0, 'theme']], gaps: { 1: 0.8 } }],
+    ['two road@nine | Sable:open Vega | | patch barrier@-0.6,-1.4 jar@-0.35,-1.05', { gaps: { 0: 1, 1: 0.7 } }],
+    ['talk road@nine | Sable:open | | barrier@-0.6,-1.4', { gaps: { 1: 1.4 }, tail: 0.6 }],
+    [['set[4.6,-0.6,1.2,0,0,0.65,42] road@nine | Sable:crouch Vega@-1.2,-1.9,-15 | | patch barrier@-0.6,-1.4 jar@-0.35,-1.05', 'set[4.6,-0.6,1.2,0,0,0.75,42] road@nine | Sable:crouch Vega@-0.75,0 | | patch barrier@-0.6,-1.4 jar@0.55,-1.05'], { gaps: { 0: 1 }, holds: { 1: 3 } }],
+    ['set[2,0.5,1.12,0.1,0,1.02,42] ceiling | Halo:crouch+light', { gaps: { 1: 0.4, 3: 0.4 } }],
+  ],
+  'ep6-3': [
+    ['set[3.4,1.3,0.5,0,0.1,0.55,40] cargo | Kestrel:lie@0.4,0.55 | You@0,-1,90', { gaps: { 0: 1.8, 1: 0.8 }, cues: [[0, 0.3, 'tap'], [0, 0.8, 'tap'], [0, 1.3, 'tap']] }],
+    [['two cargo | Vega Kestrel:open | You', 'two cargo | Vega Kestrel:open | You', 'over cargo | Vega Kestrel:open', 'over cargo | Sable:open Vega', 'over cargo | Vega Sable:open']],
+    [['set[1.9,0.6,1.08,0.1,0,1.06,40] ceiling | Halo:crouch+light', 'set[1.6,0.25,1.05,0.1,0,1.08,38] ceiling | Halo:crouch+light', 'set[1.4,-0.3,1.02,0.1,0,1.1,38] ceiling | Halo:crouch+light'], { gaps: { 0: 0.8, 1: 1.2, 2: 1.2 } }],
+    ['over cargo | Vega You | You'],
+    [['set[2.4,-0.5,1.45,-0.9,0.1,1.3,40] cargo | You:reach@0,-0.55,180 | | pegs', 'set[0.75,1.0,1.2,0.05,0,1.12,40] cabin | You:drive', 'talk cargo | Vega'], { at: [2.4, 5], gaps: { 0: 5.4, 1: 0.8 }, cues: [[0, 3, 'creak']] }],
+    ['over road@grid | Onyx:lean You | You'],
+    [['desk studio | Juno:open+slip', 'face road@grid || Onyx You'], { cues: [[0, 0.1, 'tear']], even: true, tail: 0.5, live: true }],
+  ],
+  'ep6-end': [
+    [['chase road || You@0.8,0 Onyx@-1.5,-1.4', 'side road || You@-1.1,0 Onyx@-3.6,-3.3'], { holds: { 1: 2.4 } }],
+    ['set[3.1,0.7,1.7,-1,-0.15,1.25,40] control | Pell:sit@-0.3,-0.35,180 Vane:stand@0.55,0.75,195 | | console:big@0,-1.3 chair@-0.3,-0.35,180', { gaps: { 1: 0.5, 2: 0.7, 3: 0.4 } }],
+    [['talk control | Vane', 'set[3.3,0.75,1.6,-0.2,0,1.32,42] control | Pell:sit@-0.45,0 Vane:reach@0.45,-0.1,-20 | | console:front@0,0.75 chair@-0.45,0', 'set[0.75,0.15,1.35,0,0,0.92,34] control | | | button'], { at: [3.2, 6.2], gaps: { 0: 1.6 }, holds: { 1: 5.4 }, cues: [[1, 4.4, 'click']] }],
+    ['set[1.35,0.55,1.05,0.5,0.17,0.88,34] ceiling | Halo:crouch+plug', { tail: 3.8, cues: [[0, 1.2, 'click']] }],
+    ['post road@nine | Grace+stick@6.6,-17 | You@-0.4,0 Onyx@1.9,-1.5 | barrier@5.4,-15.8', { roll: [-150, 38], gaps: { 0: 4.3 }, tail: 0.5 }],
+    [['front road@line || You@0.7,0 Onyx@-1.7,-3.4', 'set[7.5,1.2,1.3,0,3.4,1.35,42] road@line | Grace:wave+flag@4.4,0.4,-20 | You:drive@-1.4,-150 Onyx:drive@-4,-153.6'], { at: [3.4], roll: [0, 38], cues: [[0, 0.4, 'applause']], gaps: { 0: 0.8 } }],
+    ['two stage | Juno:gasp+mic You:reach', { clock: [60, 60], cues: [[0, 0, 'applause']] }],
+    [['walk stage | Sable:walk Kestrel:hug@-2.2,-3,60 Guard@-2.9,-2.6,-110 | | door@-1.4,-3.8', 'desk stage | Sable:open+mic Juno:gasp@-1.25,-0.6,30 You@1.35,-0.6,-30'], { at: [3], tail: 5.4, clock: [60, 60], cues: [[0, 1.6, 'gasp']] }],
+    [CONTROL('Vane'), { gaps: { 0: 1.4 }, tail: 0.6, clock: [60, 59] }],
+    ['talk stage | Sable:open+mic', { gaps: { 0: 1, 1: 0.8 }, clock: [58, 40] }],
+    [['crew stage | Kestrel:carry+box Prism+letter Sable:open Vega You', 'talk stage | Prism+letter'], { clock: [39, 26] }],
+    ['set[3.6,-0.7,0.9,0,0.1,1.3,42] control | Vane:ear@0.35,0,-12 Pell:sit@-0.6,0,25 | | chair@-0.6,0,25', { clock: [24, 18] }],
+    ['talk stage | Juno:ear', { gaps: { 0: 2.4 }, tail: 0.9, clock: [18, 16] }],
+    ['desk stage | Juno:open+card Sable:open@-1.15,-0.1,40', { clock: [16, 10], gaps: { 0: 1 } }],
+    ['over stage | Sable:open Juno:open', { clock: [9, 5], gaps: { 0: 1.6, 2: 0.7 } }],
+    [['two stage | Sable:open Juno:open', 'over stage | Juno:open Sable:open', 'set[2.4,3,1.5,0.1,0,1.3,36] stage | Juno:open@0.02,-0.05 Sable:hug@0,0.36,180'], { clock: [4, 0], gaps: { 0: 1, 1: 1.2 }, holds: { 2: 3.6 } }],
+    [['desk control | Vane | | chair@-1.15,0.35,155 console:sable@0,-1.6', 'talk control | Vane'], { gaps: { 0: 1.2, 1: 1 }, tail: 0.8 }],
+    ['two stage | Prism:reach+letter Onyx:open | | chairs@1.6,-2.2', { gaps: { 1: 0.6, 2: 0.7 }, live: false }],
+    [['set[2.6,-0.5,1.5,0,0,1.4,34] stage | Onyx:down@0,0,175', 'talk stage | Onyx'], { at: [2.4], gaps: { 0: 3 }, live: false }],
+    [['set[6.3,0.3,1.35,0,0,0.98,46] stage | Juno:open@0,0.3 You@0.85,0 Vega@-0.9,0 Sable:open@1.7,-0.1 Onyx:open@-1.8,-0.1 Kestrel:open@2.6,0 Prism@-2.6,0 Halo@3.4,-0.1 | | trophy@0,1.35', 'set[2,0.14,1.1,0,0,1.0,34] stage | | | trophy:plate@0,0.1', 'talk stage | Juno:open'], { holds: { 1: 4.2 }, live: false }],
+    [`${NIGHT} | You@1.5,-0.75,200 Vega:reach@0.75,-0.8,170 Sable:open@-0.4,-0.3,20 Kestrel:floor+noodles@-1.5,0.3,30 Prism:floor@-0.7,0.9,40 Halo:floor+noodles@0.9,0.9,-30 Onyx:floor@-2.2,-0.5,50 Juno:floor@2,0.6,-60 | | pegs:tbc door:frame@0,4.4`, { gaps: { 0: 2.4, 1: 0.8 }, tail: 1 }],
+    ['set[4.2,-0.6,1.5,-8,0,1.6,40] empty | | | screen console@0,-1.6', { gaps: { 0: 7.5, 1: 0.8 }, tail: 2.4, bigAt: 1.5, cues: [[0, 1.2, 'ring'], [0, 3.6, 'ring'], [0, 6, 'ring'], [0, 7.2, 'beep']] }],
   ],
 };
 
-/** Played on leaving the results of a main event that was won for the first time. */
-const AFTER: Shot[][] = [
-  [
-    say(view('desk', 'You Juno', 'stage'), 'Juno', 'The late entry is staying! Somebody paint a name on that car!'),
-    say(view('over', 'Vega You', 'garage', 'You'), 'Vega', 'You need to hear this. Sable\'s old radio just switched itself on.'),
-    say(view('orbit', 'You', 'garage'), 'Unknown', 'If you can hear this, listen. They will offer you an easy win. Do not take it.', { big: 'Unknown signal' }),
-    say(view('chase', 'Kestrel You'), 'Kestrel', 'Nobody told me to hit you. They paid me to.', { big: 'Next time', cuts: [view('low', 'Kestrel', 'road', 'Kestrel')] }),
-  ],
-  [
-    say(view('over', 'Kestrel You', 'garage', 'Kestrel'), 'Kestrel', 'You earned it. Every payment, every race. All signed by the same person.'),
-    say(view('talk', 'Vega', 'garage', 'Kestrel'), 'Vega', 'Vane. The producer. The one who decides what everybody sees.'),
-    say(view('low', 'Vane', 'control'), 'Vane', 'Somebody has been talking. Pack up the show. Take it somewhere with longer drops.'),
-    say(view('front', 'Prism'), 'Prism', 'Sable\'s car did not fail. It was told to explode.', { big: 'Next time', cuts: [view('talk', 'Prism', 'garage', 'Prism')] }),
-  ],
-  [
-    say(view('talk', 'Prism', 'road', 'Prism'), 'Prism', 'I have the files. The car was blown up by remote control. And the driver\'s seat was empty.'),
-    say(view('walk', 'Sable'), 'Sable', 'I jumped out one corner before. It hurt.', { intro: true }),
-    say(view('two', 'Vega Sable', 'road', 'You'), 'Vega', 'You let me think you were dead. For a year!'),
-    say(view('over', 'Sable Vega', 'road', 'You'), 'Sable', 'They were watching you. They still are.'),
-    say(view('low', 'Onyx', 'road', 'Onyx'), 'Onyx', 'Did I win any of them?', { big: 'Next time', cuts: [view('low', 'Vane', 'control')] }),
-  ],
-  [
-    say(view('over', 'Onyx You', 'road', 'Onyx You'), 'Onyx', 'Four titles, and none of them real. Get to the final. Let me lose one honestly, or win one.'),
-    say(view('desk', 'Juno', 'studio'), 'Juno', 'Are we off air? Good. They handed me a card tonight that said Sable is dead. I kept the card.'),
-    say(view('low', 'Vane', 'control'), 'Vane', 'There is one seat left in the final. Offer it to Vega.', { big: 'Next time' }),
-  ],
-  [
-    say(view('two', 'Vega You', 'stage'), 'Vega', 'Go and win it. I\'ll be on your radio, and Sable will be under the stage.'),
-    say(view('desk', 'Vane', 'control'), 'Vane', 'Vega lied to me. They all did. Put a bomb under every corner of that ring.'),
-    say(view('desk', 'Juno', 'studio'), 'Juno', 'Next time. The last race. And, if I have anything to do with it, the truth.', { big: 'Next time', cuts: [view('chase', 'Onyx You'), view('walk', 'Sable')] }),
-  ],
-  [
-    say(view('front', 'You Onyx'), 'Juno', 'Last lap, and the late entry leads the champion! We have been here before!', { cuts: [view('side', 'You Onyx')] }),
-    say(view('desk', 'Vane', 'control'), 'Vane', 'Push the button. Push it! Why is nothing happening?'),
-    say(view('talk', 'Prism', 'road', 'Prism'), 'Prism', 'I switched it off an hour ago. I do like to be early.'),
-    say(view('pass', 'You Onyx'), 'Juno', 'The late entry wins! There is a new champion!', { big: 'Champion' }),
-    say(view('desk', 'You Juno', 'stage'), 'Juno', 'Champion, you have sixty seconds. Nobody can cut you off. I have locked the door myself.'),
-    say(view('walk', 'Sable', 'stage'), 'Sable', 'My name is Sable. One year ago, Vane blew up my car to fix a race. Here is the proof.', { cuts: [view('crew', 'You Vega Onyx Kestrel Prism Halo', 'stage')] }),
-    say(view('low', 'Vane', 'control'), 'Vane', 'Cut the feed. Juno, cut the feed!'),
-    say(view('talk', 'Juno', 'studio'), 'Juno', 'No.'),
-    say(view('over', 'Onyx You', 'stage'), 'Onyx', 'That was my first real race in four years. I lost, and I loved it. See you next season.'),
-    say(view('crew', 'You Juno Vega Sable Onyx Kestrel Prism Halo', 'stage'), 'Juno', 'From everybody at Overdrive Live, under new management, goodnight!'),
-    show(view('desk', '', 'control'), { big: 'Somebody is still watching' }),
-  ],
-];
+export const SCENES: Scene[] = Object.entries(script.scenes as Record<string, Written[]>).map(([id, shots]) => {
+  const film = FILM[id];
+  if (film?.length !== shots.length) throw new Error(`${id} has ${shots.length} shots in the script and ${film?.length ?? 0} set-ups`);
+  const title = shots.find((x) => x.title)?.title?.split(': ');
+  return { id, title: title && { over: title[0]!, name: title[1]! }, shots: shots.map((x, i) => ({ ...x, ...film[i]![1], views: [film[i]![0]].flat().map(view) })) };
+});
+const byId = new Map(SCENES.map((x) => [x.id, x]));
+export const SCENE_IDS: ReadonlySet<string> = new Set(byId.keys());
+export const openingOf = (episode: number): Scene => byId.get(`ep${episode + 1}-open`)!;
+export const beforeEvent = (event: string): Scene => byId.get(`ep${event}`)!;
+/** Played after the first star in an episode's main event. */
+export const afterEpisode = (episode: number): Scene => byId.get(`ep${episode + 1}-end`)!;
 
-export const openingOf = (episode: number): Scene => ({ id: `ep${episode + 1}-open`, title: { over: `Episode ${episode + 1}`, name: EPISODES[episode]!.name }, shots: OPENINGS[episode]! });
-export const beforeEvent = (id: string): Scene => ({ id: `ep${id}`, shots: BEFORE[id]! });
-export const afterEpisode = (episode: number): Scene => ({ id: `ep${episode + 1}-end`, shots: AFTER[episode]! });
-export const SCENES: Scene[] = [...EPISODES.map((_, i) => openingOf(i)), ...STORY_EVENTS.map((e) => beforeEvent(e.id)), ...EPISODES.map((_, i) => afterEpisode(i))];
+/** File name of the nth line of a shot, both counted from 0. */
+export const clipOf = (scene: string, shot: number, line: number): string => `${scene}-${shot + 1}-${line + 1}`;
+const SPOKEN = voiceLines as Record<string, { seconds: number }>;
+export const spokenSeconds = (clip: string, says: string): number => SPOKEN[clip]?.seconds ?? says.split(' ').length / 2.8;
 
-/** Name of the recording for a line. */
-export const clipOf = (scene: string, index: number): string => `${scene}-${index}`;
-/** Seconds a shot stays up by itself: quick, like television, but always long enough to read the line and to hear all of it. */
-export function shotSeconds(shot: Shot, clip: string): number {
-  if (!shot.line) return 3;
-  const spoken = (voiceLines as Record<string, { seconds: number } | undefined>)[clip]?.seconds ?? 0;
-  return Math.max(2, 0.6 + shot.line[1].split(' ').length / 3, spoken + 0.6);
+/** One stretch of a shot: a silence and then a line, or a silence on its own. Times are seconds from the start of the shot. */
+export interface Step { start: number; from: number; end: number; line?: Line; clip?: string }
+export interface Timing { steps: Step[]; cuts: number[]; cues: { t: number; what: string }[]; total: number }
+export function timing(scene: string, shot: Shot, index: number): Timing {
+  let t = 0, n = 0;
+  const steps = shot.beats.map((b, i): Step => {
+    const start = t;
+    if (!b.says) { t += shot.holds?.[i] ?? 2.4; return { start, from: t, end: t }; }
+    const clip = clipOf(scene, index, n++), from = start + (shot.gaps?.[i] ?? (i ? 0.25 : 0.4));
+    t = from + spokenSeconds(clip, b.says) + 0.4;
+    return { start, from, end: t, clip, line: b as Line };
+  });
+  const total = t + (shot.tail ?? 0.2), { views } = shot;
+  const cuts = views.map((_, i) => (i === 0 ? 0 : shot.at ? shot.at[i - 1]! : !shot.even && views.length === steps.length ? steps[i]!.start : (total * i) / views.length));
+  return { steps, cuts, total, cues: (shot.cues ?? []).map(([beat, after, what]) => ({ t: (steps[beat]?.start ?? 0) + after, what })).sort((a, b) => a.t - b.t) };
+}
+
+/** The red badge is on for what the audience at home can see. */
+export function onAir(shot: Shot, v: View): boolean {
+  if (shot.live !== undefined) return shot.live;
+  if (shot.recap || shot.big === 'NEXT TIME' && v.at !== 'studio') return false;
+  return v.at === 'studio' || v.at === 'stage' || v.at === 'road' && shot.beats.some((b) => b.who === 'Juno' && b.how?.startsWith('voice-over'));
 }

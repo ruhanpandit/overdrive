@@ -1,13 +1,13 @@
-import { Color, DirectionalLight, Group, HemisphereLight, InstancedMesh, Mesh, Scene, type Material, type Object3D, type Texture } from 'three';
+import { Color, DirectionalLight, Group, HemisphereLight, InstancedMesh, Mesh, Scene, Vector3, type Material, type Object3D, type Texture } from 'three';
 import type { Heard } from '../audio/scene';
 import type { CarId } from '../data/cars';
-import { sceneCar, type View } from '../data/scenes';
+import { sceneCar, type Prop, type View } from '../data/scenes';
 import type { TrackDef } from '../data/tracks';
 import { RIVAL_NAMES, type Race, type RaceCar } from '../sim/race';
 import { createRng } from '../sim/rng';
 import { buildTrack, emptySample, sampleAt, wrapIndex, type Track } from '../sim/track';
 import { RaceCamera } from './camera';
-import { Cinema, type Actor } from './cinema';
+import { Cinema, type Actor, type Take } from './cinema';
 import { CarView, GhostView, RIVAL_LIVERIES } from './carView';
 import { Blast } from './fx/blast';
 import { Particles } from './fx/particles';
@@ -16,6 +16,7 @@ import { Streaks } from './fx/streaks';
 import type { Models } from './models';
 import { PALETTE, THEMES, type Theme } from './palette';
 import { Person } from './people';
+import { buildProp } from './props';
 import { buildRoom, disposeRoom, ROOM_LIGHT, type Room } from './sets';
 import type { QualityPreset, Renderer } from './renderer';
 import { buildScenery } from './scenery';
@@ -62,18 +63,17 @@ export class World {
   private readonly cinema: Cinema;
   private actors: Actor[] = [];
   private people: Person[] = [];
+  private readonly props = new Map<string, Group>();
   private readonly rooms = new Map<Room, Group>();
   private room: Room | null = null;
   private blast: Blast | null = null;
   private readonly hemi: HemisphereLight;
-  /** True for the frame in which something blew up. */
-  bang = false;
   private time = 0;
 
   constructor(readonly def: TrackDef, private readonly models: Models, renderer: Renderer, emblem: Texture | null) {
     const t = (this.theme = THEMES[def.theme]), q = renderer.preset;
     this.track = buildTrack(def.points);
-    this.cinema = new Cinema(this.track, this.camera.camera);
+    this.cinema = new Cinema(this.track, def.theme, this.camera.camera);
     addSky(this.scene, t);
     this.env = makeEnvironment(renderer.gl, t, t.panels);
     this.scene.environment = this.env.texture;
@@ -147,6 +147,8 @@ export class World {
     this.people = [];
     this.rooms.forEach((r) => disposeRoom(r, this.surface));
     this.rooms.clear();
+    this.props.forEach((g) => disposeRoom(g, this.surface));
+    this.props.clear();
     this.blast?.dispose();
     this.blast = null;
     this.light(null, false);
@@ -279,30 +281,46 @@ export class World {
     }
   }
 
-  /** Sets up one shot of a cutscene. Cars, people and rooms already built are kept for the next one. */
-  shoot(view: View, take: number, player: CarId, speaker = '', boom = false): void {
+  /** Sets up one view of a cutscene. Cars, people, props and rooms already built are kept for the next one. */
+  shoot(view: View, take: Take, player: CarId, episode: number): void {
     if (this.shown.length) this.clearCars();
     this.smoke.clear();
     this.sparks.clear();
     this.skid.clear();
     this.blast?.clear();
-    this.bang = false;
-    const cast = view.cars.map((name) => {
-      const car = sceneCar(name, player);
+    const cast = view.cars.map((mark) => {
+      const { name } = mark, car = sceneCar(name, player);
       let a = this.actors.find((x) => x.name === name);
       if (!a) {
-        a = { name, car, view: new CarView(this.models, car, name === 'You' ? undefined : RIVAL_LIVERIES[RIVAL_NAMES.indexOf(name)]).addTo(this.scene) };
+        a = { name, car, mark, view: new CarView(this.models, car, name === 'You' ? undefined : RIVAL_LIVERIES[RIVAL_NAMES.indexOf(name)]).addTo(this.scene) };
         this.actors.push(a);
       }
+      a.mark = mark;
       return a;
     });
     for (const a of this.actors) a.view.root.visible = cast.includes(a);
-    const people = view.people.map((name) => {
+    const people = view.people.map((mark) => {
+      // Your suit is fresh out of the packet in the first episode and a wreck by the last.
+      const name = mark.name === 'You' ? (episode === 0 ? 'YouNew' : episode >= 4 ? 'YouWorn' : 'You') : mark.name;
       let p = this.people.find((x) => x.name === name);
       if (!p) this.people.push((p = new Person(name, this.surface).addTo(this.scene)));
-      return p;
+      p.hold(mark.item, mark.pose === 'carry');
+      return { person: p, mark };
     });
-    for (const p of this.people) p.root.visible = people.includes(p);
+    for (const p of this.people) p.root.visible = people.some((x) => x.person === p);
+    const props = view.props.map((mark) => {
+      const key = `${mark.name}:${mark.variant ?? ''}`;
+      let root = this.props.get(key);
+      if (!root) {
+        const inner = buildProp(mark.name as Prop, mark.variant, this.surface);
+        root = new Group();
+        root.add(inner);
+        this.props.set(key, root);
+        this.scene.add(root);
+      }
+      return { root, mark };
+    });
+    this.props.forEach((g) => (g.visible = props.some((x) => x.root === g)));
     const room = view.at === 'road' ? null : view.at;
     if (room && !this.rooms.has(room)) {
       const g = buildRoom(room, this.surface);
@@ -310,21 +328,34 @@ export class World {
       this.scene.add(g);
     }
     this.rooms.forEach((g, name) => (g.visible = name === room));
-    if (boom && !this.blast) this.blast = new Blast(this.scene, this.surface);
-    this.cinema.speaker = speaker;
-    this.cinema.begin(view, cast, people, take, boom);
-    this.light(room, people.length > 0);
+    this.shotAt = this.time;
+    this.cinema.begin(view, cast, people, props, take);
+    this.light(room, people.length > 0 && view.cam !== 'post');
   }
+  private shotAt = 0;
+
+  /** Whose mouth moves. */
+  speaks(name: string): void { this.cinema.speaker = name; }
+
+  /** Something in the script happens now. True if it is loud. */
+  cue(what: string): boolean {
+    this.cinema.cue(what);
+    const star = this.actors.find((a) => a.view.root.visible && a.mark === this.starMark), at = new Vector3(), push = new Vector3();
+    let scale = 1;
+    if (what === 'boom' || what === 'flare') {
+      if (!star) return false;
+      at.copy(star.view.root.position);
+      if (what === 'boom') { star.view.root.visible = false; const { tx, tz } = this.cinema.facing; push.set(tx * 12, 0, tz * 12); this.people.forEach((p) => (p.root.visible = false)); scale = 1.5; }
+    } else if (what === 'firework') { this.cinema.ahead(34, 8, 8, at); scale = 2.6; } else if (what === 'hill') { this.cinema.at(-62, -13, 1, at); scale = 6; } else if (what === 'span') { this.cinema.at(34, -9, 0, at); scale = 2; } else return false;
+    (this.blast ??= new Blast(this.scene, this.surface)).fire(at, push, this.sparks, this.smoke, scale);
+    return true;
+  }
+  private get starMark() { return this.cinema.star; }
 
   film(dt: number, still: boolean): Heard[] {
     this.time += dt;
     this.cinema.update(dt, still);
-    this.bang = this.cinema.bang;
-    if (this.bang) {
-      const star = this.actors.find((a) => a.view.root.visible && a.view.root.position.equals(this.cinema.bangAt));
-      if (star) star.view.root.visible = false;
-      this.blast!.fire(this.cinema.bangAt, this.cinema.bangPush, this.sparks, this.smoke, star ? 1 : 2.2);
-    }
+    this.rooms.forEach((g) => { if (g.visible) (g.userData.tick as ((t: number) => void) | undefined)?.(this.time - this.shotAt); });
     this.blast?.update(dt * this.cinema.pace);
     this.streaks.update(this.camera.camera, 0, false, false, dt);
     const f = this.cinema.focus;

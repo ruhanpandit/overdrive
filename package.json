@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "script": "node tools/script.mjs",
     "assets": "node tools/optimize.mjs",
     "test": "vitest run",
     "e2e": "playwright test",

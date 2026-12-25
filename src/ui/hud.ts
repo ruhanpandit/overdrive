@@ -47,6 +47,8 @@ export class Hud {
   private mapMode: Settings['miniMap'] | '' = '';
   private project: (x: number, z: number) => [number, number] = () => [0, 0];
   private messageLeft = 0;
+  private readonly call = h('div', { class: 'radio', 'aria-live': 'polite', hidden: true });
+  private callLeft = 0;
   private lastBoost = -1;
 
   constructor(readonly root: HTMLElement) {
@@ -55,7 +57,7 @@ export class Hud {
       h('div', { class: 'hud-tr' }, this.aimBox, h('div', {}, h('small', {}, 'Lap time'), this.cur.el), h('div', {}, h('small', {}, 'Best'), this.best.el)),
       this.map, this.wreckBox,
       h('div', { class: 'hud-br' }, h('div', { class: 'speed' }, this.speed.el, this.unit.el), this.boostBox, h('small', {}, 'Boost')),
-      this.count, this.message, this.wrong,
+      this.count, this.message, this.wrong, this.call,
     );
   }
 
@@ -79,7 +81,7 @@ export class Hud {
     this.count.textContent = this.message.textContent = '';
     this.setCount('');
     this.message.className = 'message';
-    this.wrong.hidden = true;
+    this.wrong.hidden = this.call.hidden = true;
     this.root.hidden = false;
   }
 
@@ -93,6 +95,13 @@ export class Hud {
     this.message.textContent = text;
     this.message.className = `message show ${kind}`;
     this.messageLeft = seconds;
+  }
+
+  /** Somebody on the radio. */
+  radio(who: string, says: string, seconds: number): void {
+    this.call.replaceChildren(h('b', {}, who), h('span', {}, says));
+    this.call.hidden = false;
+    this.callLeft = seconds;
   }
 
   setCount(text: string): void {
@@ -152,6 +161,7 @@ export class Hud {
       this.turned!.setAttribute('transform', `rotate(${deg.toFixed(2)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})`);
       this.turned!.lastElementChild!.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-deg).toFixed(2)})`);
     }
+    if (this.callLeft > 0 && (this.callLeft -= dt) <= 0) this.call.hidden = true;
     if (this.messageLeft > 0) {
       this.messageLeft -= dt;
       if (this.messageLeft <= 0) this.message.className = 'message';

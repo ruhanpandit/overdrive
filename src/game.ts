@@ -1,8 +1,8 @@
 import { TextureLoader, SRGBColorSpace, type Texture } from 'three';
 import { AudioSystem } from './audio';
 import { carById, type CarId } from './data/cars';
-import { DRIVER_CARS, EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, starsFor, starsOf, storyCars, storyStrength, type StoryEvent } from './data/story';
-import { afterEpisode, beforeEvent, clipOf, openingOf, sceneCar, type Scene } from './data/scenes';
+import { callDue, DRIVER_CARS, EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, starsFor, starsOf, storyCars, storyStrength, type Call, type StoryEvent } from './data/story';
+import { afterEpisode, beforeEvent, openingOf, sceneCar, spokenSeconds, timing, unseen, type Scene } from './data/scenes';
 import { trackById, type TrackId } from './data/tracks';
 import { DAMAGE_LEVELS, MAX_STEPS_PER_FRAME, SIM_DT, type DamageLevel } from './data/tuning';
 import { readLayout } from './input/keys';
@@ -55,6 +55,9 @@ export class Game implements GameApi {
   private outcome: StoryOutcome | null = null;
   private cutscene: Cutscene | null = null;
   private lastOut: Race['lastOut'] = null;
+  private calls: Call[] = [];
+  /** Seconds until the radio falls silent, then below 0 for as long as it has been. */
+  private onRadio = 0;
   private cutBeep = 0;
   private resultsIn = 0;
   private readonly recorder = new GhostRecorder();
@@ -223,12 +226,20 @@ export class Game implements GameApi {
 
   openEvent(e: StoryEvent): void {
     const { seen } = this.store.data;
-    this.play(e, [openingOf(episodeOf(e)), beforeEvent(e.id)].filter((x) => !seen.includes(x.id)), () => this.brief(e));
+    this.play(e, this.reel(e, false).filter(([x]) => !seen.includes(x.id)), () => this.brief(e));
   }
 
   watchAgain(e: StoryEvent): void {
+    this.play(e, this.reel(e, true), () => this.brief(e));
+  }
+
+  /** The scenes around an event, each with the track it was written for. An episode's opening belongs to its first event, whichever is entered first. */
+  private reel(e: StoryEvent, again: boolean): [Scene, TrackId][] {
     const i = episodeOf(e), [first, , main] = EPISODES[i]!.events;
-    this.play(e, [...(e === first ? [openingOf(i)] : []), beforeEvent(e.id), ...(e === main && starsOf(this.store.data.story, e.id) ? [afterEpisode(i)] : [])], () => this.brief(e));
+    return [
+      ...(!again || e === first ? [[openingOf(i), first.track] as [Scene, TrackId]] : []), [beforeEvent(e.id), e.track],
+      ...(again && e === main && starsOf(this.store.data.story, e.id) ? [[afterEpisode(i), main.track] as [Scene, TrackId]] : []),
+    ];
   }
 
   restartSeason(): void {
@@ -242,35 +253,37 @@ export class Game implements GameApi {
 
   leaveResults(): void {
     const o = this.outcome, i = o ? episodeOf(o.event) : 0, after = afterEpisode(i);
-    if (o && o.stars > 0 && o.event === EPISODES[i]!.events[2] && !this.store.data.seen.includes(after.id)) this.play(o.event, [after], () => this.goStory());
+    if (o && o.stars > 0 && o.event === EPISODES[i]!.events[2] && !this.store.data.seen.includes(after.id)) this.play(o.event, [[after, o.event.track]], () => this.goStory());
     else this.goStory();
   }
 
-  /** Runs cutscenes one after another at an event's track. */
-  private play(e: StoryEvent, scenes: Scene[], then: () => void): void {
-    const scene = scenes[0];
+  /** Runs cutscenes one after another. */
+  private play(e: StoryEvent, reel: [Scene, TrackId][], then: () => void): void {
+    const [scene, track] = reel[0] ?? [];
     this.cutscene = null;
     this.audio.endScene();
-    if (!scene) { this.world?.clearCars(); return then(); }
+    if (!scene || !track) { this.world?.clearCars(); return then(); }
     this.endRace();
     this.event = e;
-    this.useWorld(e.track);
+    this.useWorld(track);
     this.stage = 'menu';
-    this.audio.music(trackById(e.track).theme);
-    const { data } = this.store, owned = storyCars(data.story), car = owned.includes(data.last.car) ? data.last.car : owned[0]!;
-    this.audio.startScene(trackById(e.track).theme, scene.shots.flatMap((x, i) => (x.line ? [clipOf(scene.id, i)] : [])));
-    this.cutscene = new Cutscene(scene, (view, take, shot, cut) => {
-      this.world?.shoot(view, take, car, shot.line?.[0], !!shot.boom && cut === 0);
-      const electric = view.cars.slice(0, 2).map((n) => carById(sceneCar(n, car)).electric);
-      // Later angles of the same shot leave the voice running.
-      if (cut) this.audio.sceneCut(electric, view.at !== 'road');
-      else this.audio.sceneShot(shot.line ? clipOf(scene.id, scene.shots.indexOf(shot)) : '', electric, { title: !!shot.title || !!shot.big, plate: !!shot.intro, cheer: view.at === 'stage', indoors: view.at !== 'road' });
+    const { theme } = trackById(track), { data } = this.store, owned = storyCars(data.story), car = owned.includes(data.last.car) ? data.last.car : owned[0]!, episode = Number(scene.id[2]) - 1;
+    this.audio.music(theme);
+    this.audio.startScene(theme, scene.shots.flatMap((x, i) => timing(scene.id, x, i).steps.flatMap((s) => s.clip ?? [])));
+    this.cutscene = new Cutscene(scene, {
+      film: (view, take, shot, cut) => {
+        this.world?.shoot(view, take, car, episode);
+        const electric = view.at === 'cabin' ? [false] : view.cars.slice(0, 2).map((m) => carById(sceneCar(m.name, car)).electric);
+        this.audio.sceneShot(electric, { title: !cut && !!(shot.title || shot.big && !shot.bigAt), plate: !cut && !!shot.plate, indoors: view.at !== 'road' && view.at !== 'cabin', recap: !!shot.recap });
+      },
+      say: (line, clip) => { this.world?.speaks(line && !unseen(line) ? line.who : ''); this.audio.say(clip); },
+      cue: (what) => { if (this.world?.cue(what)) this.audio.boom(what); else this.audio.cue(what); },
     }, () => {
       if (!data.seen.includes(scene.id)) { data.seen.push(scene.id); this.store.save(); }
-      this.play(e, scenes.slice(1), then);
+      this.play(e, reel.slice(1), then);
     });
     this.router.show(this.cutscene.screen, false);
-    this.cutscene.next();
+    this.cutscene.start();
   }
 
   private brief(e: StoryEvent): void {
@@ -335,6 +348,9 @@ export class Game implements GameApi {
     this.input.mute(true);
     this.audio.music(def.theme);
     this.audio.startRace(this.race);
+    this.calls = [...(e?.radio ?? [])];
+    this.onRadio = 0;
+    this.audio.loadVoices(this.calls.map((c) => c.clip));
     this.race.start();
     world.update(this.race, 1, 0, { lookBack: false, streaks: false, ghost: null });
     this.lastFrame = 0;
@@ -346,6 +362,7 @@ export class Game implements GameApi {
     this.hud.hide();
     this.world?.clearCars();
     this.race = null;
+    this.calls = [];
     this.paused = false;
   }
 
@@ -354,6 +371,8 @@ export class Game implements GameApi {
     this.paused = true;
     this.input.mute();
     if (this.race) this.audio.updateRace(this.race, SIM_DT, false, 0);
+    this.audio.hushRadio();
+    this.onRadio = Math.min(this.onRadio, 0);
     this.hud.hide();
     this.router.show(pauseScreen(this, notice), false);
   }
@@ -457,7 +476,6 @@ export class Game implements GameApi {
       this.cutscene.tick(dt);
       if (this.cutscene && this.world) {
         this.audio.updateScene(dt, this.world.film(dt, this.calm.matches));
-        if (this.world.bang) this.audio.boom();
       }
     } else this.world?.cruise(dt);
   }
@@ -507,6 +525,7 @@ export class Game implements GameApi {
     this.hud.update(race, this.store.data.records[race.def.id]?.lap ?? 0, settings, dt);
     this.audio.updateRace(race, dt, true, race.phase === 'countdown' ? input.throttle : p.input.throttle);
 
+    this.radio(race, dt);
     if (this.resultsIn > 0) {
       this.resultsIn -= dt;
       if (this.resultsIn <= 0) {
@@ -516,6 +535,18 @@ export class Game implements GameApi {
         this.router.show(this.outcome ? storyResultScreen(this, this.outcome) : resultsScreen(this, { race, record: this.record, best: p.bestLap }), false);
       }
     }
+  }
+
+  /** Plays each of an event's radio calls once, one at a time. */
+  private radio(race: Race, dt: number): void {
+    this.onRadio -= dt;
+    const call = this.calls[0], p = race.player;
+    if (!call || this.onRadio > 0 || race.phase !== 'racing') return;
+    if (!callDue(call, { time: race.time, lap: Math.max(0, p.progress) / race.track.n, nextCut: race.nextCut, quiet: -this.onRadio, ahead: (n) => race.cars.some((c) => c.name === n && c.position > p.position) })) return;
+    this.calls.shift();
+    this.onRadio = spokenSeconds(call.clip, call.says) + 0.5;
+    this.hud.radio(call.who, call.says, this.onRadio + 0.8);
+    this.audio.radio(call.clip);
   }
 
   private ghostHint = -1;

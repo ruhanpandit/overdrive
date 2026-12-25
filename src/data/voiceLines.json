@@ -1,517 +1,1657 @@
 {
- "ep1-open-0": {
-  "text": "Last lap of the final, and Sable leads the champion by half a second!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.71
+ "ep1-open-1-1": {
+  "text": "Last lap! Last lap, and I'm reading this off the board because I don't trust my own eyes. Sable leads. Sable leads Onyx!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 6.53
  },
- "ep1-open-1": {
-  "text": "Four years nobody could do this. Sable is going to win it!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.21
+ "ep1-open-2-1": {
+  "text": "How's the weather?",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 1.01
  },
- "ep1-open-3": {
-  "text": "Good evening. I'm Juno, I'm your host, and one year later, this is Overdrive Live!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.48
+ "ep1-open-2-2": {
+  "text": "It's dry. It's been dry all night. You ask me that every single race.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 3.77
  },
- "ep1-open-4": {
-  "text": "Nobody ever explained that explosion. Sable was never found. Tonight, somebody new takes the empty seat.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 5.99
+ "ep1-open-2-3": {
+  "text": "Just checking you're there.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 1.32
  },
- "ep1-open-5": {
-  "text": "I'm Vega. I was Sable's teammate, and now I'm yours. So here is the truth. That was no accident.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 5.75
- },
- "ep1-open-6": {
-  "text": "Keep the seat, and we can find out who did it. Trust nobody upstairs.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 3.98
- },
- "ep2-open-0": {
-  "text": "Previously, on Overdrive Live. A leader vanished, a stranger took the seat, and a dead radio started talking.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 6.26
- },
- "ep2-open-1": {
-  "text": "Tonight: hot sand, long bends, and the hardest bumper in racing.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.45
- },
- "ep2-open-2": {
-  "text": "The audience likes the new driver. So I want the new driver in a wall. On camera.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 5.25
- },
- "ep2-open-3": {
-  "text": "Same price as last time?",
-  "voice": "am_fenrir 1 0.93",
-  "seconds": 1.48
- },
- "ep2-open-4": {
-  "text": "Same as last time.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 1.26
- },
- "ep3-open-0": {
-  "text": "Previously. Kestrel was paid to wreck a rival, and the money led all the way upstairs.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.6
- },
- "ep3-open-1": {
-  "text": "This week we leave the city behind. Gardens, clouds, and ice. Bring a coat.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.17
- },
- "ep3-open-2": {
-  "text": "I record everything. One year ago, somebody sent a command to Sable's car. It came from our own control room.",
-  "voice": "af_bella 1.06 1.03",
-  "seconds": 6.83
- },
- "ep3-open-3": {
-  "text": "Can you prove it?",
-  "voice": "af_heart 1.05 1",
-  "seconds": 0.95
- },
- "ep3-open-4": {
-  "text": "I could, until this morning. Somebody took my files.",
-  "voice": "af_bella 1.06 1.03",
-  "seconds": 3.06
- },
- "ep4-open-0": {
-  "text": "Previously. The explosion was planned, the champion was protected, and somebody we buried walked back in.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 5.61
- },
- "ep4-open-1": {
-  "text": "New week, new rules. For the record, I did not write them.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.06
- },
- "ep4-open-2": {
-  "text": "The champion gets sixty seconds on air. Live. Nobody can cut it. I was going to use mine to tell everyone.",
-  "voice": "af_nicole 1.12 0.97",
-  "seconds": 9.59
- },
- "ep4-open-3": {
-  "text": "Tell them what?",
-  "voice": "af_heart 1.05 1",
-  "seconds": 0.78
- },
- "ep4-open-4": {
-  "text": "That Vane picks the winner. So win the final, and hand me the microphone.",
-  "voice": "af_nicole 1.12 0.97",
-  "seconds": 5.63
- },
- "ep5-open-0": {
-  "text": "Previously. The champion found out the titles were fixed, Prism got the proof, and Vane ran out of friends.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 5.58
- },
- "ep5-open-1": {
-  "text": "One seat left in the final. Two teammates. Some nights I really hate this job.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.29
- },
- "ep5-open-2": {
-  "text": "Beat your friend, and the final is yours. All you have to do is forget about Sable.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 5.3
- },
- "ep5-open-3": {
-  "text": "And if I say no?",
-  "voice": "af_heart 1.05 1",
-  "seconds": 1.02
- },
- "ep5-open-4": {
-  "text": "Then I finish what I started last year.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 2.34
- },
- "ep6-open-0": {
-  "text": "Previously. Five drivers who could not stand each other became a team. Nobody told the producer.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 5.13
- },
- "ep6-open-1": {
-  "text": "Live from orbit! Tonight is the final night of Overdrive Live!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.57
- },
- "ep6-open-2": {
-  "text": "If the new driver leads on the last lap, push the button. Same as last year.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 4.96
- },
- "ep6-open-3": {
-  "text": "Prism finds the bombs. Kestrel holds the door. Halo gets me to the stage. You just have to win.",
-  "voice": "af_nicole 1.12 0.97",
-  "seconds": 8.66
- },
- "ep1-1-0": {
-  "text": "Onyx, four times champion. Kestrel, who leaves dents. Prism, who records everything. Halo, who says nothing.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 6.16
- },
- "ep1-1-1": {
-  "text": "And at the very back of the grid, a car with no name on it.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 2.87
- },
- "ep1-1-2": {
-  "text": "New driver, same show. Put a camera on them. If they crash, I want it in close-up.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 5.39
- },
- "ep1-2-0": {
-  "text": "The network wants proof that our new driver can drive. One car, one clock, and nobody to hide behind.",
-  "voice": "bf_emma 1.08 1",
+ "ep1-open-3-1": {
+  "text": "Four corners left. Nobody's taken this off Onyx in three years, not one driver, and Sable's about to...",
+  "voice": "bf_emma 1.1 1.03 clear",
   "seconds": 5.66
  },
- "ep1-2-1": {
-  "text": "Sable had the fastest lap here. It was wiped from the records the next morning. Give them a new one to worry about.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 6.35
+ "ep1-open-3-2": {
+  "text": "Turn nine! Turn nine coming up!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.75
  },
- "ep1-3-0": {
-  "text": "The whole port is wired for tonight. Cranes, fuel, fireworks. What could possibly go wrong?",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.86
+ "ep1-open-4-1": {
+  "text": "Sable?",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 0.58
  },
- "ep1-3-1": {
-  "text": "You are sitting in a dead driver's seat. Leave while it's still warm.",
-  "voice": "bm_george 0.94 0.95",
-  "seconds": 4.31
+ "ep1-open-4-2": {
+  "text": "Sable, ask me about the weather.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 1.58
  },
- "ep1-3-2": {
-  "text": "Was that a threat or a warning? Finish in the top three, and we get to stay and find out.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 4.84
+ "ep1-open-5-1": {
+  "text": "Hello! Hello, good evening, sit down, put your phone away. I'm Juno and this is Overdrive Live!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 5.09
  },
- "ep2-1-0": {
-  "text": "Nothing personal, rookie. There's a bonus with your name on it.",
-  "voice": "am_fenrir 1 0.93",
-  "seconds": 3.33
+ "ep1-open-6-1": {
+  "text": "A year ago tonight we lost Sable, right here. The inquiry found a fault in the battery. We, um. We miss them very much.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 6.34
  },
- "ep2-1-1": {
-  "text": "Kestrel is coming for you. Don't fight in the bends. Get in front and stay there.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 4.19
- },
- "ep2-2-0": {
-  "text": "New rule, straight from the producer. When the clock hits zero, whoever is last is out of the show.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.91
- },
- "ep2-2-2": {
-  "text": "That voice on Sable's radio? I traced it. The signal moves when we move. Somebody is travelling with the show.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 6.4
- },
- "ep2-3-0": {
-  "text": "I was paid to hit Sable in that final. I never got there. The car blew up first.",
-  "voice": "am_fenrir 1 0.93",
-  "seconds": 5.01
- },
- "ep2-3-1": {
-  "text": "Paid by who? Kestrel. Who?",
-  "voice": "af_heart 1.05 1",
-  "seconds": 1.67
- },
- "ep2-3-2": {
-  "text": "I don't give things away. Beat me, and I'll hand you the envelope.",
-  "voice": "am_fenrir 1 0.93",
-  "seconds": 3.57
- },
- "ep3-1-0": {
-  "text": "My files are on the timing computer, at the end of this garden. I need two minutes, and nobody looking at me.",
-  "voice": "af_bella 1.06 1.03",
-  "seconds": 6.38
- },
- "ep3-1-1": {
-  "text": "Hot lap in the Glasshouse! Every camera on the car, please. Every single one.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.07
- },
- "ep3-2-0": {
-  "text": "Prism has been in the computer. Fine. Up here, there is a very long way to fall.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 5.56
- },
- "ep3-2-1": {
-  "text": "They wired the bridge. Don't be last.",
-  "voice": "am_michael 0.88 1",
-  "seconds": 2.44
- },
- "ep3-3-0": {
-  "text": "Forty below, and the ice is already cracking. Drivers, please be careful. Actually, don't.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.91
- },
- "ep3-3-1": {
-  "text": "You've been telling people my titles were bought. Say it to my face.",
-  "voice": "bm_george 0.94 0.95",
-  "seconds": 4.31
- },
- "ep3-3-2": {
-  "text": "Onyx doesn't know. All these years, and nobody ever told the champion.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 4.02
- },
- "ep4-1-0": {
-  "text": "Give everybody a new engine this morning. Everybody except those two.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 4.38
- },
- "ep4-1-1": {
-  "text": "We're down on power, and Vane is watching every move. Fine. So we out-drive them.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 4.74
- },
- "ep4-2-0": {
-  "text": "Vane wants me to slow you down, and Vane is watching. So race me properly. It has to look real.",
-  "voice": "af_bella 1.06 1.03",
-  "seconds": 5.75
- },
- "ep4-2-1": {
-  "text": "Whoever wins this drives home with the secret. The win. I meant to say the win.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.07
- },
- "ep4-3-0": {
-  "text": "Four titles. Did I win any of them?",
-  "voice": "bm_george 0.94 0.95",
-  "seconds": 2.7
- },
- "ep4-3-1": {
-  "text": "I made you a star. Stars don't ask.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 2.46
- },
- "ep4-3-2": {
-  "text": "No more orders. Tonight every car out there gets a fair race. Even yours.",
-  "voice": "bm_george 0.94 0.95",
-  "seconds": 5.42
- },
- "ep5-1-0": {
-  "text": "One lap gets you to the door of the final. I did it with a wheel hanging off. You'll be fine.",
-  "voice": "af_nicole 1.12 0.97",
-  "seconds": 7.43
- },
- "ep5-1-1": {
-  "text": "There's something I have to tell you. It can wait until after the lap.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 3.47
- },
- "ep5-2-0": {
-  "text": "Somebody put charges under the ice. Halo and I dug up six of them last night.",
-  "voice": "am_fenrir 1 0.93",
-  "seconds": 4.86
- },
- "ep5-2-1": {
-  "text": "There were seven.",
-  "voice": "am_michael 0.88 1",
-  "seconds": 1.07
- },
- "ep5-3-0": {
-  "text": "Vane offered me your place in the final. I said yes, so they would stop looking for Sable.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 4.94
- },
- "ep5-3-1": {
-  "text": "But I'm not going to let you win. You'd never forgive me, and neither would I.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 3.93
- },
- "ep5-3-2": {
-  "text": "Two friends. One seat. Forty thousand people, and not one of them sitting down.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.12
- },
- "ep6-1-0": {
-  "text": "Every lap we drive, I find another bomb. Nine so far. Please keep moving.",
-  "voice": "af_bella 1.06 1.03",
-  "seconds": 4.58
- },
- "ep6-1-1": {
-  "text": "One full grid, one last time! Look at them go. You would almost think they were looking for something.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.84
- },
- "ep6-2-0": {
-  "text": "A surprise from our producer. Everybody back to Neon City, right now, for one more knockout.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.84
- },
- "ep6-2-1": {
-  "text": "Vane is trying to split us up. Good. The off switch is in that control room. Keep the cameras on you.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 5.73
- },
- "ep6-2-2": {
-  "text": "I'm in.",
-  "voice": "am_michael 0.88 1",
-  "seconds": 0.76
- },
- "ep6-3-0": {
-  "text": "No orders. No fixed finish. Whoever wins hands Sable the microphone. Agreed?",
-  "voice": "bm_george 0.94 0.95",
-  "seconds": 6.16
- },
- "ep6-3-1": {
-  "text": "This is it. Three laps. They stopped Sable right here. They are not going to stop you.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 4.62
- },
- "ep6-3-2": {
-  "text": "For the title! The champion! The late entry! All cameras on, and this time, they stay on!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.5
- },
- "ep1-end-0": {
-  "text": "The late entry is staying! Somebody paint a name on that car!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.16
- },
- "ep1-end-1": {
-  "text": "You need to hear this. Sable's old radio just switched itself on.",
-  "voice": "af_heart 1.05 1",
+ "ep1-open-6-2": {
+  "text": "Now! Six places on the grid tonight, and a brand new face in one of them!",
+  "voice": "bf_emma 1.1 1.03 clear",
   "seconds": 3.74
  },
- "ep1-end-2": {
-  "text": "If you can hear this, listen. They will offer you an easy win. Do not take it.",
-  "voice": "af_nicole 1 0.84",
-  "seconds": 6.98
+ "ep1-open-7-1": {
+  "text": "If that's the noodles, just leave them on the thing.",
+  "voice": "af_heart 1.12 1 muffled",
+  "seconds": 2.35
  },
- "ep1-end-3": {
-  "text": "Nobody told me to hit you. They paid me to.",
-  "voice": "am_fenrir 1 0.93",
-  "seconds": 2.44
+ "ep1-open-8-1": {
+  "text": "Oh. You're not noodles. Hi. Vega. They said four o'clock, and then they said you weren't coming, and then this turned up, and where it says \"name\" it just says T.B.C.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 8.57
  },
- "ep2-end-0": {
-  "text": "You earned it. Every payment, every race. All signed by the same person.",
-  "voice": "am_fenrir 1 0.93",
-  "seconds": 4.17
+ "ep1-open-8-2": {
+  "text": "So I've been calling you T.B.C. In my head. We can fix that.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.26
  },
- "ep2-end-1": {
-  "text": "Vane. The producer. The one who decides what everybody sees.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 3.62
+ "ep1-open-9-1": {
+  "text": "No, use it. Please. It's been empty a year and it's driving me nuts.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.82
  },
- "ep2-end-2": {
-  "text": "Somebody has been talking. Pack up the show. Take it somewhere with longer drops.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 4.89
+ "ep1-open-9-2": {
+  "text": "People are going to tell you I signed off that battery. I did. I'd sign it off again. It was a good battery.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 5.95
  },
- "ep2-end-3": {
-  "text": "Sable's car did not fail. It was told to explode.",
-  "voice": "af_bella 1.06 1.03",
-  "seconds": 3.04
+ "ep1-open-10-1": {
+  "text": "Okay. Do you want to sit in it?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.49
  },
- "ep3-end-0": {
-  "text": "I have the files. The car was blown up by remote control. And the driver's seat was empty.",
-  "voice": "af_bella 1.06 1.03",
-  "seconds": 5.51
+ "ep1-1-1-1": {
+  "text": "You know Onyx, four titles, hasn't smiled since the second one. Kestrel, eleven crashes last year, and I've been asked to say none of them were deliberate. Vega's back for Bay 6, which I think is very brave.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 10.87
  },
- "ep3-end-1": {
-  "text": "I jumped out one corner before. It hurt.",
-  "voice": "af_nicole 1.12 0.97",
-  "seconds": 3.5
+ "ep1-1-1-2": {
+  "text": "Prism, who would like you to know this is being recorded. And Halo! We did an interview with Halo. It was nine seconds long.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 6.34
  },
- "ep3-end-2": {
-  "text": "You let me think you were dead. For a year!",
-  "voice": "af_heart 1.05 1",
-  "seconds": 1.98
+ "ep1-1-2-1": {
+  "text": "And in sixth, for Bay 6, it's...",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.8
  },
- "ep3-end-3": {
-  "text": "They were watching you. They still are.",
-  "voice": "af_nicole 1.12 0.97",
-  "seconds": 2.34
+ "ep1-1-2-2": {
+  "text": "Is that a name? Is that how you say it?",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 2.04
  },
- "ep3-end-4": {
-  "text": "Did I win any of them?",
-  "voice": "bm_george 0.94 0.95",
+ "ep1-1-2-3": {
+  "text": "T.B.C., everybody!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.46
+ },
+ "ep1-1-3-1": {
+  "text": "Who sent us this one?",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.61
+ },
+ "ep1-1-3-2": {
+  "text": "The form came in at ten to four. It had a proper stamp on it.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 3.31
+ },
+ "ep1-1-3-3": {
+  "text": "Did it? Well, it's a nice car, no sense wasting it. What's Longshot giving on them?",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 5.18
+ },
+ "ep1-1-3-4": {
+  "text": "Two hundred to one.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 1.03
+ },
+ "ep1-1-3-5": {
+  "text": "Put that on the screen. People love that. And keep a camera on Vega's face tonight, would you? All night. Thanks, love.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 7.54
+ },
+ "ep1-2-1-1": {
+  "text": "Tomorrow, T.B.C. does two laps all alone at the Oval, so that the... so that the insurance people can watch. That can't be the exciting version. Is there an exciting version?",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 9.34
+ },
+ "ep1-2-2-1": {
+  "text": "See the gap? That was Sable. Thirty-one two.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.3
+ },
+ "ep1-2-2-2": {
+  "text": "They took it down the next morning. Not the week after. The next morning. I was still wearing the same clothes.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 5.78
+ },
+ "ep1-2-3-1": {
+  "text": "The report said \"out of respect.\" Go on. Go and put something in the gap.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.77
+ },
+ "ep1-3-1-1": {
+  "text": "The harbor have very kindly lent us their harbor, on the condition that we give it back.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 4.2
+ },
+ "ep1-3-1-2": {
+  "text": "That was a test! That's what a test sounds like!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 2.16
+ },
+ "ep1-3-2-1": {
+  "text": "They have given you the number as well. I did not think they would do that.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 4.25
+ },
+ "ep1-3-2-2": {
+  "text": "I was half a second behind. There was no time to stop. I drove through it.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 5.06
+ },
+ "ep1-3-3-1": {
+  "text": "I carried the coffin. There was nothing in it, you understand. They had not found anything to put in. It weighed as much as a coffin weighs.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 9
+ },
+ "ep1-3-3-2": {
+  "text": "I would do some other job, if I were you.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 2.74
+ },
+ "ep1-3-4-1": {
+  "text": "What did they want? Did they say something to you?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.33
+ },
+ "ep1-3-4-2": {
+  "text": "Because Onyx hasn't said a word to me since the funeral. I've said hello to that person about sixty times.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 5.74
+ },
+ "ep1-end-1-1": {
+  "text": "And how do you feel?",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.08
+ },
+ "ep1-end-1-2": {
+  "text": "They feel great! Goodnight, everybody!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.92
+ },
+ "ep1-end-2-1": {
+  "text": "That's not ours. Ours is over there. That's...",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.28
+ },
+ "ep1-end-2-2": {
+  "text": "That's been switched off for a year.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.44
+ },
+ "ep1-end-3-1": {
+  "text": "Bay 6. Don't answer, I can't stay on. Somebody's going to be nice to you soon. They'll offer to make a race easy. Say no. They keep a list of who says yes.",
+  "voice": "af_nicole 1 0.8 radio",
+  "seconds": 15.91
+ },
+ "ep1-end-3-2": {
+  "text": "How's the weather?",
+  "voice": "af_nicole 1 0.8 radio",
+  "seconds": 1.1
+ },
+ "ep1-end-4-1": {
+  "text": "They played that on the news. \"How's the weather.\" They played it for weeks. Anybody could know that.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 4.73
+ },
+ "ep1-end-4-2": {
+  "text": "That's a really sick thing to do to someone.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.97
+ },
+ "ep1-end-5-1": {
+  "text": "Half now. Half when it's done.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 2.4
+ },
+ "ep2-open-1-1": {
+  "text": "It was a good battery.",
+  "voice": "af_heart 1.12 1 clip",
+  "seconds": 1.15
+ },
+ "ep2-open-1-2": {
+  "text": "There was nothing in it, you understand.",
+  "voice": "bm_george 0.94 0.95 clip",
+  "seconds": 2.57
+ },
+ "ep2-open-1-3": {
+  "text": "They keep a list of who says yes.",
+  "voice": "af_nicole 1 0.8 radio",
+  "seconds": 2.62
+ },
+ "ep2-open-2-1": {
+  "text": "Welcome to the desert! The sun goes down at seven forty and we're paying for it by the minute, so let's get on.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 5.52
+ },
+ "ep2-open-3-1": {
+  "text": "How are the kids? How's the truck?",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 2.11
+ },
+ "ep2-open-3-2": {
+  "text": "Kids are fine. Truck's yours till March.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 3.1
+ },
+ "ep2-open-3-3": {
+  "text": "No, no, it's the bank's. I just signed for you. Listen, I've got a problem, and it's a lovely one. People like the new driver.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 8.04
+ },
+ "ep2-open-4-1": {
+  "text": "It's a good story. Nobody from nowhere. But it's all going up, isn't it, up and up. It needs a bad bit in the middle.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 7.3
+ },
+ "ep2-open-4-2": {
+  "text": "How bad?",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 1.08
+ },
+ "ep2-open-4-3": {
+  "text": "In the wall and walking away from it. Kestrel. I'm not an animal.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 4.22
+ },
+ "ep2-open-5-1": {
+  "text": "Same money as last year?",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 2.35
+ },
+ "ep2-open-5-2": {
+  "text": "You were paid for last year.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.61
+ },
+ "ep2-open-5-3": {
+  "text": "I was, yeah. All of it.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 2.23
+ },
+ "ep2-1-1-1": {
+  "text": "That's loose. Who did this up? That's no good at all.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 3.31
+ },
+ "ep2-1-1-2": {
+  "text": "Listen. If you get a knock tonight, let go of the wheel. Cross your arms, like this. It's thumbs that go, people hang on and it takes their thumbs off.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 8.47
+ },
+ "ep2-1-2-1": {
+  "text": "Was Kestrel just doing your belts up?",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 1.87
+ },
+ "ep2-1-2-2": {
+  "text": "That's nice. Why would Kestrel...",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 1.63
+ },
+ "ep2-1-2-3": {
+  "text": "Oh, no. Oh, okay. Don't let Kestrel behind you. Do not let Kestrel get behind you.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 4.68
+ },
+ "ep2-2-1-1": {
+  "text": "New event tonight. When the clock runs out, whoever's last gets their power cut, and there's a \"visual moment.\" That's all it says. A visual moment.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 7.27
+ },
+ "ep2-2-2-1": {
+  "text": "Halo's fine! That's Halo, waving. Is that a wave?",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 2.66
+ },
+ "ep2-2-3-1": {
+  "text": "The radio went again Tuesday. Eleven seconds. I had the aerial up this time and I got a direction off it.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 5.86
+ },
+ "ep2-2-3-2": {
+  "text": "It came from our truck park. So it's somebody on the crew. There's four hundred and twelve people on this crew, and one of them's learned Sable's line and says it to me for a laugh.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 9.12
+ },
+ "ep2-2-4-1": {
+  "text": "That's what it is. Because if it isn't that, I don't know what it is.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.14
+ },
+ "ep2-3-1-1": {
+  "text": "I've done eleven. Eleven people I've put in a wall for this show. I go and see them all after. I bring fruit.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 6.62
+ },
+ "ep2-3-1-2": {
+  "text": "Sable was meant to be twelve. I had it all worked out. Turn ten.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 4.61
+ },
+ "ep2-3-2-1": {
+  "text": "It went up at nine.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 1.78
+ },
+ "ep2-3-3-1": {
+  "text": "You were going to hit Sable.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.3
+ },
+ "ep2-3-3-2": {
+  "text": "Yes.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 0.86
+ },
+ "ep2-3-3-3": {
+  "text": "You stood next to me at the funeral. You held my umbrella.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.83
+ },
+ "ep2-3-3-4": {
+  "text": "Yeah. I did.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 1.58
+ },
+ "ep2-3-4-1": {
+  "text": "Here's the bit that keeps me up. It's half before and half after. I never touched that car. I was three hundred yards back. Monday morning, they paid me the other half.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 9.31
+ },
+ "ep2-3-4-2": {
+  "text": "Who did?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.62
+ },
+ "ep2-3-4-3": {
+  "text": "I've got two kids and a truck. If I hand it over, I'm finished. If I lose it, in front of everybody, well. Nobody hires a heavy who loses. Then I've got nothing to protect, have I?",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 10.58
+ },
+ "ep2-end-1-1": {
+  "text": "It's what I had. Don't laugh at the frogs.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 2.88
+ },
+ "ep2-end-1-2": {
+  "text": "It says \"consultancy\" on all of them. Look at the bottom. It's the same name every time.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 5.69
+ },
+ "ep2-end-2-1": {
+  "text": "Vane.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.53
+ },
+ "ep2-end-2-2": {
+  "text": "Vane came here. After. Sat right there where you are, and held my hand, and said nobody blamed me, and the report just had to say what it said.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 7.99
+ },
+ "ep2-end-2-3": {
+  "text": "I said thank you.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.94
+ },
+ "ep2-end-3-1": {
+  "text": "It looks like a straight win. T.B.C. just went faster.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 3.14
+ },
+ "ep2-end-3-2": {
+  "text": "Kestrel hasn't braked that politely in twenty years. No. That's somebody who's decided something.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 6.26
+ },
+ "ep2-end-3-3": {
+  "text": "Let's get out of the city for a bit. The gardens, then the bridge. And Prism's always writing things down, isn't it funny, I've never asked what. Have somebody bring me the drives.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 11.38
+ },
+ "ep2-end-4-1": {
+  "text": "I did report it, you know. At the time. There's a form.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 3.02
+ },
+ "ep3-open-1-1": {
+  "text": "I never touched that car. Monday morning, they paid me the other half.",
+  "voice": "bm_fable 0.98 0.88 clip",
+  "seconds": 4.54
+ },
+ "ep3-open-1-2": {
+  "text": "I said thank you.",
+  "voice": "af_heart 1.12 1 clip",
+  "seconds": 0.94
+ },
+ "ep3-open-1-3": {
+  "text": "I did report it, you know.",
+  "voice": "af_bella 1.04 1.05 clip",
+  "seconds": 1.32
+ },
+ "ep3-open-2-1": {
+  "text": "Welcome to the Glasshouse, where it's ninety-four degrees and I've been told I can't take the jacket off because of the brand.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 5.66
+ },
+ "ep3-open-3-1": {
+  "text": "On the night of the final, at eleven minutes and four seconds past nine, the control room sent a message to Sable's car.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 6.82
+ },
+ "ep3-open-3-2": {
+  "text": "Cars send messages to the control room. Speed, heat, fuel. It isn't meant to go the other way. There's no reason for there to be a wire.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 8.35
+ },
+ "ep3-open-4-1": {
+  "text": "How long have you known that?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.27
+ },
+ "ep3-open-4-2": {
+  "text": "Since the Tuesday.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 0.94
+ },
+ "ep3-open-4-3": {
+  "text": "Which Tuesday?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.84
+ },
+ "ep3-open-4-4": {
+  "text": "The first one.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 0.74
+ },
+ "ep3-open-5-1": {
+  "text": "A year. You let me walk around for a year.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.02
+ },
+ "ep3-open-5-2": {
+  "text": "I told the stewards. I filled in the form and I put it in the box, and they wrote back and thanked me. I thought it was being dealt with. I kept waiting for it to be dealt with.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 9.53
+ },
+ "ep3-open-6-1": {
+  "text": "Last night I looked up where the box is. It's on Vane's floor.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 3.34
+ },
+ "ep3-open-6-2": {
+  "text": "And they've taken my drives now. All of it. I had eleven thousand pictures of my dog.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 5.14
+ },
+ "ep3-1-1-1": {
+  "text": "My drives are in the timing hut. There's one guard. His name's Morris and he thinks you're wonderful. If you were doing something worth watching, he'd come out and watch it.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 9.31
+ },
+ "ep3-1-2-1": {
+  "text": "Can I ask you a favor? When T.B.C. does the lap, can you get all the cameras on the car? Every camera there is.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 6.31
+ },
+ "ep3-1-2-2": {
+  "text": "Why?",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 0.53
+ },
+ "ep3-1-2-3": {
+  "text": "Do you want to know why?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.06
+ },
+ "ep3-1-3-1": {
+  "text": "No. No, I don't think I do.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.58
+ },
+ "ep3-1-4-1": {
+  "text": "Hot lap in the Glasshouse! I want every camera on that car, please, everybody, including you, Morris!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 5.04
+ },
+ "ep3-2-1-1": {
+  "text": "They left me one. Look at that. That's either a mistake or that's a sense of humor.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 5.02
+ },
+ "ep3-2-1-2": {
+  "text": "Do you want me to call the police?",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 1.51
+ },
+ "ep3-2-1-3": {
+  "text": "And say what's missing? No. We're on the bridge tonight. Tell the effects people the flares were a bit small last time. The left side, after the second tower. I'd like to see it from the ground.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 12.22
+ },
+ "ep3-2-2-1": {
+  "text": "Left side. Second tower.",
+  "voice": "am_michael 0.88 1 clear",
+  "seconds": 1.94
+ },
+ "ep3-2-2-2": {
+  "text": "They read lips. Keep yours shut.",
+  "voice": "am_michael 0.88 1 clear",
+  "seconds": 2.09
+ },
+ "ep3-2-3-1": {
+  "text": "Did Halo just talk to you? What's Halo sound like?",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 2.66
+ },
+ "ep3-2-4-1": {
+  "text": "That wasn't on my... Was anybody on that? Can someone tell me if anybody was standing on that?",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 4.97
+ },
+ "ep3-3-1-1": {
+  "text": "It's forty below, my microphone has frozen to my glove, and I'd like to thank whoever designed this season.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 5.47
+ },
+ "ep3-3-2-1": {
+  "text": "Kestrel has been telling people in the canteen that races are bought. I would prefer to hear it from you.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 6.7
+ },
+ "ep3-3-3-1": {
+  "text": "These are payments to Kestrel. None of these has my name on it.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 4.27
+ },
+ "ep3-3-3-2": {
+  "text": "No.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.46
+ },
+ "ep3-3-3-3": {
+  "text": "That's sort of the thing, Onyx.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.46
+ },
+ "ep3-3-4-1": {
+  "text": "This is the bridge, in my second year. Kestrel took Adair out at the bridge. Adair was leading.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 6.38
+ },
+ "ep3-3-4-2": {
+  "text": "I sent Adair a card.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 1.97
+ },
+ "ep3-3-5-1": {
+  "text": "They didn't know. I really wanted them to know.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.06
+ },
+ "ep3-end-1-1": {
+  "text": "There's something else in the files. There's a switch in the driver's seat, so the airbag knows if somebody's in it. In turn eight it's on.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 7.82
+ },
+ "ep3-end-1-2": {
+  "text": "In turn nine it's off.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 1.2
+ },
+ "ep3-end-2-1": {
+  "text": "So it broke.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.79
+ },
+ "ep3-end-2-2": {
+  "text": "It went off two seconds before the explosion. The door opened before that. Vega, I don't think it broke.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 6.12
+ },
+ "ep3-end-4-1": {
+  "text": "How's the weather?",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 1.01
+ },
+ "ep3-end-5-1": {
+  "text": "I picked the music.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.03
+ },
+ "ep3-end-5-2": {
+  "text": "For the funeral. They rang and asked me what you liked. I picked the music, Sable!",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 4.25
+ },
+ "ep3-end-5-3": {
+  "text": "I heard it. I was up a ladder at the back.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 2.9
+ },
+ "ep3-end-5-4": {
+  "text": "It was terrible.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 1.03
+ },
+ "ep3-end-6-1": {
+  "text": "They had a camera on your face. All year. If you'd known, they'd have known.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 5.78
+ },
+ "ep3-end-7-1": {
+  "text": "Again. Play it again.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 1.66
+ },
+ "ep4-open-1-1": {
+  "text": "In turn nine it's off.",
+  "voice": "af_bella 1.04 1.05 clip",
+  "seconds": 1.2
+ },
+ "ep4-open-1-2": {
+  "text": "I sent Adair a card.",
+  "voice": "bm_george 0.94 0.95 clip",
+  "seconds": 1.97
+ },
+ "ep4-open-1-3": {
+  "text": "How's the weather?",
+  "voice": "af_nicole 1.14 0.97 clip",
+  "seconds": 1.01
+ },
+ "ep4-open-2-1": {
+  "text": "We're back underground! There are some new rules this week, which I'll read out as I get to them, because that's when I find out as well.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 6.07
+ },
+ "ep4-open-3-1": {
+  "text": "Somebody got on my radio. Last lap, turn eight. They said, \"Get out of the car.\" That was all.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 8.38
+ },
+ "ep4-open-3-2": {
+  "text": "Who did?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.62
+ },
+ "ep4-open-3-3": {
+  "text": "I don't know. It didn't sound like a joke, so I got out of the car.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 4.97
+ },
+ "ep4-open-4-1": {
+  "text": "I've spent a year up ladders, listening to four hundred people order lunch. I thought if I heard that voice again I'd know it.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 10.03
+ },
+ "ep4-open-5-1": {
+  "text": "You know the Minute. Whoever wins the final gets sixty seconds, live. That's how Longshot settles up. If the Minute doesn't go out, every bet's off and they give all the money back. So it always goes out.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 17.11
+ },
+ "ep4-open-5-2": {
+  "text": "I was going to win and then stand there and tell people it's fixed. I told one person. I told Dell, in this room, with the intercom on.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 11.66
+ },
+ "ep4-open-6-1": {
+  "text": "Dell still had a stamp. Didn't he? This is Dell's stamp.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.83
+ },
+ "ep4-open-6-2": {
+  "text": "You sent this. You picked them.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.42
+ },
+ "ep4-open-6-3": {
+  "text": "I saw them at a club night. It was pouring. They came from eleventh to second with one headlight.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 7.75
+ },
+ "ep4-open-7-1": {
+  "text": "So why's there no name on it?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.42
+ },
+ "ep4-open-7-2": {
+  "text": "You saw them race. You'd have heard it read out. Why did you leave the name off, Sable?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 4.03
+ },
+ "ep4-open-8-1": {
+  "text": "Because I didn't want to know it. In case it happened again.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 4.25
+ },
+ "ep4-open-9-1": {
+  "text": "You don't have to do that. You know that, right?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.06
+ },
+ "ep4-1-1-1": {
+  "text": "New engines for everybody. Isn't that nice? Bay 6 will have to wait for theirs, it's stuck in customs.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 6.79
+ },
+ "ep4-1-1-2": {
+  "text": "They're coming from upstairs.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 1.25
+ },
+ "ep4-1-1-3": {
+  "text": "Then it's a very slow elevator.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 2.11
+ },
+ "ep4-1-2-1": {
+  "text": "\"Due to unforeseen supply issues.\" That's it. That's the whole letter.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.65
+ },
+ "ep4-1-2-2": {
+  "text": "They've spelled Vega with two g's. I've worked here six years.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.14
+ },
+ "ep4-1-3-1": {
+  "text": "Will this fit? I took it off mine.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 2.81
+ },
+ "ep4-1-3-2": {
+  "text": "You're racing tonight.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.1
+ },
+ "ep4-1-3-3": {
+  "text": "Yeah, slowly. I've got a bad knee anyway.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 3.22
+ },
+ "ep4-2-1-1": {
+  "text": "I've been told to let you past on the first lap, and to brake in front of you on the second. I've written down who said it and when. We'll want that.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 7.78
+ },
+ "ep4-2-1-2": {
+  "text": "I'm not going to do it. But they'll be watching for whether I'm helping you, so I'm going to try and win. I was going to anyway.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 7.15
+ },
+ "ep4-2-2-1": {
+  "text": "I've printed the full record for you. You can have it if you win. You can also have it if I win. But I'd like to win.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 6.48
+ },
+ "ep4-2-3-1": {
+  "text": "Tonight! T.B.C. against Prism, and it's a real thriller, with heartbreak on lap two when...",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 4.58
+ },
+ "ep4-2-3-2": {
+  "text": "Well. Let's see what happens, shall we?",
+  "voice": "bf_emma 1.1 1.03 clear",
   "seconds": 1.7
  },
- "ep4-end-0": {
-  "text": "Four titles, and none of them real. Get to the final. Let me lose one honestly, or win one.",
-  "voice": "bm_george 0.94 0.95",
-  "seconds": 6.47
+ "ep4-3-1-1": {
+  "text": "Onyx! Sit down. Have you eaten?",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 2.16
  },
- "ep4-end-1": {
-  "text": "Are we off air? Good. They handed me a card tonight that said Sable is dead. I kept the card.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.84
+ "ep4-3-1-2": {
+  "text": "The second year. The third year. Last year. Which of them did I win?",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 4.75
  },
- "ep4-end-2": {
-  "text": "There is one seat left in the final. Offer it to Vega.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 3.57
+ "ep4-3-1-3": {
+  "text": "You were wonderful in all of them.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.97
  },
- "ep5-end-0": {
-  "text": "Go and win it. I'll be on your radio, and Sable will be under the stage.",
-  "voice": "af_heart 1.05 1",
-  "seconds": 3.83
+ "ep4-3-1-4": {
+  "text": "That is not what I asked you.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 1.9
  },
- "ep5-end-1": {
-  "text": "Vega lied to me. They all did. Put a bomb under every corner of that ring.",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 4.7
+ "ep4-3-2-1": {
+  "text": "I started here carrying cables. We were about nine weeks from closing when Longshot came in, and they wanted a champion, not a raffle. There are four hundred people out there with rent to pay because you look good on the side of a truck.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 13.92
  },
- "ep5-end-2": {
-  "text": "Next time. The last race. And, if I have anything to do with it, the truth.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.88
+ "ep4-3-2-2": {
+  "text": "You can drive. I've always said so. I just couldn't leave it to chance.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 4.46
  },
- "ep6-end-0": {
-  "text": "Last lap, and the late entry leads the champion! We have been here before!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.78
+ "ep4-3-3-1": {
+  "text": "I would have liked to.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 1.39
  },
- "ep6-end-1": {
-  "text": "Push the button. Push it! Why is nothing happening?",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 3.16
+ "ep4-3-4-1": {
+  "text": "I told my crew there would be no team orders tonight. Then I had to explain to them that there had been team orders.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 7.73
  },
- "ep6-end-2": {
-  "text": "I switched it off an hour ago. I do like to be early.",
-  "voice": "af_bella 1.06 1.03",
-  "seconds": 2.92
+ "ep4-3-4-2": {
+  "text": "One of them laughed. He thought I was joking. He thought I'd always known.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 4.56
  },
- "ep6-end-3": {
-  "text": "The late entry wins! There is a new champion!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 2.34
+ "ep4-end-1-1": {
+  "text": "I looked you up. There's nothing there. You came second once, in the rain.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 4.51
  },
- "ep6-end-4": {
-  "text": "Champion, you have sixty seconds. Nobody can cut you off. I have locked the door myself.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 4.53
+ "ep4-end-1-2": {
+  "text": "I'd like to find out if I'm any good. I can't do it with the others, they've all been told to lose to me at some point. You're the only one nobody's asked.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 9.43
  },
- "ep6-end-5": {
-  "text": "My name is Sable. One year ago, Vane blew up my car to fix a race. Here is the proof.",
-  "voice": "af_nicole 1.12 0.97",
-  "seconds": 8.22
+ "ep4-end-2-1": {
+  "text": "I want to show you something. I've never shown anyone. You can tell me I'm being stupid.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 5.04
  },
- "ep6-end-6": {
-  "text": "Cut the feed. Juno, cut the feed!",
-  "voice": "bm_lewis 0.98 0.97",
-  "seconds": 2.46
+ "ep4-end-3-1": {
+  "text": "That's what I read out, the night Sable died. Look in the corner. That's when it was printed.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 5.28
  },
- "ep6-end-7": {
+ "ep4-end-3-2": {
+  "text": "Six minutes past nine.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.3
+ },
+ "ep4-end-3-3": {
+  "text": "The car went up at eleven minutes past.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 2.26
+ },
+ "ep4-end-4-1": {
+  "text": "I told myself the clock on the printer was wrong. I've been telling myself that for a year. This morning I went down and looked at it.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 7.58
+ },
+ "ep4-end-4-2": {
+  "text": "The clock's fine.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 1.18
+ },
+ "ep4-end-5-1": {
+  "text": "You had that in your hand before it happened. Did you tell anyone? Did you do anything?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 4.2
+ },
+ "ep4-end-5-2": {
   "text": "No.",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 0.81
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 0.65
  },
- "ep6-end-8": {
-  "text": "That was my first real race in four years. I lost, and I loved it. See you next season.",
-  "voice": "bm_george 0.94 0.95",
-  "seconds": 6.28
+ "ep4-end-5-3": {
+  "text": "No. I just read it out.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 1.78
  },
- "ep6-end-9": {
-  "text": "From everybody at Overdrive Live, under new management, goodnight!",
-  "voice": "bf_emma 1.08 1",
-  "seconds": 3.52
+ "ep4-end-6-1": {
+  "text": "Six years here, and Vega's never won a thing. I don't think anybody's ever even asked them what they want. Let's have them up.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 7.73
+ },
+ "ep5-open-1-1": {
+  "text": "Because I didn't want to know it.",
+  "voice": "af_nicole 1.14 0.97 clip",
+  "seconds": 1.78
+ },
+ "ep5-open-1-2": {
+  "text": "The clock's fine.",
+  "voice": "bf_emma 1.1 1.03 clip",
+  "seconds": 0.98
+ },
+ "ep5-open-1-3": {
+  "text": "I would have liked to.",
+  "voice": "bm_george 0.94 0.95 clip",
+  "seconds": 1.39
+ },
+ "ep5-open-2-1": {
+  "text": "So, they've changed the final. It used to be a full grid and now it's two cars. Onyx is in one. The other goes to somebody from Bay 6, and Bay 6 has two people in it. I didn't come up with this.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 10.37
+ },
+ "ep5-open-3-1": {
+  "text": "It was never the battery. We both know that, and I'm so sorry. I can have the inquiry reopened. I could have it in writing by Friday. Your name, and Dell's license, and all of it.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 11.98
+ },
+ "ep5-open-3-2": {
+  "text": "What would I have to do?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.15
+ },
+ "ep5-open-3-3": {
+  "text": "Win a race. You'd enjoy that. And tell me who's been using Sable's radio.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 4.97
+ },
+ "ep5-open-4-1": {
+  "text": "Sable's dead.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.84
+ },
+ "ep5-open-4-2": {
+  "text": "I know, love. That's what makes it so unkind.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 3.22
+ },
+ "ep5-open-4-3": {
+  "text": "Somebody out there knows what you've been through, and they let you go on thinking you did it. For a year. I'd never have done that to you. I came and told you it wasn't your fault.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 10.25
+ },
+ "ep5-open-5-1": {
+  "text": "Can I think about it?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.1
+ },
+ "ep5-open-5-2": {
+  "text": "Of course you can. Take the cookies.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 2.38
+ },
+ "ep5-1-1-1": {
+  "text": "You've heard the story about me qualifying with a wheel coming off. Everybody tells it. It's a very funny story.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 8.76
+ },
+ "ep5-1-1-2": {
+  "text": "I cried the whole way round. I could see it going, in the mirror. I just didn't know how to stop.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 7.51
+ },
+ "ep5-1-2-1": {
+  "text": "Where've you been?",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 0.91
+ },
+ "ep5-1-2-2": {
+  "text": "Getting parts.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.86
+ },
+ "ep5-1-2-3": {
+  "text": "Where are the parts?",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 1.18
+ },
+ "ep5-1-3-1": {
+  "text": "They didn't have them. Good luck out there, T. You'll be fine. You're always fine.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.86
+ },
+ "ep5-2-1-1": {
+  "text": "That's not flares. That's quarry stuff. That'd take the road up, and everybody on it. We dug all night, and we got six.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 7.08
+ },
+ "ep5-2-1-2": {
+  "text": "Seven.",
+  "voice": "am_michael 0.88 1 clear",
+  "seconds": 0.74
+ },
+ "ep5-2-1-3": {
+  "text": "It's six, I counted them. They're on the sled.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 3.5
+ },
+ "ep5-2-2-1": {
+  "text": "Seven.",
+  "voice": "am_michael 0.88 1 clear",
+  "seconds": 0.74
+ },
+ "ep5-2-4-1": {
+  "text": "All right. Seven.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 1.9
+ },
+ "ep5-3-1-1": {
+  "text": "Vane asked me up there. I didn't tell you. I said parts.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.95
+ },
+ "ep5-3-1-2": {
+  "text": "They said they'd fix the report, and Dell could come back. And I could have your place tonight, if I told them who's on the radio. And I said yes.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 7.58
+ },
+ "ep5-3-2-1": {
+  "text": "It's a trick. I told Sable already, it's a trick. I gave them the name of some guy who quit in June. They'll be looking for him for a week.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 7.1
+ },
+ "ep5-3-3-1": {
+  "text": "But it's a long drive back. And for about an hour it wasn't a trick yet. I hadn't decided. I just thought you should know there was an hour.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 7.13
+ },
+ "ep5-3-4-1": {
+  "text": "I'm not going to lift, though. I've never been in a final. If I beat you I'm taking it, and I'm going to feel amazing. Okay?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 6.65
+ },
+ "ep5-3-4-2": {
+  "text": "Your left front was low. I put some air in it.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.33
+ },
+ "ep5-3-5-1": {
+  "text": "I've been doing this nine years and I don't want either of them to lose. Is that allowed? Three laps!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 4.97
+ },
+ "ep5-end-1-1": {
+  "text": "I'm okay. I'm actually okay. I thought I'd be more upset.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.22
+ },
+ "ep5-end-1-2": {
+  "text": "I'm on your radio for the final. That's my job. I'm not doing anything else that day.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 4.54
+ },
+ "ep5-end-2-1": {
+  "text": "The man Vega gave us left in June.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 1.85
+ },
+ "ep5-end-2-2": {
+  "text": "Yes. I thought he might have.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.63
+ },
+ "ep5-end-2-3": {
+  "text": "Longshot sent over the book on the final. When it was two hundred to one, people put a dollar on for a joke. It was two million people.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 7.34
+ },
+ "ep5-end-3-1": {
+  "text": "That's four hundred million. That's Longshot gone, and then that's us. That's the caterers. That's everybody.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 6.7
+ },
+ "ep5-end-3-2": {
+  "text": "Same as last year, then. One for the car. And do the track as well, so it looks like the track.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 6.05
+ },
+ "ep5-end-4-1": {
+  "text": "I don't want to do it again.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 1.3
+ },
+ "ep5-end-4-2": {
+  "text": "Nobody wanted to do it the first time.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 2.33
+ },
+ "ep5-end-5-1": {
+  "text": "Next time, it's the final!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.42
+ },
+ "ep5-end-5-2": {
+  "text": "That's all it says. There's usually more.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.78
+ },
+ "ep6-open-1-1": {
+  "text": "It went up at nine.",
+  "voice": "bm_fable 0.98 0.88 clip",
+  "seconds": 1.78
+ },
+ "ep6-open-1-2": {
+  "text": "There was an hour.",
+  "voice": "af_heart 1.12 1 clip",
+  "seconds": 0.89
+ },
+ "ep6-open-1-3": {
+  "text": "I don't want to do it again.",
+  "voice": "am_puck 1 1.04 clip",
+  "seconds": 1.3
+ },
+ "ep6-open-2-1": {
+  "text": "It's the final! We've run out of places on the ground! If you drop anything today, you will not be getting it back!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 5.23
+ },
+ "ep6-open-3-1": {
+  "text": "This is the stage. This is the control room. Kestrel gets me from here to here. You're the mustard.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 8.33
+ },
+ "ep6-open-3-2": {
+  "text": "Why am I the mustard?",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 1.82
+ },
+ "ep6-open-3-3": {
+  "text": "Because you're going to stand in front of a door, and nobody's going to get past you.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 5.16
+ },
+ "ep6-open-3-4": {
+  "text": "That doesn't sound like mustard.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 2.33
+ },
+ "ep6-open-4-1": {
+  "text": "You were not in the box.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 1.68
+ },
+ "ep6-open-4-2": {
+  "text": "No.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 0.55
+ },
+ "ep6-open-4-3": {
+  "text": "No. I said at the time it was light.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 2.64
+ },
+ "ep6-open-5-1": {
+  "text": "What am I?",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 1.06
+ },
+ "ep6-open-5-2": {
+  "text": "We're out of... you can be the pepper.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.63
+ },
+ "ep6-open-5-3": {
+  "text": "Fine.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 0.84
+ },
+ "ep6-open-6-1": {
+  "text": "They've had thirty charges delivered. We need to find thirty. I'd like us all to remember about the seven.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 5.93
+ },
+ "ep6-1-1-1": {
+  "text": "Everybody has two arches. Look at them on the way past and tell me what you see. If somebody could be slow in front of me at the fourth arch, I'd appreciate it.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 9
+ },
+ "ep6-1-1-2": {
+  "text": "I can be slow.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 1.54
+ },
+ "ep6-1-2-1": {
+  "text": "They're away! And they're all looking at the walls. Is there something on the walls?",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 3.65
+ },
+ "ep6-2-1-1": {
+  "text": "Before the title race, the producer's asked for one more knockout. Back in Neon City, where we lost Sable. The card says it'll be \"poignant.\"",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 7.03
+ },
+ "ep6-2-1-2": {
+  "text": "I don't think I like that.",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 1.42
+ },
+ "ep6-2-2-1": {
+  "text": "It's smaller than I remember. Who's leaving flowers? I'm not even dead.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 5.64
+ },
+ "ep6-2-2-2": {
+  "text": "They're not for you. They're from Grace Oduya, for the medics.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 2.98
+ },
+ "ep6-2-3-1": {
+  "text": "She was the marshal here. She had the flag. It broke both her legs. Halo dragged her out. Did nobody tell you?",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 6.12
+ },
+ "ep6-2-3-2": {
+  "text": "No.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 0.55
+ },
+ "ep6-2-4-1": {
+  "text": "I got out and I left it running. I never thought about who was standing here.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 5.57
+ },
+ "ep6-2-5-1": {
+  "text": "I'm in.",
+  "voice": "am_michael 0.88 1 radio",
+  "seconds": 0.77
+ },
+ "ep6-2-5-2": {
+  "text": "In where?",
+  "voice": "bm_fable 0.98 0.88 radio",
+  "seconds": 1.01
+ },
+ "ep6-2-5-3": {
+  "text": "Ceiling.",
+  "voice": "am_michael 0.88 1 radio",
+  "seconds": 0.82
+ },
+ "ep6-2-5-4": {
+  "text": "So who's in Halo's car?",
+  "voice": "bm_fable 0.98 0.88 radio",
+  "seconds": 2.3
+ },
+ "ep6-2-5-5": {
+  "text": "Brandt. In the spare helmet. Nobody's noticed.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 2.57
+ },
+ "ep6-3-1-1": {
+  "text": "Found it.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 0.94
+ },
+ "ep6-3-1-2": {
+  "text": "It's behind the seat. Same place as last time, I should think.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 4.27
+ },
+ "ep6-3-2-1": {
+  "text": "So take it out.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.91
+ },
+ "ep6-3-2-2": {
+  "text": "It's wired to the seat bolts. If I pull it, it goes. They learned from last year.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 5.16
+ },
+ "ep6-3-2-3": {
+  "text": "Then nobody's driving that car.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.68
+ },
+ "ep6-3-2-4": {
+  "text": "If nobody drives it, there's no Minute.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 3.02
+ },
+ "ep6-3-2-5": {
+  "text": "I know there's no Minute!",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 1.22
+ },
+ "ep6-3-3-1": {
+  "text": "I can stop it. It's one cable. But they'll see it drop out, so I can't pull it early. I have to wait till somebody reaches for the button.",
+  "voice": "am_michael 0.88 1 radio",
+  "seconds": 9.17
+ },
+ "ep6-3-3-2": {
+  "text": "I was first to Sable's car. I looked in, and there was no one in it, and I got scared, and I didn't tell anybody. Vega, I should have told you. I saw you every day.",
+  "voice": "am_michael 0.88 1 radio",
+  "seconds": 11.42
+ },
+ "ep6-3-3-3": {
+  "text": "I'll get the cable. I won't miss it.",
+  "voice": "am_michael 0.88 1 radio",
+  "seconds": 2.35
+ },
+ "ep6-3-4-1": {
+  "text": "You can go home. I mean it. There's a shuttle at six, and I'll walk you to it, and nobody here will ever say a word.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 5.93
+ },
+ "ep6-3-5-1": {
+  "text": "Okay.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.58
+ },
+ "ep6-3-5-2": {
+  "text": "Okay. Your left front's fine. I checked it four times.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 3.14
+ },
+ "ep6-3-6-1": {
+  "text": "They've told me what's behind your seat. I'm going to stay as close to you as I can, for the whole race. They'd have to be willing to lose both of us.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 9
+ },
+ "ep6-3-6-2": {
+  "text": "I'm still going to try and beat you. I want to be clear about that.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 4.34
+ },
+ "ep6-3-7-1": {
+  "text": "I had a card for this. For the title. On the left, Onyx! And on the right, I've asked, everybody's asked, we still don't know. T.B.C.!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 6.91
+ },
+ "ep6-end-1-1": {
+  "text": "Last lap! T.B.C. leads Onyx, by less than half a...",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 2.83
+ },
+ "ep6-end-2-1": {
+  "text": "How far back is Onyx?",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.7
+ },
+ "ep6-end-2-2": {
+  "text": "Onyx isn't back. They're level.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 1.61
+ },
+ "ep6-end-2-3": {
+  "text": "They'll drop off.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.03
+ },
+ "ep6-end-2-4": {
+  "text": "I don't think they're going to.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 1.42
+ },
+ "ep6-end-3-1": {
+  "text": "Do it anyway.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.01
+ },
+ "ep6-end-5-1": {
+  "text": "That's nine. That's nine! You're past nine! Go, go, go!",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 3.17
+ },
+ "ep6-end-6-1": {
+  "text": "It's T.B.C.! It's... they've done it! I don't know who they are! They've done it!",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 3.5
+ },
+ "ep6-end-7-1": {
+  "text": "Champion, you've got sixty seconds, and they're all... what are you doing? Who's that for?",
+  "voice": "bf_emma 1.1 1.03 clear",
+  "seconds": 3.98
+ },
+ "ep6-end-9-1": {
+  "text": "Oh. There you are.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.27
+ },
+ "ep6-end-10-1": {
+  "text": "Hi. I'm Sable. I'm not dead. Sorry.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 2.66
+ },
+ "ep6-end-10-2": {
+  "text": "The producer of this show is called Vane. Last year I was going to win, so Vane had my car blown up. There was a marshal standing there. Her name's Grace Oduya, and it broke both her legs, and nobody ever read her name out. So that's her name.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 21.14
+ },
+ "ep6-end-11-1": {
+  "text": "I got paid to crash people. It's all in here. I'm not proud of it.",
+  "voice": "bm_fable 0.98 0.88 clear",
+  "seconds": 4.46
+ },
+ "ep6-end-11-2": {
+  "text": "This is the command that was sent to the car. Eleven minutes and four seconds past nine. I've brought copies.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 6.31
+ },
+ "ep6-end-12-1": {
+  "text": "If we cut the Minute, Longshot has to give back every bet.",
+  "voice": "am_puck 1 1.04 clear",
+  "seconds": 2.95
+ },
+ "ep6-end-12-2": {
+  "text": "Then they'll give it back. Juno? Juno, love, it's the red switch, by your left hand. Turn it off for me.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 6.67
+ },
+ "ep6-end-13-1": {
+  "text": "No.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 0.65
+ },
+ "ep6-end-14-1": {
+  "text": "I read this out last year. It says Sable's dead. It was printed five minutes before it happened. I knew that night, and I read it out anyway.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 8.71
+ },
+ "ep6-end-15-1": {
+  "text": "Say something else.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 1.2
+ },
+ "ep6-end-15-2": {
+  "text": "What?",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 0.62
+ },
+ "ep6-end-15-3": {
+  "text": "Turn eight. \"Get out of the car.\" Say that.",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 3.02
+ },
+ "ep6-end-16-1": {
+  "text": "They'd handed me the card. I had about ten seconds. I didn't know if I'd got the right channel.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 5.54
+ },
+ "ep6-end-16-2": {
+  "text": "I thought you hadn't heard me.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 1.61
+ },
+ "ep6-end-17-1": {
+  "text": "Stay on Juno's face. Go in a bit. Slower than that.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 3.65
+ },
+ "ep6-end-17-2": {
+  "text": "There. That's lovely.",
+  "voice": "bm_lewis 0.96 0.98 clear",
+  "seconds": 1.34
+ },
+ "ep6-end-18-1": {
+  "text": "This is your first year. Longshot weren't involved yet. I've been through it four times, and nobody touched it.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 6.1
+ },
+ "ep6-end-18-2": {
+  "text": "I don't know what you're telling me.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 2.16
+ },
+ "ep6-end-18-3": {
+  "text": "You won it.",
+  "voice": "af_bella 1.04 1.05 clear",
+  "seconds": 0.65
+ },
+ "ep6-end-19-1": {
+  "text": "Next year I'm going to be horrible to you.",
+  "voice": "bm_george 0.94 0.95 clear",
+  "seconds": 3
+ },
+ "ep6-end-20-1": {
+  "text": "I haven't got a card for this bit. Um. That's the show. I don't know if there'll be another one. What do I put on the trophy?",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 7.2
+ },
+ "ep6-end-20-2": {
+  "text": "Goodnight. Go to bed.",
+  "voice": "bf_emma 0.9 0.87 clear",
+  "seconds": 1.49
+ },
+ "ep6-end-21-1": {
+  "text": "So where do I put my stuff?",
+  "voice": "af_nicole 1.14 0.97 clear",
+  "seconds": 1.87
+ },
+ "ep6-end-21-2": {
+  "text": "Floor.",
+  "voice": "af_heart 1.12 1 clear",
+  "seconds": 0.53
+ },
+ "ep6-end-22-1": {
+  "text": "Hi, it's Longshot. So, we lost an awful lot of money last night. We've also never had so many people sign up in one day.",
+  "voice": "af_sky 1.08 1 radio",
+  "seconds": 6.94
+ },
+ "ep6-end-22-2": {
+  "text": "Who do we talk to about next year?",
+  "voice": "af_sky 1.08 1 radio",
+  "seconds": 1.66
+ },
+ "radio-1-1-1": {
+  "text": "Breathe. You're holding your breath. I can hear you not breathing.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 2.76
+ },
+ "radio-1-1-2": {
+  "text": "This is nine. Just, um. It's a normal corner. Go through it.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 3.41
+ },
+ "radio-1-2-1": {
+  "text": "You hit the bump. How was it?",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 1.46
+ },
+ "radio-1-3-1": {
+  "text": "Somebody just asked me on the radio what T.B.C. stands for. I said \"The Big Car.\" I panicked.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 5.69
+ },
+ "radio-2-1-1": {
+  "text": "You're braking early for the left. I'm only saying.",
+  "voice": "bm_fable 0.98 0.88 radio",
+  "seconds": 3.43
+ },
+ "radio-2-2-1": {
+  "text": "Ten seconds. You're fine. You're not fine, go!",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 2.35
+ },
+ "radio-2-3-1": {
+  "text": "That's more like it. Come on.",
+  "voice": "bm_fable 0.98 0.88 radio",
+  "seconds": 2.3
+ },
+ "radio-3-1-1": {
+  "text": "Morris is out. Morris is standing on a chair. Keep going.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 3.24
+ },
+ "radio-3-2-1": {
+  "text": "Second tower. Right side, right side, right side. Okay. Okay, good.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 3.98
+ },
+ "radio-3-3-1": {
+  "text": "Onyx is going way too deep into these corners. That's not like them. Give them some room.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 4.85
+ },
+ "radio-4-1-1": {
+  "text": "That's my intake going past me. Go on, go on.",
+  "voice": "bm_fable 0.98 0.88 radio",
+  "seconds": 3.72
+ },
+ "radio-4-2-1": {
+  "text": "This is where Prism's meant to brake. They're not braking. They're really, really not braking.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 4.61
+ },
+ "radio-4-3-1": {
+  "text": "Nobody's letting Onyx through. Did you see that? They had to actually pass someone!",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 4.27
+ },
+ "radio-5-1-1": {
+  "text": "That's a good first half. That's really... yeah. Keep going.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 3.07
+ },
+ "radio-5-2-1": {
+  "text": "If I'm last, I'm last. Don't you dare slow down for me.",
+  "voice": "bm_fable 0.98 0.88 radio",
+  "seconds": 4.01
+ },
+ "radio-5-3-1": {
+  "text": "Vega always goes wide at three. Six years, I've been telling them.",
+  "voice": "af_nicole 1.14 0.97 radio",
+  "seconds": 5.35
+ },
+ "radio-5-3-2": {
+  "text": "I can hear you!",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 0.86
+ },
+ "radio-6-1-1": {
+  "text": "That's eleven. Fourteen. Kestrel, that's a light fitting.",
+  "voice": "af_bella 1.04 1.05 radio",
+  "seconds": 3.17
+ },
+ "radio-6-2-1": {
+  "text": "Nine's coming up. You know what? It's a normal corner. Go through it.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 3.5
+ },
+ "radio-6-3-1": {
+  "text": "Onyx is right there. That's good. I hate it, but it's good.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 2.98
+ },
+ "radio-6-3-2": {
+  "text": "I'm going to stop talking for a bit. I'm still here. I'm just going to stop talking.",
+  "voice": "af_heart 1.12 1 radio",
+  "seconds": 4.22
+ },
+ "radio-6-3-3": {
+  "text": "It's dry. Go.",
+  "voice": "af_nicole 1.14 0.97 radio",
+  "seconds": 1.1
  }
 }
