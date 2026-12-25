@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the address it prints. For the production version:
+Open the address it prints. Refresh the page yourself after changing code: live reload is off so that it cannot interrupt a race. For the production version:
 
 ```
 npm run build

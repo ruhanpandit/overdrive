@@ -83,3 +83,9 @@ Asked for by the player: "a story mode type thing similar to split/second". Buil
 - `tests/e2e/story.spec.ts`: played with keyboard and with a mocked controller, unlocks, the final, reload, and four small window sizes. Screenshots looked at.
 - Also fixed: a mouse resting on the page could take focus from the keyboard when a new screen appeared under it.
 - **Not verified:** whether the season's difficulty curve feels right to a person.
+
+## Races reloading by themselves (fixed)
+Reported by the player: "sometimes in the middle of the race the game just reloads itself back to the main screen". Two causes, both reproduced before fixing; which one the player hit is not known.
+- When the browser dropped the 3D context, the only button was "Reload", and drift (Space, or A on a pad) pressed it. The game now pauses, rebuilds the scene and offers the same race. If the graphics never return, Reload appears after 6 s and ignores presses for its first second.
+- The Vite dev server reloads the page when a source file is saved or the server restarts. Live reload is now off.
+- `content.spec.ts` loses the context mid-race, in the menu and on car select while drift and Enter are being tapped.

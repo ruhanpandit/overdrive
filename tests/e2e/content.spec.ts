@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { advance, driveLaps, giveTrack, info, onScreen, open, shot, state, watch } from './helpers';
 import { CARS } from '../../src/data/cars';
 import { TRACKS } from '../../src/data/tracks';
@@ -104,10 +104,63 @@ test('ten track changes leak no GPU memory or audio sources', async ({ page }) =
   expect(problems).toEqual([]);
 });
 
-test('a lost graphics context offers a reload instead of a frozen screen', async ({ page }) => {
+const lose = (page: Page, back: number | null) => page.evaluate((ms) => {
+  const g = document.querySelector('canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!;
+  g.loseContext();
+  if (ms !== null) setTimeout(() => g.restoreContext(), ms);
+}, back);
+
+test('losing the graphics mid-race keeps the race, whatever is pressed', async ({ page }) => {
+  const problems = watch(page, [/THREE.WebGLRenderer: Context (Lost|Restored)/]);
+  let loads = 0;
+  await open(page, 'autostart=1&bot=1&track=desert-run');
+  page.on('load', () => loads++);
+  await advance(page, 12);
+  const before = (await state(page)).race!;
+  await lose(page, 700);
+  for (let i = 0; i < 6; i++) { await page.keyboard.press(i % 2 ? 'Enter' : 'Space'); await page.waitForTimeout(60); }
+  await onScreen(page, 'pause');
+  expect(loads).toBe(0);
+  const after = (await state(page)).race!;
+  expect([after.time, after.cars[0]!.progress]).toEqual([before.time, before.cars[0]!.progress]);
+  await page.locator('[data-nav=resume]').click();
+  await advance(page, 3);
+  expect((await state(page)).race!.time).toBeCloseTo(before.time + 3, 1);
+  await shot(page, 'graphics-restored');
+  // Again from a menu: back to the same screen.
+  await page.keyboard.press('Escape');
+  await onScreen(page, 'pause');
+  await page.locator('[data-nav=quit]').click();
+  await onScreen(page, 'start');
+  await lose(page, 300);
+  await page.waitForTimeout(500);
+  await onScreen(page, 'start');
+  await page.locator('[data-nav=play]').click();
+  await page.locator('[data-nav=neon-city]').click();
+  await onScreen(page, 'cars');
+  await lose(page, 300);
+  await page.waitForTimeout(500);
+  await onScreen(page, 'cars');
+  // This test owns the clock, so ask for the frame.
+  await page.evaluate(() => { window.__overdrive.advance(0.1); window.__overdrive.renderOnce(); });
+  await shot(page, 'graphics-restored-cars');
+  expect(loads).toBe(0);
+  expect(problems).toEqual([]);
+});
+
+test('graphics that never come back offer a reload that a stray tap cannot press', async ({ page }) => {
   await open(page, 'autostart=1');
-  await page.evaluate(() => document.querySelector('canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
-  await onScreen(page, 'message');
+  let loads = 0;
+  page.on('load', () => loads++);
+  await lose(page, null);
+  // Tap drift in the very frame the button appears.
+  await page.evaluate(async () => {
+    while (window.__overdrive.getState().screen !== 'message') await new Promise((r) => requestAnimationFrame(r));
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }));
+    window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space' }));
+  });
+  await page.waitForTimeout(1200);
+  expect(loads).toBe(0);
   await page.keyboard.press('Enter');
-  await page.waitForFunction(() => window.__overdrive?.getState().stage === 'menu' || window.__overdrive?.getState().stage === 'race');
+  await expect.poll(() => loads).toBe(1);
 });

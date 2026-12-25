@@ -19,11 +19,18 @@ export function loadingScreen(): { el: HTMLElement; set: (f: number) => void } {
   };
 }
 
+/** The button ignores the first second, so a key the player was already tapping cannot press it. */
 export function messageScreen(title: string, text: string, action: string, run: () => void): Screen {
+  const shown = performance.now(), guarded = () => { if (performance.now() - shown > 1000) run(); };
   return {
     name: 'message', hints: { confirm: action },
-    el: h('div', {}, h('div', { class: 'panel dialog' }, h('h1', {}, title), h('p', {}, text), h('nav', { class: 'list' }, button('ok', action, run)))),
+    el: h('div', {}, h('div', { class: 'panel dialog' }, h('h1', {}, title), h('p', {}, text), h('nav', { class: 'list' }, button('ok', action, guarded)))),
   };
+}
+
+/** Shown while the browser gives the graphics back. There is nothing to press by mistake. */
+export function restoringScreen(): Screen {
+  return { name: 'restoring', hints: {}, el: h('div', {}, h('div', { class: 'panel dialog', role: 'status' }, h('h1', {}, 'One moment'), h('p', {}, 'The browser dropped the 3D view. Bringing it back.'))) };
 }
 
 export function startScreen(g: GameApi): Screen {

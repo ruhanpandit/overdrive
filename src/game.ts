@@ -16,9 +16,9 @@ import { idleInput, type CarInput } from './sim/car';
 import { Race, RIVAL_NAMES, type RaceMode } from './sim/race';
 import { formatTime, ordinal } from './ui/dom';
 import { Hud } from './ui/hud';
-import { Router } from './ui/router';
+import { Router, type Screen } from './ui/router';
 import type { GameApi } from './ui/screens/api';
-import { carScreen, loadingScreen, messageScreen, pauseScreen, resultsScreen, startScreen, trackScreen } from './ui/screens/menus';
+import { carScreen, loadingScreen, messageScreen, pauseScreen, restoringScreen, resultsScreen, startScreen, trackScreen } from './ui/screens/menus';
 import { briefingScreen, seasonScreen, storyResultScreen, type StoryOutcome } from './ui/screens/story';
 import { remapScreen } from './ui/screens/settings';
 
@@ -98,10 +98,8 @@ export class Game implements GameApi {
     } catch {
       return this.fatal('Graphics could not start', 'Close other tabs that use 3D graphics, then reload.');
     }
-    this.renderer.onContextLost = () => {
-      this.pause(null);
-      this.fatal('Graphics were interrupted', 'The browser dropped the 3D view. Your best laps are saved.');
-    };
+    this.renderer.onContextLost = () => this.graphicsLost();
+    this.renderer.onContextRestored = () => this.graphicsBack();
     this.applyQuality();
     this.audio.setVolumes(this.store.data.settings);
     // Real progress: a share for each thing that is actually being fetched or built.
@@ -135,6 +133,49 @@ export class Game implements GameApi {
   private fatal(title: string, text: string): void {
     this.hud.hide();
     this.router.show(messageScreen(title, text, 'Reload', () => location.reload()));
+  }
+
+  /** What was on screen when the graphics went, and the timer for giving up on them. */
+  private lost: { screen: Screen | null; track: TrackId; timer: number } | null = null;
+
+  private graphicsLost(): void {
+    if (this.lost) return;
+    // A race waits, paused. The results countdown carries on afterwards.
+    if (this.stage === 'race') this.paused = true;
+    if (this.race) this.audio.updateRace(this.race, SIM_DT, false, 0);
+    this.input.mute();
+    this.lost = {
+      screen: this.router.current, track: this.world?.def.id ?? 'neon-city',
+      timer: window.setTimeout(() => this.fatal('Graphics were interrupted', 'The browser did not bring the 3D view back. Your best laps and story progress are saved.'), 6000),
+    };
+    this.hud.hide();
+    this.router.show(restoringScreen(), false);
+    // Let go of everything now: these objects mean nothing to the context that comes back.
+    this.world?.dispose();
+    this.world = null;
+    this.showroom?.dispose();
+    this.showroom = null;
+    // The graphics chip was struggling, so Auto asks less of it from here on.
+    if (this.store.data.settings.quality === 'auto' && this.renderer.level !== 'low') {
+      this.renderer.setQuality(this.renderer.level === 'high' ? 'medium' : 'low');
+      this.autoLocked = true;
+    }
+  }
+
+  /** Builds everything on the GPU again and returns to the same place, race included. */
+  private graphicsBack(): void {
+    if (!this.lost) return;
+    const { screen, track, timer } = this.lost;
+    this.lost = null;
+    clearTimeout(timer);
+    this.useWorld(track);
+    if (this.race) this.world!.setRace(this.race, this.ghost?.ghost.car ?? null);
+    if (this.stage === 'showroom') {
+      this.showroom = new Showroom(this.models, this.renderer);
+      this.router.show(carScreen(this));
+    } else if (screen) this.router.show(screen);
+    else this.router.show(pauseScreen(this, 'The graphics were interrupted. Your race is still here.'), false);
+    this.lastFrame = 0;
   }
 
   // Navigation
@@ -343,6 +384,7 @@ export class Game implements GameApi {
   private tick(dt: number): void {
     const input = this.input.poll(dt);
     this.handleInput();
+    if (this.lost) return;
     if (this.stage === 'race' && this.race) this.runRace(dt, this.forced ?? input);
     else if (this.stage === 'showroom') this.showroom!.update(dt);
     else this.world?.cruise(dt);
@@ -492,6 +534,7 @@ export class Game implements GameApi {
   }
 
   private draw(): void {
+    if (this.lost) return;
     if (this.stage === 'showroom') {
       const s = this.showroom!;
       s.camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);

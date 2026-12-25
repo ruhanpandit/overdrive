@@ -22,6 +22,8 @@ export class Renderer {
   level: QualityLevel = 'medium';
   height = 1;
   onContextLost: () => void = () => {};
+  /** Runs after three.js has reset itself. Everything on the GPU must be built again. */
+  onContextRestored: () => void = () => {};
 
   constructor(canvas: HTMLCanvasElement) {
     this.gl = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
@@ -31,6 +33,7 @@ export class Renderer {
     this.gl.shadowMap.type = PCFShadowMap;
     this.gl.info.autoReset = false;
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.onContextLost(); });
+    canvas.addEventListener('webglcontextrestored', () => this.onContextRestored());
 
     this.composer = new EffectComposer(this.gl, new WebGLRenderTarget(1, 1, { type: HalfFloatType }));
     this.scenePass = new RenderPass(undefined as unknown as Scene, undefined as unknown as Camera);

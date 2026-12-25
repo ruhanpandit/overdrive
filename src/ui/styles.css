@@ -83,7 +83,7 @@ header p { color: var(--dim); margin-top: 0.3rem; font-size: 1.05rem; }
 .tabs .item { font-size: 1.3rem; padding: 0.7rem 1.2rem; }
 
 /* Dialogs */
-.screen-pause, .screen-settings, .screen-controls, .screen-remap, .screen-message, .screen-results { display: grid; place-items: center; background: rgb(7 6 13 / 0.6); }
+.screen-pause, .screen-settings, .screen-controls, .screen-remap, .screen-message, .screen-restoring, .screen-results { display: grid; place-items: center; background: rgb(7 6 13 / 0.6); }
 .dialog { width: 25rem; } .dialog h1, .wide h1 { margin-bottom: 1.1rem; } .dialog p { margin-bottom: 1.1rem; }
 .wide { width: min(44rem, 100%); max-height: calc(100vh - 7rem); overflow: auto; }
 table { width: 100%; border-collapse: collapse; }
