@@ -1,4 +1,4 @@
-import { AI, CAR, cornerGrip, type CarParams, type Difficulty } from '../data/tuning';
+import { AI, atStrength, CAR, type CarParams, type Difficulty } from '../data/tuning';
 import type { Rng } from './rng';
 import type { CarInput, CarState } from './car';
 import type { Track } from './track';
@@ -13,6 +13,44 @@ export function speedProfile(track: Track, lat = 22, brake = 20, top = 78): Floa
   for (let pass = 0; pass < 2; pass++) {
     for (let i = n - 1; i >= 0; i--) v[i] = Math.min(v[i]!, Math.sqrt(v[(i + 1) % n]! ** 2 + 2 * brake * ds));
   }
+  return v;
+}
+
+const lines = new WeakMap<Track, Float64Array>();
+
+/** The flattest path through every bend, as a sideways offset from the centreline at each sample. Worked out once per track. */
+export function racingLine(track: Track): Float64Array {
+  const known = lines.get(track);
+  if (known) return known;
+  const { n, samples: s } = track, o = new Float64Array(n);
+  // Bend energy, from long waves to short ones. Each point moves to where the cubic through its neighbours wants it.
+  for (let h = 32; h >= 1; h >>= 1) for (let pass = 0; pass < 160; pass++) for (let i = 0; i < n; i++) {
+    const m = s[i]!;
+    let x = 0, z = 0;
+    for (let q = -2; q <= 2; q++) {
+      if (!q) continue;
+      const j = (i + q * h + n * 2) % n, p = s[j]!, w = Math.abs(q) === 1 ? 4 / 6 : -1 / 6;
+      x += (p.x - p.tz * o[j]!) * w;
+      z += (p.z + p.tx * o[j]!) * w;
+    }
+    const room = m.w / 2 - AI.lineMargin;
+    o[i] = clamp((x - m.x) * -m.tz + (z - m.z) * m.tx, -room, room);
+  }
+  lines.set(track, o);
+  return o;
+}
+
+/** speedProfile for a path that runs beside the centreline. */
+export function pathProfile(track: Track, path: Float64Array, lat: number, brake: number, top: number): Float64Array {
+  const { n, samples: s } = track, v = new Float64Array(n), step = new Float64Array(n);
+  const x = (i: number) => s[i % n]!.x - s[i % n]!.tz * path[i % n]!, z = (i: number) => s[i % n]!.z + s[i % n]!.tx * path[i % n]!;
+  for (let i = 0; i < n; i++) {
+    const a = i + n - 4, c = i + 4, ax = x(i) - x(a), az = z(i) - z(a), bx = x(c) - x(i), bz = z(c) - z(i);
+    const la = Math.hypot(ax, az), lb = Math.hypot(bx, bz), k = (2 * Math.abs(ax * bz - az * bx)) / (la * lb * Math.hypot(ax + bx, az + bz));
+    v[i] = Math.min(top, Math.sqrt(lat / Math.max(1e-4, k)));
+    step[i] = lb / 4;
+  }
+  for (let pass = 0; pass < 2; pass++) for (let i = n - 1; i >= 0; i--) v[i] = Math.min(v[i]!, Math.sqrt(v[(i + 1) % n]! ** 2 + 2 * brake * step[i]!));
   return v;
 }
 
@@ -43,26 +81,34 @@ export interface Traffic { car: CarState; progress: number }
 
 export interface Driver {
   profile: Float64Array;
-  /** Preferred lateral offset as a fraction of half the road width. */
-  line: number;
-  /** Current offset in metres, eased toward the wanted one. */
+  /** Where this driver likes to be, metres right of the centreline at each sample. */
+  path: Float64Array;
+  /** Metres away from the path to pass or give room, eased toward the wanted value. */
   offset: number;
   usesBoost: boolean;
+  driftRadius: number;
   /** Speed scale for a damaged car, so it does not enter corners it can no longer take. */
   care: number;
   boosting: boolean;
 }
 
 export function createDriver(track: Track, p: CarParams, difficulty: Difficulty, rng: Rng, line: number): Driver {
-  const pace = 1 + (rng() * 2 - 1) * AI.paceVariation;
-  const lat = p.latAccel * cornerGrip(difficulty) * pace;
+  const pace = 1 + (rng() * 2 - 1) * AI.paceVariation, skill = clamp(difficulty / 100, 0, 1);
+  const lat = p.latAccel * Math.min(AI.maxGrip, atStrength(AI.cornerGrip, difficulty) * pace);
   // The weakest rivals also hold back on the straights.
   const lift = 0.85 + 0.15 * Math.min(1, difficulty / 25);
+  // Better drivers use more of the racing line. The rest of the time everyone has their own lane.
+  const best = racingLine(track), use = atStrength(AI.lineUse, difficulty), own = clamp(line, -AI.lineOffset, AI.lineOffset) * (1 - skill * 0.6);
+  const path = best.map((o, i) => {
+    const half = track.samples[i]!.w / 2;
+    return clamp(o * use + own * half * clamp(1.4 - Math.abs(track.samples[(i + 6) % track.n]!.k) * 70, 0, 1), AI.lineMargin - half, half - AI.lineMargin);
+  });
   return {
-    profile: speedProfile(track, lat, AI.planBrake, lift < 1 ? p.vTop * lift : p.vTop * p.boostTopMul * 1.1),
-    line: clamp(line, -AI.lineOffset, AI.lineOffset),
+    profile: pathProfile(track, path, lat, atStrength(AI.planBrake, difficulty), lift < 1 ? p.vTop * lift : p.vTop * p.boostTopMul * 1.1),
+    path,
     offset: 0,
     usesBoost: difficulty >= AI.boostFrom,
+    driftRadius: atStrength(AI.driftRadius, difficulty),
     care: 1,
     boosting: false,
   };
@@ -75,8 +121,8 @@ export function drive(
 ): void {
   const me = traffic[self]!, c = me.car, { samples, n, ds } = track;
   const half = samples[c.i]!.w / 2 - 2.2;
-  const bend = Math.abs(samples[(c.i + 12) % n]!.k);
-  let want = driver.line * (samples[c.i]!.w / 2) * clamp(1.4 - bend * 70, 0, 1);
+  const ahead = (c.i + Math.round((8 + Math.max(0, c.vf) * 0.35) / ds)) % n, line = driver.path[ahead]!;
+  let want = line;
 
   // Move to the freer side of a slower car, and give room to one alongside.
   let nearest: number = AI.avoidDistance;
@@ -92,21 +138,23 @@ export function drive(
       want = o.car.d - (side >= 0 ? CLEARANCE : -CLEARANCE);
     }
   }
-  want = clamp(want, -half, half);
+  want = clamp(want, -half, half) - line;
   driver.offset += clamp(want - driver.offset, -7 * dt, 7 * dt);
 
-  const v = driver.profile[(c.i + 3) % n]! * driver.care;
-  out.steer = pursue(c, track, p, driver.offset);
+  // Off the ideal path the bend is tighter than planned.
+  const v = driver.profile[(c.i + 3) % n]! * driver.care * (1 - Math.min(0.12, Math.abs(driver.offset) * AI.offLineCaution));
+  out.steer = pursue(c, track, p, clamp(line + driver.offset, -half, half));
   out.throttle = c.vf < v ? 1 : 0;
   out.brake = c.vf > v + 2 ? 1 : 0;
 
   // Drift the tighter corners for boost, then spend it where the road opens up.
   const radius = 1 / Math.max(1e-4, Math.abs(samples[c.i]!.k));
-  out.drift = driver.usesBoost && radius < 90 && c.vf > 20 && Math.abs(c.d) < half * 0.6;
+  out.drift = driver.usesBoost && radius < driver.driftRadius && c.vf > 20 && Math.abs(c.d) < half * 0.6;
   if (driver.boosting) {
-    driver.boosting = c.boost > 0 && v > p.vTop;
+    driver.boosting = c.boost > 0 && v > c.vf + 1;
   } else if (driver.usesBoost && c.boost > 0.2) {
-    driver.boosting = driver.profile[(c.i + 40) % n]! > p.vTop && v > p.vTop;
+    // Worth it out of a bend or down a straight: well below the limit here and for the next 80 m.
+    driver.boosting = !out.drift && v > c.vf + 5 && driver.profile[(c.i + 40) % n]! > c.vf + 5;
   }
   out.boost = driver.boosting;
 }

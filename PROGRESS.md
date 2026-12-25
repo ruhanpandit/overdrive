@@ -99,3 +99,12 @@ Asked for by the player: "build your own tracks that follow the same futuristic 
 - Whole laps of each looked at in screenshots. High, 1080p, same laptop: median 10.4 ms on Harbor Nine, 11.7 on Glasshouse and 11.5 on Polar Array, against 12.2 on Neon City. At most 174 draw calls and 402k triangles, both on Glasshouse. The other three were not timed; their draw calls and triangles are lower.
 - **Not verified:** how the new tracks feel to a person, and how the songs sound beyond the automatic checks for clipping, silence and seams.
 - Final run: 119 unit tests and 58 browser tests pass, build and lint clean.
+
+## Harder rivals, calmer brightness, speed units and cutscenes
+Asked for by the player: "the ai difficulty is not hard enough", "allow a setting to change from kmh to mph", "some of the tracks (like desert run) are a little too bright", "more detail in the story mode (like add cut scenes in between episodes/races)".
+- **Rivals:** they drove near the middle of the road and rarely boosted. They now follow a racing line worked out for each track, brake later, pass more cleanly, drift wider bends for boost and spend it out of corners. The scale is still 0 to 100. On Neon City the field averaged 43.0 s at 50 and 40.5 s at 100; now it is about 41 s and 37 s, so 50 is close to the old maximum. 0 is about as gentle as before. Physics, rubber-banding and the player's car are unchanged. Hot lap targets were measured again and are faster too.
+- **Brightness:** each theme has an `exposure`. Lowered on Desert Run, Skybridge, Polar Array, Reactor Loop, Harbor Nine and Orbital Ring.
+- **Speed units:** the setting already existed in Settings but was easy to miss. It is now also on the track and season screens.
+- **Cutscenes:** 30, all filmed live with the game's own cars and tracks (`src/data/scenes.ts`, `src/render/cinema.ts`): an opening per episode, one before each event and one after each main event. They play once, can be stepped or skipped, and can be watched again from the briefing. A new thread runs through them: why the player's seat was empty. No voices; captions only.
+- **Not verified:** whether 50 now feels right to a person, and whether the scenes are the right length.
+- Final run: 123 unit tests and 59 browser tests pass, build and lint clean.

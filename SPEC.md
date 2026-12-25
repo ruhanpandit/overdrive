@@ -24,7 +24,8 @@ This follows the team's original UI map: Start Screen > Play > Track Selection >
 | Loading | Emblem on black with a progress bar. Real progress, not a fake timer |
 | Start | OVERDRIVE wordmark over a live 3D city scene with a slow camera. Play, Story, Time Trial, Settings. Small credit: "M.O.N.C.H. Studios" |
 | Track select | Nine tracks: name, length, map outline drawn from the spline, your best lap |
-| Season | Story only. Six episodes, their three events with stars, rival strength and damage |
+| Season | Story only. Six episodes, their three events with stars, rival strength, damage and speed units |
+| Cutscene | Story only. Filmed live with the game's cars: an opening per episode, one before each event, one after each main event. Plays once; next, skip, and watch again from the briefing |
 | Briefing | Story only. The event's track live behind the dialogue, the rules, and what each star takes |
 | Car select | Rotating 3D car on a reflective floor, four stat bars (speed, acceleration, grip, drift) |
 | Race | HUD as described below |
@@ -91,7 +92,7 @@ The player is a late replacement on a televised street-racing season, Overdrive 
 - The player's rival strength setting still applies. Episodes shift it from -20 to +12.
 
 ### AI rivals
-Rivals drive with the same physics and the same input format as the player. Rival strength (0 to 100) is chosen on the track screen and changes corner speed. Each rival has a slightly different racing line and pace so they spread out. They steer around slower cars. Rubber-banding is limited to 4% of top speed either way.
+Rivals drive with the same physics and the same input format as the player. Rival strength (0 to 100) is chosen on the track screen and changes how much of the racing line they use, how fast they corner, how late they brake and how well they use boost. Each rival has a slightly different racing line and pace so they spread out. They steer around slower cars. Rubber-banding is limited to 4% of top speed either way.
 
 **Target:** at strength 50, someone competent wins about half the time by their third try.
 

@@ -75,18 +75,29 @@ export const CRASH_SHARE = 0.5;
 export const SHOCK_FADE = 40;
 
 export const AI = {
-  /** Fraction of latAccel used to plan corner speed, at rival strength 0, 25, 50, 75 and 100. */
-  cornerGrip: [0.5, 0.62, 0.76, 0.88, 0.95],
+  /** These three are for rival strength 0, 25, 50, 75 and 100. Fraction of latAccel used to plan corner speed: */
+  cornerGrip: [0.55, 0.7, 0.82, 0.91, 0.98],
+  /** How much of the racing line they use. */
+  lineUse: [0, 0.3, 0.55, 0.8, 1],
+  /** Planned braking. The cars can do 32. */
+  planBrake: [18, 20, 23, 26, 28],
+  maxGrip: 1,
+  /** Metres kept between the racing line and the wall. */
+  lineMargin: 3,
+  /** Share of speed given up per metre off the line. */
+  offLineCaution: 0.01,
   /** Rivals weaker than this never boost. */
   boostFrom: 30,
+  /** Bends tighter than this many metres are drifted for boost. */
+  driftRadius: [90, 90, 110, 150, 190],
   paceVariation: 0.04,
   rubberBand: 0.04,
-  planBrake: 20,
   lineOffset: 0.3,
   avoidDistance: 25,
 };
 
-export function cornerGrip(level: Difficulty): number {
-  const t = AI.cornerGrip, x = Math.min(100, Math.max(0, level)) / 25, i = Math.min(3, Math.floor(x));
+/** Reads a five-entry table at a rival strength from 0 to 100. */
+export function atStrength(t: readonly number[], level: Difficulty): number {
+  const x = Math.min(100, Math.max(0, level)) / 25, i = Math.min(3, Math.floor(x));
   return t[i]! + (t[i + 1]! - t[i]!) * (x - i);
 }

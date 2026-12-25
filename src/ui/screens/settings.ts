@@ -40,21 +40,23 @@ export function damageRow(g: GameApi): Row {
   return { id: 'damage', label: 'Damage', text: () => DAMAGE_NAMES[s.damage], step: (d) => { s.damage = DAMAGE_LEVELS[(DAMAGE_LEVELS.indexOf(s.damage) + d + n) % n]!; } };
 }
 
+export function unitsRow(g: GameApi): Row {
+  const s = g.store.data.settings;
+  return { id: 'units', label: 'Speed units', text: () => (s.units === 'mph' ? 'mph' : 'km/h'), step: () => { s.units = s.units === 'mph' ? 'kmh' : 'mph'; } };
+}
+
 export function settingsScreen(g: GameApi, leave: () => void): Screen {
   const s = g.store.data.settings, changed = () => { g.store.save(); g.settingsChanged(); };
   const volume = (id: 'master' | 'music' | 'effects', label: string): Row => ({
     id, label, text: () => String(Math.round(s[id] * 100)), level: () => s[id], step: (d) => { s[id] = Math.min(1, Math.max(0, Math.round(s[id] * 10 + d) / 10)); },
   });
   const toggle = (id: 'shake' | 'vibration', label: string): Row => ({ id, label, text: () => (s[id] ? 'On' : 'Off'), step: () => { s[id] = !s[id]; } });
-  const cycle = <K extends 'quality' | 'units'>(id: K, label: string, options: (typeof s)[K][], names: Record<string, string>): Row => ({
-    id, label, text: () => names[s[id]]!, step: (d) => { s[id] = options[(options.indexOf(s[id]) + d + options.length) % options.length]!; },
-  });
+  const levels = ['auto', 'low', 'medium', 'high'] as const;
+  const quality: Row = { id: 'quality', label: 'Quality', text: () => s.quality[0]!.toUpperCase() + s.quality.slice(1), step: (d) => { s.quality = levels[(levels.indexOf(s.quality) + d + levels.length) % levels.length]!; } };
   const again = () => g.router.show(settingsScreen(g, leave));
   const rows = [
     volume('master', 'Master volume'), volume('music', 'Music'), volume('effects', 'Effects'),
-    cycle('quality', 'Quality', ['auto', 'low', 'medium', 'high'], { auto: 'Auto', low: 'Low', medium: 'Medium', high: 'High' }),
-    cycle('units', 'Speed units', ['kmh', 'mph'], { kmh: 'km/h', mph: 'mph' }),
-    damageRow(g),
+    quality, unitsRow(g), damageRow(g),
     toggle('shake', 'Camera shake'), toggle('vibration', 'Controller vibration'),
   ];
   return {

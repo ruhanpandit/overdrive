@@ -21,6 +21,10 @@ export interface GameApi {
   readonly event: StoryEvent | null;
   goStory(): void;
   openEvent(e: StoryEvent): void;
+  /** Plays an event's cutscenes again. */
+  watchAgain(e: StoryEvent): void;
+  /** From the results back to the season, by way of a closing scene if there is a new one. */
+  leaveResults(): void;
   /** Leaves a race: back to the season from the story, otherwise to the menu. */
   quit(): void;
   startRace(): void;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CARS } from '../../src/data/cars';
 import { DRIVER_CARS, EPISODES, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, STORY_EVENTS, starsFor, storyCars, storyStrength, type StoryProgress } from '../../src/data/story';
+import { afterEpisode, beforeEvent, CAST, openingOf, SCENES, shotSeconds } from '../../src/data/scenes';
 import { trackById, TRACKS } from '../../src/data/tracks';
 import { SIM_DT } from '../../src/data/tuning';
 import { validate } from '../../src/save/storage';
@@ -99,5 +100,30 @@ describe('story', () => {
   it('uses every track twice, never back to back', () => {
     for (const t of TRACKS) expect(STORY_EVENTS.filter((e) => e.track === t.id), t.id).toHaveLength(2);
     STORY_EVENTS.slice(1).forEach((e, i) => expect(e.track, e.id).not.toBe(STORY_EVENTS[i]!.track));
+  });
+});
+
+describe('cutscenes', () => {
+  it('has an opening and a closing scene for every episode, and one before every event', () => {
+    expect(SCENES).toHaveLength(EPISODES.length * 2 + STORY_EVENTS.length);
+    expect(new Set(SCENES.map((x) => x.id)).size).toBe(SCENES.length);
+    EPISODES.forEach((_, i) => { expect(openingOf(i).title).toBeDefined(); expect(afterEpisode(i).shots.length).toBeGreaterThan(1); });
+    for (const e of STORY_EVENTS) expect(beforeEvent(e.id).shots.length).toBeGreaterThan(1);
+  });
+  it('only uses known people, and leaves time to read every line', () => {
+    for (const { id, shots } of SCENES) for (const x of shots) {
+      const [who, says] = x.line;
+      expect(CAST[who], `${id} ${who}`).toBeDefined();
+      for (const c of x.cars) expect(['You', ...RIVAL_NAMES], id).toContain(c);
+      expect(x.cars.length > 0, `${id} ${x.cam}`).toBe(x.cam !== 'place');
+      expect(says.length, says).toBeLessThan(125);
+      // 180 words a minute is a relaxed pace.
+      expect(shotSeconds(x)).toBeGreaterThan(says.split(' ').length / 3);
+    }
+  });
+  it('remembers which ones have played and ignores anything else in a save', () => {
+    expect(validate({ version: 1, seen: ['open-1', 'nope', 7, 'before-2-3'] }).seen).toEqual(['open-1', 'before-2-3']);
+    expect(validate({ version: 1, seen: 'open-1' }).seen).toEqual([]);
+    expect(validate({ version: 1 }).seen).toEqual([]);
   });
 });

@@ -10,7 +10,7 @@ import type { Screen } from '../router';
 import { mapShape, trackOf } from '../trackMap';
 import type { GameApi } from './api';
 import { button } from './menus';
-import { damageRow, row, strengthRow } from './settings';
+import { damageRow, row, strengthRow, unitsRow } from './settings';
 
 export interface StoryOutcome { event: StoryEvent; race: Race; stars: Stars; strength: number; /** What this result opened, in plain words. */ opened: string[]; champion: boolean }
 
@@ -63,7 +63,7 @@ export function seasonScreen(g: GameApi, from: StoryEvent | null): Screen {
     name: 'season', hints: { move: 'Move', confirm: 'Select', back: 'Back' }, back: () => g.goStart(),
     el: h('div', {}, h('header', {}, h('h1', {}, SHOW), h('p', { class: 'num' }, `${totalStars(p)} of ${MAX_STARS} stars${starsOf(p, EPISODES[EPISODES.length - 1]!.events[2].id) ? '. Season champion.' : ''}`)),
       h('nav', { class: 'episodes', 'aria-label': 'Episodes' }, ...tabs), ...pages,
-      h('div', { class: 'under' }, row(strengthRow(g), save), row(damageRow(g), save))),
+      h('div', { class: 'under' }, row(strengthRow(g), save), row(damageRow(g), save), row(unitsRow(g), save))),
   };
 }
 
@@ -74,7 +74,7 @@ export function briefingScreen(g: GameApi, e: StoryEvent): Screen {
     el: h('div', {}, h('p', { class: 'on-air' }, h('b', {}, 'Live'), `Episode ${i + 1}: ${EPISODES[i]!.name}`),
       h('div', { class: 'lower' },
         h('div', { class: 'panel' }, h('small', {}, `${KIND_NAMES[e.kind]}, ${trackById(e.track).name}`), h('h1', {}, e.name), says(e.brief),
-          h('nav', { class: 'inline' }, button('go', 'Choose car', () => g.goCars(), { 'data-initial': true }), button('back', 'Back', () => g.goStory()))),
+          h('nav', { class: 'inline' }, button('go', 'Choose car', () => g.goCars(), { 'data-initial': true }), button('watch', 'Watch scene again', () => g.watchAgain(e)), button('back', 'Back', () => g.goStory()))),
         h('div', { class: 'panel goals' }, h('p', {}, rules(e)), h('ul', {}, ...goals(e, strength).map(([n, text]) => h('li', {}, stars(n), h('span', { class: 'num' }, text)))),
           h('small', {}, e.kind === 'hotlap' ? `Times for rival strength ${strength}` : `Rival strength ${strength}`)))),
   };
@@ -87,7 +87,7 @@ export function storyResultScreen(g: GameApi, o: StoryOutcome): Screen {
   const lead = race.order[0]!.finishTime;
   const time = (r: Race['player']) => e.kind === 'knockout' ? (r.outAt ? `Cut at ${formatTime(Math.round(r.outAt)).slice(0, -4)}` : r.position === 1 ? 'Winner' : 'Still in') : r.position === 1 ? formatTime(r.finishTime) : `+${(r.finishTime - lead).toFixed(3)}`;
   return {
-    name: 'story-results', hints: { move: 'Move', confirm: 'Select', back: 'Season' }, back: () => g.goStory(),
+    name: 'story-results', hints: { move: 'Move', confirm: 'Select', back: 'Season' }, back: () => g.leaveResults(),
     el: h('div', {}, h('div', { class: 'panel results' },
       h('small', {}, `${e.name}, ${KIND_NAMES[e.kind]}`),
       h('div', { class: 'verdict' }, h('h1', {}, o.champion ? 'Season champion' : title), stars(n)),
@@ -96,6 +96,6 @@ export function storyResultScreen(g: GameApi, o: StoryOutcome): Screen {
       race.cars.length > 1
         ? h('table', {}, h('tbody', {}, ...race.order.map((r) => h('tr', { class: r.isPlayer ? 'me' : '' }, h('td', { class: 'num' }, String(r.position)), h('td', {}, r.name), h('td', {}, r.def.name), h('td', { class: 'num' }, time(r))))))
         : h('ul', { class: 'targets' }, ...goals(e, o.strength).map(([k, text]) => h('li', {}, stars(k), h('span', { class: 'num' }, text)))),
-      h('nav', { class: 'inline' }, button('continue', 'Continue', () => g.goStory(), { 'data-initial': win }), button('retry', 'Try again', () => g.startRace(), { 'data-initial': !win })))),
+      h('nav', { class: 'inline' }, button('continue', 'Continue', () => g.leaveResults(), { 'data-initial': win }), button('retry', 'Try again', () => g.startRace(), { 'data-initial': !win })))),
   };
 }

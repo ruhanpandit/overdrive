@@ -149,17 +149,17 @@ export function eventOpen(p: StoryProgress, e: StoryEvent): boolean {
 export const storyCars = (p: StoryProgress): CarId[] => [STARTER, ...EPISODES.filter((e) => e.prize && starsOf(p, e.events[2].id) > 0).map((e) => e.prize!)];
 export const storyStrength = (e: StoryEvent, setting: Difficulty): Difficulty => Math.min(100, Math.max(0, setting + EPISODES[episodeOf(e)]!.offset));
 
-/** Laps the rivals manage at strength 0, 25, 50, 75 and 100, a little rounded up. */
+/** Laps the rivals manage at strength 0, 25, 50, 75 and 100, best lap of a race, averaged over the field. */
 const PACE: Record<TrackId, [number, number, number, number, number]> = {
-  'neon-city': [49.8, 46.4, 43.5, 41.8, 40.9],
-  'desert-run': [62.4, 58, 54.4, 52.3, 51.2],
-  'overdrive-oval': [38, 34.9, 33.3, 32.3, 31.8],
-  'harbor-nine': [60, 56, 52.4, 50, 49],
-  'reactor-loop': [40, 37.1, 34.8, 33.1, 32.4],
-  glasshouse: [56.4, 52.9, 49.5, 47.5, 46.6],
-  skybridge: [57.4, 53.4, 50.3, 48.4, 47.5],
-  'polar-array': [62.2, 58.1, 54.2, 52.2, 51],
-  'orbital-ring': [43.6, 40.2, 37.5, 35.7, 34.9],
+  'neon-city': [50, 44.5, 41.2, 38, 37.2],
+  'desert-run': [62.6, 56.1, 51.8, 48.5, 46.5],
+  'overdrive-oval': [37.9, 33.8, 32.3, 31.1, 30.3],
+  'harbor-nine': [59.7, 53.3, 49.3, 46.3, 44.6],
+  'reactor-loop': [39.7, 35.5, 32.9, 30.7, 29.7],
+  glasshouse: [55.8, 50.2, 46.2, 43, 41.9],
+  skybridge: [57.6, 51.3, 47.8, 44.8, 43.7],
+  'polar-array': [62.8, 56.1, 51.2, 47.9, 45.9],
+  'orbital-ring': [42.5, 37.6, 35.6, 34.3, 34],
 };
 /** Lap times for one, two and three stars. */
 export function hotLapTargets(track: TrackId, strength: Difficulty): [number, number, number] {

@@ -1,10 +1,12 @@
 import { Color, DirectionalLight, HemisphereLight, InstancedMesh, Mesh, Scene, type Material, type Object3D, type Texture } from 'three';
 import type { CarId } from '../data/cars';
+import { sceneCar, type Shot } from '../data/scenes';
 import type { TrackDef } from '../data/tracks';
 import { RIVAL_NAMES, type Race, type RaceCar } from '../sim/race';
 import { createRng } from '../sim/rng';
 import { buildTrack, emptySample, sampleAt, wrapIndex, type Track } from '../sim/track';
 import { RaceCamera } from './camera';
+import { Cinema, type Actor } from './cinema';
 import { CarView, GhostView, RIVAL_LIVERIES } from './carView';
 import { Particles } from './fx/particles';
 import { SkidMarks } from './fx/skid';
@@ -53,11 +55,14 @@ export class World {
   private readonly s = emptySample();
   private shown: Shown[] = [];
   private ghost: GhostView | null = null;
+  private readonly cinema: Cinema;
+  private actors: Actor[] = [];
   private time = 0;
 
   constructor(readonly def: TrackDef, private readonly models: Models, renderer: Renderer, emblem: Texture | null) {
     const t = (this.theme = THEMES[def.theme]), q = renderer.preset;
     this.track = buildTrack(def.points);
+    this.cinema = new Cinema(this.track, this.camera.camera);
     addSky(this.scene, t);
     this.env = makeEnvironment(renderer.gl, t, t.panels);
     this.scene.environment = this.env.texture;
@@ -124,6 +129,8 @@ export class World {
   clearCars(): void {
     this.shown.forEach((s) => s.view.dispose());
     this.shown = [];
+    this.actors.forEach((a) => a.view.dispose());
+    this.actors = [];
     this.ghost?.dispose();
     this.ghost = null;
   }
@@ -231,6 +238,35 @@ export class World {
   }
 
   viewport = 720;
+  /** How bright this track is drawn, against 1 for Neon City. */
+  get exposure(): number { return this.theme.exposure ?? 1; }
+
+  /** Sets up one shot of a cutscene. Cars already in the scene are kept for the next one. */
+  shoot(shot: Shot, take: number, player: CarId): void {
+    if (this.shown.length) this.clearCars();
+    this.smoke.clear();
+    this.sparks.clear();
+    this.skid.clear();
+    const cast = shot.cars.map((name) => {
+      const car = sceneCar(name, player);
+      let a = this.actors.find((x) => x.name === name);
+      if (!a) {
+        a = { name, car, view: new CarView(this.models, car, name === 'You' ? undefined : RIVAL_LIVERIES[RIVAL_NAMES.indexOf(name)]).addTo(this.scene) };
+        this.actors.push(a);
+      }
+      return a;
+    });
+    for (const a of this.actors) a.view.root.visible = cast.includes(a);
+    this.cinema.begin(shot.cam, cast, take);
+  }
+
+  film(dt: number, still: boolean): void {
+    this.time += dt;
+    this.cinema.update(dt, still);
+    this.streaks.update(this.camera.camera, 0, false, false, dt);
+    const f = this.cinema.focus;
+    this.finishFrame(f.x, f.y, f.z, dt);
+  }
 
   /** Slow flight along the track for the menus. */
   cruise(dt: number): void {

@@ -34,6 +34,7 @@ export class Router {
     this.current = s;
     s.el.classList.add('screen', `screen-${s.name}`);
     s.el.dataset.screen = s.name;
+    s.el.querySelector(':scope > .hints')?.remove();
     this.bar = hintBar(this.kind, s.hints);
     s.el.append(this.bar);
     this.host.replaceChildren(s.el);

@@ -2,6 +2,7 @@ import { TextureLoader, SRGBColorSpace, type Texture } from 'three';
 import { AudioSystem } from './audio';
 import { carById, type CarId } from './data/cars';
 import { DRIVER_CARS, EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, starsFor, starsOf, storyCars, storyStrength, type StoryEvent } from './data/story';
+import { afterEpisode, beforeEvent, openingOf, type Scene } from './data/scenes';
 import { trackById, type TrackId } from './data/tracks';
 import { DAMAGE_LEVELS, MAX_STEPS_PER_FRAME, SIM_DT, type DamageLevel } from './data/tuning';
 import { InputManager } from './input/manager';
@@ -20,6 +21,7 @@ import { Router, type Screen } from './ui/router';
 import type { GameApi } from './ui/screens/api';
 import { carScreen, loadingScreen, messageScreen, pauseScreen, restoringScreen, resultsScreen, startScreen, trackScreen } from './ui/screens/menus';
 import { briefingScreen, seasonScreen, storyResultScreen, type StoryOutcome } from './ui/screens/story';
+import { Cutscene } from './ui/screens/scene';
 import { remapScreen } from './ui/screens/settings';
 
 type Stage = 'boot' | 'menu' | 'showroom' | 'race';
@@ -49,6 +51,7 @@ export class Game implements GameApi {
   private startedLap = false;
   private record = false;
   private outcome: StoryOutcome | null = null;
+  private cutscene: Cutscene | null = null;
   private lastOut: Race['lastOut'] = null;
   private cutBeep = 0;
   private resultsIn = 0;
@@ -173,8 +176,10 @@ export class Game implements GameApi {
     if (this.stage === 'showroom') {
       this.showroom = new Showroom(this.models, this.renderer);
       this.router.show(carScreen(this));
-    } else if (screen) this.router.show(screen);
-    else this.router.show(pauseScreen(this, 'The graphics were interrupted. Your race is still here.'), false);
+    } else if (screen) {
+      this.router.show(screen);
+      this.cutscene?.refilm();
+    } else this.router.show(pauseScreen(this, 'The graphics were interrupted. Your race is still here.'), false);
     this.lastFrame = 0;
   }
 
@@ -210,6 +215,41 @@ export class Game implements GameApi {
   }
 
   openEvent(e: StoryEvent): void {
+    const { seen } = this.store.data;
+    this.play(e, [openingOf(episodeOf(e)), beforeEvent(e.id)].filter((x) => !seen.includes(x.id)), () => this.brief(e));
+  }
+
+  watchAgain(e: StoryEvent): void {
+    const i = episodeOf(e), [first, , main] = EPISODES[i]!.events;
+    this.play(e, [...(e === first ? [openingOf(i)] : []), beforeEvent(e.id), ...(e === main && starsOf(this.store.data.story, e.id) ? [afterEpisode(i)] : [])], () => this.brief(e));
+  }
+
+  leaveResults(): void {
+    const o = this.outcome, i = o ? episodeOf(o.event) : 0, after = afterEpisode(i);
+    if (o && o.stars > 0 && o.event === EPISODES[i]!.events[2] && !this.store.data.seen.includes(after.id)) this.play(o.event, [after], () => this.goStory());
+    else this.goStory();
+  }
+
+  /** Runs cutscenes one after another at an event's track. */
+  private play(e: StoryEvent, scenes: Scene[], then: () => void): void {
+    const scene = scenes[0];
+    this.cutscene = null;
+    if (!scene) { this.world?.clearCars(); return then(); }
+    this.endRace();
+    this.event = e;
+    this.useWorld(e.track);
+    this.stage = 'menu';
+    this.audio.music(trackById(e.track).theme);
+    const { data } = this.store, owned = storyCars(data.story), car = owned.includes(data.last.car) ? data.last.car : owned[0]!;
+    this.cutscene = new Cutscene(scene, (shot, take) => this.world?.shoot(shot, take, car), () => {
+      if (!data.seen.includes(scene.id)) { data.seen.push(scene.id); this.store.save(); }
+      this.play(e, scenes.slice(1), then);
+    });
+    this.router.show(this.cutscene.screen, false);
+    this.cutscene.next();
+  }
+
+  private brief(e: StoryEvent): void {
     this.event = e;
     this.mode = e.kind === 'hotlap' ? 'trial' : 'race';
     this.useWorld(e.track);
@@ -387,7 +427,10 @@ export class Game implements GameApi {
     if (this.lost) return;
     if (this.stage === 'race' && this.race) this.runRace(dt, this.forced ?? input);
     else if (this.stage === 'showroom') this.showroom!.update(dt);
-    else this.world?.cruise(dt);
+    else if (this.cutscene) {
+      this.cutscene.tick(dt);
+      if (this.cutscene) this.world?.film(dt, this.calm.matches);
+    } else this.world?.cruise(dt);
   }
 
   private runRace(dt: number, input: CarInput): void {
@@ -543,7 +586,7 @@ export class Game implements GameApi {
     } else if (this.world) {
       const cam = this.world.camera.camera, aspect = window.innerWidth / Math.max(1, window.innerHeight);
       if (cam.aspect !== aspect) { cam.aspect = aspect; cam.updateProjectionMatrix(); }
-      this.renderer.render(this.world.scene, cam);
+      this.renderer.render(this.world.scene, cam, this.world.exposure);
     }
   }
 

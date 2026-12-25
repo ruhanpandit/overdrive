@@ -5,7 +5,7 @@ import { formatTime, h, ordinal, svg } from '../dom';
 import type { Screen } from '../router';
 import { mapShape, trackOf } from '../trackMap';
 import type { FinishSummary, GameApi } from './api';
-import { damageRow, row, settingsScreen, strengthRow } from './settings';
+import { damageRow, row, settingsScreen, strengthRow, unitsRow } from './settings';
 
 const img = (name: string) => `${import.meta.env.BASE_URL}assets/img/${name}`;
 export const button = (id: string, label: string, onclick: () => void, extra: Record<string, string | boolean> = {}) =>
@@ -67,7 +67,7 @@ export function trackScreen(g: GameApi): Screen {
   return {
     name: 'tracks', hints: { move: 'Move', confirm: 'Select', back: 'Back' }, back: () => g.goStart(),
     el: h('div', {}, h('header', {}, h('h1', {}, 'Select track'), h('p', {}, race ? 'Three laps against five rivals.' : 'Solo, endless laps. Chase your best.')),
-      h('div', { class: 'cards tracks' }, ...cards), about, race && h('div', { class: 'under' }, row(strengthRow(g), save), row(damageRow(g), save))),
+      h('div', { class: 'cards tracks' }, ...cards), about, race && h('div', { class: 'under' }, row(strengthRow(g), save), row(damageRow(g), save), row(unitsRow(g), save))),
   };
 }
 

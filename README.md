@@ -34,9 +34,9 @@ npm run preview
 | Reset to track | R | View | Create |
 | Pause | Esc | Menu | Options |
 
-**Story** is a TV season of six episodes with races, duels, hot laps and knockouts. Earn stars to open main events, and win those for new cars and the next episode. Your rival strength and damage settings apply there too.
+**Story** is a TV season of six episodes with races, duels, hot laps and knockouts. Earn stars to open main events, and win those for new cars and the next episode. Your rival strength and damage settings apply there too. Cutscenes play once each: Enter for the next line, Esc to skip, and "Watch scene again" on the briefing.
 
-**Rival strength** runs from 0 to 100 on the track screen. **Damage** is Off, Light or Realistic, for you and your rivals: hard hits dent the car and cost speed, acceleration and grip, and on Realistic a bent side pulls the steering. It can also be changed in Settings, even mid-race. Time Trial has no damage.
+**Rival strength** runs from 0 to 100 on the track screen. **Damage** is Off, Light or Realistic, for you and your rivals: hard hits dent the car and cost speed, acceleration and grip, and on Realistic a bent side pulls the steering. It can also be changed in Settings, even mid-race. **Speed units** (km/h or mph) are on the track screen, the season screen and in Settings. Time Trial has no damage.
 
 Drifting through a corner fills the boost bar. Browsers hide a controller until you press a button on it. If yours is not recognised, the game offers to remap it, and Settings > Controls can do it at any time.
 

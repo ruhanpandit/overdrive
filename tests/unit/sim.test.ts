@@ -207,6 +207,15 @@ describe('9. six-car races', () => {
   }
 });
 
+it('strong rivals are a real challenge: the reference driver only matches strength 25 to 50', () => {
+  // The old top strength was slower than this driver plus its own traffic. Strength 100 must now beat it clearly.
+  for (const { def, track } of tracks) {
+    const reference = botLaps(track, CARS[0]!.params, 2).times[1]!, best = (difficulty: Difficulty) => run({ track: def, difficulty }).cars.slice(1).reduce((a, r) => Math.min(a, r.bestLap), Infinity);
+    expect(best(100), def.name).toBeLessThan(reference * 0.95);
+    expect(best(0), def.name).toBeGreaterThan(reference * 1.05);
+  }
+});
+
 describe('10. laps', () => {
   it('starts behind the line with no lap credit, last on the grid', () => {
     const race = new Race(options());

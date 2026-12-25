@@ -94,6 +94,8 @@ test('rival strength runs 0 to 100, damage has three levels, and both are saved'
   const bar = (await page.locator('[data-nav=difficulty] .bar').boundingBox())!;
   await page.mouse.click(bar.x + bar.width * 0.8, bar.y + bar.height / 2);
   await expect(strength).toHaveText('80');
+  await page.locator('[data-nav=units]').click();
+  await expect(page.locator('[data-nav=units] b')).toHaveText('mph');
   await page.locator('[data-nav=damage]').click();
   await expect(damage).toHaveText('Realistic');
   await open(page);

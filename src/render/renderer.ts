@@ -6,6 +6,8 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
 export type QualityLevel = 'low' | 'medium' | 'high';
+const EXPOSURE = 1.05;
+
 export interface QualityPreset { pixelRatio: number; bloomScale: number; shadow: number; density: number; far: number; samples: number }
 
 export const QUALITY: Record<QualityLevel, QualityPreset> = {
@@ -28,7 +30,7 @@ export class Renderer {
   constructor(canvas: HTMLCanvasElement) {
     this.gl = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     this.gl.toneMapping = ACESFilmicToneMapping;
-    this.gl.toneMappingExposure = 1.05;
+    this.gl.toneMappingExposure = EXPOSURE;
     this.gl.outputColorSpace = SRGBColorSpace;
     this.gl.shadowMap.type = PCFShadowMap;
     this.gl.info.autoReset = false;
@@ -72,7 +74,8 @@ export class Renderer {
     this.height = h * ratio;
   }
 
-  render(scene: Scene, camera: Camera): void {
+  render(scene: Scene, camera: Camera, exposure = 1): void {
+    this.gl.toneMappingExposure = EXPOSURE * exposure;
     this.scenePass.scene = scene;
     this.scenePass.camera = camera;
     this.gl.info.reset();

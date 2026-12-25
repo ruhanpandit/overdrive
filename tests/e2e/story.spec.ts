@@ -9,6 +9,13 @@ const upTo = (page: Page, id: string) => page.addInitScript((story) => {
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('overdrive.v1')!).story as Record<string, number>);
 const focus = (page: Page, id: string) => expect.poll(async () => (await state(page)).focus).toBe(id);
 
+/** Leaves every cutscene that comes up and waits for the screen after it. */
+async function skipTo(page: Page, name: string, skip = () => page.keyboard.press('Escape')): Promise<void> {
+  await onScreen(page, 'scene');
+  for (let i = 0; i < 3 && (await state(page)).screen === 'scene'; i++) { await skip(); await page.waitForTimeout(250); }
+  await onScreen(page, name);
+}
+
 test('story with the keyboard: season, briefing, car, race, stars, and it is all saved', async ({ page }) => {
   const problems = watch(page);
   await open(page, 'bot=1');
@@ -28,7 +35,7 @@ test('story with the keyboard: season, briefing, car, race, stars, and it is all
   await page.locator('[data-nav=episode-1]').click();
   await focus(page, '1-1');
   await page.keyboard.press('Enter');
-  await onScreen(page, 'briefing');
+  await skipTo(page, 'briefing');
   await page.waitForTimeout(400);
   await shot(page, 'story-briefing');
   await page.keyboard.press('Enter');
@@ -71,7 +78,7 @@ test('knockout with a controller: cuts on time, cut cars vanish, last place lose
   await onScreen(page, 'season');
   await focus(page, '2-2');
   await press(page, 0);
-  await onScreen(page, 'briefing');
+  await skipTo(page, 'briefing', () => press(page, 1));
   await press(page, 0);
   await onScreen(page, 'cars');
   await expect(page.locator('.tabs .item')).toHaveCount(2);
@@ -95,6 +102,7 @@ test('knockout with a controller: cuts on time, cut cars vanish, last place lose
   await open(page, 'bot=1');
   await page.locator('[data-nav=story]').click();
   await page.locator('[data-nav="2-2"]').click();
+  await expect(page.locator('[data-nav=go]')).toBeVisible();
   await page.locator('[data-nav=go]').click();
   await page.locator('[data-nav=zenra]').click();
   await expect.poll(async () => (await state(page)).stage).toBe('race');
@@ -118,7 +126,7 @@ test('a main event hands over its car and opens the next episode; the last one c
     await onScreen(page, 'season');
     await focus(page, id);
     await page.keyboard.press('Enter');
-    await onScreen(page, 'briefing');
+    await skipTo(page, 'briefing');
     await page.keyboard.press('Enter');
     await onScreen(page, 'cars');
     await page.keyboard.press('Enter');
@@ -132,7 +140,7 @@ test('a main event hands over its car and opens the next episode; the last one c
   await expect(page.locator('.opened li')).toHaveText(['Retura-E is yours to drive', `Episode 2 open: ${EPISODES[1]!.name}`]);
   await shot(page, 'story-unlock');
   await page.keyboard.press('Enter');
-  await onScreen(page, 'season');
+  await skipTo(page, 'season');
   await focus(page, '2-1');
 
   // Hot laps show the time to beat. Pausing offers the way back to the season.
@@ -157,6 +165,9 @@ test('a main event hands over its car and opens the next episode; the last one c
   await onScreen(page, 'story-results');
   await expect(page.locator('.results h1')).toHaveText('Season champion');
   await shot(page, 'story-champion');
+  await page.keyboard.press('Enter');
+  await skipTo(page, 'season');
+  await expect(page.locator('header p')).toContainText('Season champion');
   expect(problems).toEqual([]);
 });
 
@@ -165,6 +176,9 @@ test('story screens fit small windows', async ({ page }) => {
   for (const [width, height] of [[800, 600], [600, 1000], [640, 360], [1024, 600]] as const) {
     await page.setViewportSize({ width, height });
     await open(page);
+    // Every size gets the cutscene, not only the first.
+    await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('overdrive.v1')!); delete d.seen; localStorage.setItem('overdrive.v1', JSON.stringify(d)); });
+    await open(page);
     await page.locator('[data-nav=story]').click();
     await onScreen(page, 'season');
     await shot(page, `story-size-${width}x${height}-season`);
@@ -172,9 +186,83 @@ test('story screens fit small windows', async ({ page }) => {
     expect(under.y + under.height).toBeLessThanOrEqual(hints.y);
     expect(title.y).toBeGreaterThanOrEqual(0);
     await page.keyboard.press('Enter');
+    await onScreen(page, 'scene');
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: `test-results/shots/story-size-${width}x${height}-scene.png` });
+    const bar = await page.locator('.screen-scene').evaluate((el) => parseFloat(getComputedStyle(el, '::after').height));
+    const card = (await page.locator('.title').boundingBox())!, plate = await page.locator('.plate').boundingBox();
+    if (plate) expect(card.y + card.height, 'title clear of the name plate').toBeLessThanOrEqual(plate.y);
+    for (let k = 0; k < 6 && (await state(page)).screen === 'scene'; k++) {
+      const c = (await page.locator('.caption').boundingBox())!, keys = (await page.locator('.hints').boundingBox())!;
+      expect(c.y, 'caption stays inside the black bar').toBeGreaterThanOrEqual(height - bar);
+      expect(c.y + c.height).toBeLessThanOrEqual(keys.y);
+      expect(c.x + c.width).toBeLessThanOrEqual(width);
+      await page.waitForTimeout(280);
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(120);
+    }
     await onScreen(page, 'briefing');
     await shot(page, `story-size-${width}x${height}-briefing`);
     const b = (await page.locator('[data-nav=go]').boundingBox())!;
     expect(b.y + b.height).toBeLessThanOrEqual(height);
   }
+});
+
+test('cutscenes play once, run by themselves, can be stepped, skipped and watched again, and survive a graphics loss', async ({ page }) => {
+  const problems = watch(page, [/THREE.WebGLRenderer: Context (Lost|Restored)/]);
+  await open(page);
+  await page.locator('[data-nav=story]').click();
+  await page.locator('[data-nav="1-1"]').click();
+  await onScreen(page, 'scene');
+  const line = () => page.locator('.caption > span > span').innerText();
+  await expect(page.locator('.title')).toContainText('Late Entry');
+  const first = await line();
+  // By itself.
+  await advance(page, 11);
+  const second = await line();
+  expect(second).not.toBe(first);
+  await expect(page.locator('.plate')).toContainText('Vega');
+  // Enter moves on, but a double tap does not swallow a line.
+  await page.waitForTimeout(300);
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect.poll(line).toContain('anybody in that seat');
+  await page.waitForTimeout(200);
+  const third = await line();
+  expect(third).toContain('anybody in that seat');
+  // The same line comes back after the graphics do.
+  await page.evaluate(() => {
+    const g = document.querySelector('canvas')!.getContext('webgl2')!.getExtension('WEBGL_lose_context')!;
+    g.loseContext();
+    setTimeout(() => g.restoreContext(), 300);
+  });
+  await page.waitForTimeout(500);
+  await onScreen(page, 'scene');
+  expect(await line()).toBe(third);
+  await expect(page.locator('.screen-scene > .hints')).toHaveCount(1);
+  await advance(page, 0.5);
+  await page.evaluate(() => window.__overdrive.renderOnce());
+  await page.screenshot({ path: 'test-results/shots/story-scene.png' });
+  // Left alone, it reaches the briefing.
+  await advance(page, 60);
+  await onScreen(page, 'briefing');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('overdrive.v1')!).seen)).toEqual(['open-1', 'before-1-1']);
+  await page.keyboard.press('Escape');
+  await onScreen(page, 'season');
+  await page.locator('[data-nav="1-1"]').click();
+  await onScreen(page, 'briefing');
+  await page.locator('[data-nav=watch]').click();
+  await onScreen(page, 'scene');
+  expect(await line()).toBe(first);
+  await page.locator('[data-nav=skip]').click();
+  await page.waitForTimeout(150);
+  await page.locator('[data-nav=skip]').click();
+  await onScreen(page, 'briefing');
+  // Nothing of the cast is left on the track when the race starts.
+  await page.locator('[data-nav=go]').click();
+  await page.locator('[data-nav=zenra]').click();
+  await expect.poll(async () => (await state(page)).stage).toBe('race');
+  await advance(page, 2);
+  await shot(page, 'story-after-scene');
+  expect(problems).toEqual([]);
 });
