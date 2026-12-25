@@ -294,7 +294,7 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   await onScreen(page, 'briefing');
   await page.locator('[data-nav=watch]').click();
   await onScreen(page, 'scene');
-  await advance(page, 0.6);
+  await hear('This is the last lap!');
   expect(await whole()).toBe(first);
   await page.locator('[data-nav=skip]').click();
   await page.waitForTimeout(150);
