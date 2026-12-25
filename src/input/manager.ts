@@ -47,9 +47,13 @@ export class InputManager {
     return [...this.keys.takeRace(), ...this.pads.takeRace()];
   }
 
-  /** Call when switching between menu and race, so one press never does two things. */
-  mute(): void {
+  /**
+   * Call when switching between menu and race, so one press never does two things. Going into the
+   * race, steering and pedals that are still held keep working.
+   */
+  mute(intoRace = false): void {
     this.keys.mute();
     this.pads.mute();
+    if (intoRace) { this.keys.keepDriving(); this.pads.keepDriving(); }
   }
 }

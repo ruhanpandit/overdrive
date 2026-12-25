@@ -71,11 +71,11 @@ export class Showroom {
 
   update(dt: number): void {
     this.angle += dt * 0.45;
-    this.camera.position.set(0, 1.75, 11.2);
+    const w = window.innerWidth, h = window.innerHeight, back = Math.max(1, 1.5 / (w / Math.max(1, h)));
+    this.camera.position.set(0, 1.75 * back, 11.2 * back);
     this.camera.lookAt(0, 0.35, 0);
     // Slide the picture left so the car clears the stats panel.
-    const w = window.innerWidth, h = window.innerHeight;
-    this.camera.setViewOffset(w, h, w > 900 ? w * 0.12 : 0, h * 0.05, w, h);
+    this.camera.setViewOffset(w, h, w > 900 ? w * 0.12 : 0, w > 900 ? h * 0.05 : h * 0.12, w, h);
     if (this.car) {
       this.car.root.rotation.y = this.angle;
       this.car.update({ speed: 0, steer: Math.sin(this.angle * 0.7) * 0.5, yawRate: 0, accel: 0, braking: false, boosting: false, dt });

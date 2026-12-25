@@ -61,7 +61,8 @@ export function controlsScreen(g: GameApi, leave: () => void): Screen {
   const paint = () => {
     const show: DeviceKind = kind === 'keyboard' ? 'xbox' : kind, map = pads.id ? pads.mappingFor(pads.id) : STANDARD, custom = !!pads.mappings[pads.id];
     body.replaceChildren(...PAD_ACTIONS.map((a) => h('tr', {}, h('th', { scope: 'row' }, PAD_LABELS[a]),
-      h('td', {}, ...KEYS[a].map(key)), h('td', {}, padGlyph(show, map[a]), a === 'drift' && !custom ? padGlyph(show, { type: 'button', index: 5 }) : null))));
+      h('td', {}, ...KEYS[a].map(key)), h('td', {}, padGlyph(show, map[a]), a === 'drift' && !custom ? padGlyph(show, { type: 'button', index: 5 }) : null,
+        a.startsWith('steer') && !custom && show !== 'generic' ? padGlyph(show, { type: 'button', index: a === 'steerLeft' ? 14 : 15 }) : null))));
   };
   paint();
   const again = () => g.router.show(controlsScreen(g, leave));

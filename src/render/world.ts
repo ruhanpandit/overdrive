@@ -96,6 +96,9 @@ export class World {
 
   setRace(race: Race, ghostCar: CarId | null): void {
     this.clearCars();
+    this.smoke.clear();
+    this.sparks.clear();
+    this.skid.clear();
     this.shown = race.cars.map((r) => {
       const view = new CarView(this.models, r.def.id, r.isPlayer ? undefined : RIVAL_LIVERIES[r.index - 1]).addTo(this.scene);
       return { view, x: r.car.x, y: 0, z: r.car.z, yaw: r.car.yaw, grade: 0, lastVf: 0, accel: 0, smoke: 0 };

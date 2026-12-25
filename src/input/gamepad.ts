@@ -40,6 +40,8 @@ export class Gamepads {
   onUnmapped: (id: string) => void = () => {};
 
   private prev: boolean[] = [];
+  /** Buttons down on every pad at the last poll, by pad index. */
+  private readonly lastDown = new Map<number, boolean[]>();
   private readonly muted = new Set<number>();
   private readonly menuQueue: MenuAction[] = [];
   private readonly raceQueue: RaceButton[] = [];
@@ -59,10 +61,17 @@ export class Gamepads {
       pads = [...(navigator.getGamepads?.() ?? [])];
     } catch { /* blocked by permissions policy */ }
 
+    const isDown = (p: Gamepad) => p.buttons.map((b) => b.pressed || b.value > 0.5);
+    // Some tools show one controller twice, so the current pad keeps control while it is in use,
+    // and another takes over only on a fresh press.
+    const busy = pads.some((p) => p?.connected && p.index === this.index && isDown(p).some(Boolean));
     for (const p of pads) {
-      if (!p?.connected || p.index === this.index) continue;
-      if (p.buttons.some((b) => b.pressed || b.value > 0.5) || (this.index < 0 && p.axes.slice(0, 2).some((a) => Math.abs(a) > 0.6))) this.adopt(p);
+      if (!p?.connected || p.index === this.index || busy) continue;
+      const before = this.lastDown.get(p.index);
+      if (isDown(p).some((d, i) => d && !before?.[i]) || (this.index < 0 && p.axes.slice(0, 2).some((a) => Math.abs(a) > 0.6))) { this.adopt(p); break; }
     }
+    this.lastDown.clear();
+    for (const p of pads) if (p?.connected) this.lastDown.set(p.index, isDown(p));
     const pad = pads.find((p) => p?.connected && p.index === this.index);
     if (!pad) {
       if (this.index >= 0) {
@@ -161,6 +170,17 @@ export class Gamepads {
     this.axesMuted = true;
     this.menuQueue.length = this.raceQueue.length = 0;
     this.neutral();
+  }
+
+  /** Lets held driving controls carry on into the race. Buttons that menus use stay muted. */
+  keepDriving(): void {
+    const map = this.mappingFor(this.id);
+    for (const a of ['accelerate', 'brake', 'steerLeft', 'steerRight'] as PadAction[]) {
+      const b = map[a];
+      if (b.type === 'button' && ![0, 1, 9].includes(b.index)) this.muted.delete(b.index);
+    }
+    this.muted.delete(14);
+    this.muted.delete(15);
   }
 
   private neutral(): void {

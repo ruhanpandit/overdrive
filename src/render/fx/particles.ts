@@ -79,6 +79,11 @@ export class Particles {
     this.points.visible = this.alive > 0;
   }
 
+  clear(): void {
+    this.life.fill(0);
+    this.alive = 0;
+  }
+
   dispose(): void {
     this.points.geometry.dispose();
     (this.points.material as ShaderMaterial).dispose();

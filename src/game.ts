@@ -192,7 +192,7 @@ export class Game implements GameApi {
     this.recorder.reset();
     this.router.clear();
     this.hud.begin(this.race);
-    this.input.mute();
+    this.input.mute(true);
     this.audio.music(def.theme);
     this.audio.startRace(this.race);
     this.race.start();
@@ -222,7 +222,7 @@ export class Game implements GameApi {
     this.paused = false;
     this.hud.root.hidden = false;
     this.router.clear();
-    this.input.mute();
+    this.input.mute(true);
     this.lastFrame = 0;
   }
 

@@ -125,4 +125,10 @@ th, td { text-align: left; padding: 0.3rem 0.6rem; font-weight: 500; } thead th 
 .wrong { top: 24%; font-size: 2rem; font-style: italic; font-weight: 700; padding: 0.3rem 1.4rem; background: #c8102e; color: #fff; text-shadow: none; }
 
 @media (max-width: 900px) { .screen { padding: 1.6rem 1.6rem 3.6rem; } .hints { left: 1.6rem; bottom: 1rem; } .screen-start .list { left: 2rem; } .tip { left: 1.6rem; } .credit { right: 1.6rem; } .screen-cars .info { right: 1.6rem; } .tabs { left: 1.6rem; right: 1.6rem; } }
+@media (max-width: 900px) {
+  .screen-cars .info { left: 1.6rem; right: 1.6rem; top: auto; bottom: 8.8rem; width: auto; transform: none; padding: 0.8rem 1.2rem; }
+  .info p { display: none; } .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; } .stat { margin-top: 0.3rem; }
+  .tabs .item { font-size: 1.05rem; padding: 0.7rem 0.8rem; }
+}
+@media (max-height: 480px) { html { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { .count.show { animation: none; opacity: 1; } .stat .bar i, .message { transition: none; } }

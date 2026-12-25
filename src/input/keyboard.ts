@@ -73,6 +73,11 @@ export class Keyboard {
     this.steer = 0;
   }
 
+  /** Lets held driving keys carry on into the race. */
+  keepDriving(): void {
+    for (const a of ['throttle', 'brake', 'left', 'right'] as const) HELD[a].forEach((k) => this.muted.delete(k));
+  }
+
   clear(): void {
     this.down.clear();
     this.muted.clear();

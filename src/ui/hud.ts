@@ -52,11 +52,13 @@ export class Hud {
     this.map.replaceChildren(el);
     this.posBox.hidden = race.mode === 'trial';
     this.count.textContent = this.message.textContent = '';
-    this.count.className = 'count';
+    this.setCount('');
     this.message.className = 'message';
     this.wrong.hidden = true;
     this.root.hidden = false;
   }
+
+  private countLeft = 0;
 
   say(text: string, kind: 'info' | 'good' = 'info', seconds = 2.4): void {
     this.message.textContent = text;
@@ -65,6 +67,7 @@ export class Hud {
   }
 
   setCount(text: string): void {
+    this.countLeft = text ? 0.95 : 0;
     this.count.textContent = text;
     this.count.className = 'count';
     void this.count.offsetWidth;
@@ -72,6 +75,7 @@ export class Hud {
   }
 
   update(race: Race, best: number, units: Settings['units'], dt: number): void {
+    if (this.countLeft > 0 && (this.countLeft -= dt) <= 0) this.setCount('');
     const p = race.player, trial = race.mode === 'trial';
     this.pos.set(ordinal(p.position));
     this.posOf.set(`/ ${race.cars.length}`);

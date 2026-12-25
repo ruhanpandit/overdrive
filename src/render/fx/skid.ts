@@ -49,6 +49,14 @@ export class SkidMarks {
     this.laid++;
   }
 
+  clear(): void {
+    (this.tint.array as Float32Array).fill(0);
+    this.tint.clearUpdateRanges();
+    this.tint.needsUpdate = true;
+    this.last.clear();
+    this.laid = 0;
+  }
+
   dispose(): void {
     this.mesh.geometry.dispose();
     (this.mesh.material as MeshBasicMaterial).dispose();

@@ -59,7 +59,12 @@ export function trackScreen(g: GameApi): Screen {
     value.textContent = cap(last.difficulty);
     g.store.save();
   };
-  const level = h('button', { class: 'item row', type: 'button', 'data-nav': 'difficulty', 'data-adjust': true, onclick: () => step(1) }, h('span', {}, 'Rivals'), h('span', { class: 'value' }, value));
+  const level = h('button', { class: 'item row', type: 'button', 'data-nav': 'difficulty', 'data-adjust': true, onclick: (ev: Event) => {
+    const e = ev as MouseEvent;
+    // Clicking the left arrow goes back. Keyboard and controller confirm have no pointer position.
+    const r = value.getBoundingClientRect();
+    step(e.detail && e.clientX < r.left + r.width / 2 && e.clientX > r.left - 8 ? -1 : 1);
+  } }, h('span', {}, 'Rivals'), h('span', { class: 'value' }, value));
   level.addEventListener('adjust', (e) => step((e as CustomEvent<number>).detail));
   return {
     name: 'tracks', hints: { move: 'Move', confirm: 'Select', back: 'Back' }, back: () => g.goStart(),
@@ -112,7 +117,7 @@ export function resultsScreen(g: GameApi, s: FinishSummary): Screen {
     h('td', { class: 'num' }, String(r.position)), h('td', {}, r.name), h('td', {}, r.def.name),
     h('td', { class: 'num' }, r.position === 1 ? formatTime(r.finishTime) : `+${(r.finishTime - lead).toFixed(3)}`)));
   return {
-    name: 'results', hints: { move: 'Move', confirm: 'Select' },
+    name: 'results', hints: { move: 'Move', confirm: 'Select', back: 'Menu' }, back: () => g.goStart(),
     el: h('div', {}, h('div', { class: 'panel results' },
       h('h1', {}, `${ordinal(p.position)} place`), h('p', {}, s.race.def.name),
       h('div', { class: 'totals' },
