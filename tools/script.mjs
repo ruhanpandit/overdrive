@@ -1,11 +1,13 @@
-// Reads transcript.txt, the script of story mode, into src/data/script.json: every line, caption, briefing and radio call, word for word.
-//   npm run script        after editing transcript.txt. Then run tools/voices.mjs for new recordings.
-// Only what is said and shown is read. How each shot is filmed lives in src/data/scenes.ts.
+// Reads overdrive-story-transcript.txt, the script of story mode, into src/data/script.json: every line, caption, briefing and radio call, word for word.
+//   npm run script        after editing the transcript. Then run tools/voices.mjs for new recordings.
+// Only what is said and shown is read, pause tags included. How each shot is filmed lives in src/data/film/.
 import { readFileSync, writeFileSync } from 'node:fs';
+
+export const SOURCE = 'overdrive-story-transcript.txt';
 
 export function parse(source) {
   const lines = source.replace(/\r/g, '').split('\n'), out = { episodes: [], scenes: {}, events: {}, missed: {} };
-  let i = lines.findIndex((l) => /^6\. EPISODE 1/.test(l)), ep = 0, scene = null, shot = null, event = null, part = null, kind = null;
+  let i = lines.findIndex((l) => /^\d+\. EPISODE 1:/.test(l)), ep = 0, scene = null, shot = null, event = null, part = null, kind = null;
   const spaces = (l) => l.length - l.trimStart().length;
   /** Joins a wrapped passage: this line and those after it indented at least as deep. */
   const wrapped = (first, deep) => { let t = first; while (lines[i + 1]?.trim() && spaces(lines[i + 1]) >= deep) t += ` ${lines[++i].trim()}`; return t; };
@@ -39,14 +41,14 @@ export function parse(source) {
         if (title) shot.title = title[1];
         if (plate) shot.plate = [plate[1], plate[2] ?? ''];
       } else if (/^ {8}\[/.test(l)) shot.beats.push({ note: wrapped(t, 8).slice(1, -1) });
-      else if ((m = /^ {8}([A-Z][A-Z ]*?)(?: \(([^)]*)\))?:$/.exec(l))) { i++; shot.beats.push({ who: who(m[1]), ...(m[2] ? { how: m[2] } : {}), says: wrapped(lines[i].trim(), 10) }); }
+      else if ((m = /^ {8}([A-Z][A-Z ]*?)(?: \(([^)]*)\))?: +\[[\d:]+\]$/.exec(l))) { i++; shot.beats.push({ who: who(m[1]), ...(m[2] ? { how: m[2] } : {}), says: wrapped(lines[i].trim(), 10) }); }
     }
   }
   return out;
 }
 
 if (process.argv[1]?.endsWith('script.mjs')) {
-  const s = parse(readFileSync('transcript.txt', 'utf8')), shots = Object.values(s.scenes).flat();
+  const s = parse(readFileSync(SOURCE, 'utf8')), shots = Object.values(s.scenes).flat();
   writeFileSync('src/data/script.json', `${JSON.stringify(s, null, 1)}\n`);
   console.log(`${Object.keys(s.scenes).length} scenes, ${shots.length} shots, ${shots.flatMap((x) => x.beats).filter((b) => b.says).length} lines, ${Object.keys(s.events).length} events, ${Object.values(s.events).flatMap((e) => e.radio).length} radio calls.`);
 }

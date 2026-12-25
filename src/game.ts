@@ -2,7 +2,9 @@ import { TextureLoader, SRGBColorSpace, type Texture } from 'three';
 import { AudioSystem } from './audio';
 import { carById, type CarId } from './data/cars';
 import { callDue, DRIVER_CARS, EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, starsFor, starsOf, storyCars, storyStrength, type Call, type StoryEvent } from './data/story';
-import { afterEpisode, beforeEvent, openingOf, sceneCar, spokenSeconds, timing, unseen, type Scene } from './data/scenes';
+import type { Sound, Theme } from './data/film/lang';
+import { clean } from './data/speech';
+import { afterEpisode, beforeEvent, openingOf, sceneCar, SCENES, spokenSeconds, timing, type Scene } from './data/scenes';
 import { trackById, type TrackId } from './data/tracks';
 import { DAMAGE_LEVELS, MAX_STEPS_PER_FRAME, SIM_DT, type DamageLevel } from './data/tuning';
 import { readLayout } from './input/keys';
@@ -269,15 +271,16 @@ export class Game implements GameApi {
     this.stage = 'menu';
     const { theme } = trackById(track), { data } = this.store, owned = storyCars(data.story), car = owned.includes(data.last.car) ? data.last.car : owned[0]!, episode = Number(scene.id[2]) - 1;
     this.audio.music(theme);
-    this.audio.startScene(theme, scene.shots.flatMap((x, i) => timing(scene.id, x, i).steps.flatMap((s) => s.clip ?? [])));
-    this.cutscene = new Cutscene(scene, {
-      film: (view, take, shot, cut) => {
-        this.world?.shoot(view, take, car, episode);
-        const electric = view.at === 'cabin' ? [false] : view.cars.slice(0, 2).map((m) => carById(sceneCar(m.name, car)).electric);
-        this.audio.sceneShot(electric, { title: !cut && !!(shot.title || shot.big && !shot.bigAt), plate: !cut && !!shot.plate, indoors: view.at !== 'road' && view.at !== 'cabin', recap: !!shot.recap });
+    this.audio.startScene(theme, scene.shots.flatMap((x, i) => timing(scene.id, x, i).steps.map((s) => s.clip)));
+    let film: Cutscene | null = null;
+    this.world!.rehearse(car, episode, { sound: (x) => this.audio.cue(x as Sound), music: (x, level) => this.audio.score(x as Theme | null, level), text: (what, on) => film?.text(what, on) });
+    this.cutscene = film = new Cutscene(scene, {
+      film: (take, t, opens) => {
+        const w = this.world!, { set } = take.take;
+        w.shoot(take, t);
+        this.audio.sceneShot(take.events.filter((x) => x.who[0] === '@').map((x) => x.who.slice(1)).filter((x, i, all) => all.indexOf(x) === i).slice(0, 2).map((x) => carById(sceneCar(x, car)).electric), { ...opens, indoors: set !== 'road' && set !== 'cabin' });
       },
-      say: (line, clip) => { this.world?.speaks(line && !unseen(line) ? line.who : ''); this.audio.say(clip); },
-      cue: (what) => { if (this.world?.cue(what)) this.audio.boom(what); else this.audio.cue(what); },
+      say: (clip) => this.audio.say(clip),
     }, () => {
       if (!data.seen.includes(scene.id)) { data.seen.push(scene.id); this.store.save(); }
       this.play(e, reel.slice(1), then);
@@ -474,9 +477,8 @@ export class Game implements GameApi {
       // Another screen may be in front, such as controller setup.
       if (this.router.current !== this.cutscene.screen) { this.audio.hushScene(); return; }
       this.cutscene.tick(dt);
-      if (this.cutscene && this.world) {
-        this.audio.updateScene(dt, this.world.film(dt, this.calm.matches));
-      }
+      // The last line may have ended the scene.
+      if (this.cutscene && this.world?.look) this.audio.updateScene(dt, this.world.film(this.cutscene.now, dt, this.calm.matches, this.cutscene.voice, this.cutscene.minute));
     } else this.world?.cruise(dt);
   }
 
@@ -545,7 +547,7 @@ export class Game implements GameApi {
     if (!callDue(call, { time: race.time, lap: Math.max(0, p.progress) / race.track.n, nextCut: race.nextCut, quiet: -this.onRadio, ahead: (n) => race.cars.some((c) => c.name === n && c.position > p.position) })) return;
     this.calls.shift();
     this.onRadio = spokenSeconds(call.clip, call.says) + 0.5;
-    this.hud.radio(call.who, call.says, this.onRadio + 0.8);
+    this.hud.radio(call.who, clean(call.says), this.onRadio + 0.8);
     this.audio.radio(call.clip);
   }
 
@@ -646,7 +648,7 @@ export class Game implements GameApi {
     } else if (this.world) {
       const cam = this.world.camera.camera, aspect = window.innerWidth / Math.max(1, window.innerHeight);
       if (cam.aspect !== aspect) { cam.aspect = aspect; cam.updateProjectionMatrix(); }
-      this.renderer.render(this.world.scene, cam, this.world.exposure);
+      this.renderer.render(this.world.scene, cam, this.world.exposure, this.world.look, this.cutscene?.now);
     }
   }
 
@@ -671,6 +673,13 @@ export class Game implements GameApi {
       free: (p: [number, number, number], t: [number, number, number]) => { const c = this.world!.camera.camera; c.position.set(...p); c.lookAt(...t); this.draw(); },
       angle: (a: number) => { this.showroom?.setAngle(a); this.showroom?.update(0); },
       renderOnce: () => this.draw(),
+      /** Jumps to a moment of a cutscene, for looking at one shot at a time. */
+      scene: (id: string, shot: number, t: number) => {
+        const s = SCENES.find((x) => x.id === id)!, i = Number(id[2]) - 1, ev = EPISODES[i]!.events[id.endsWith('open') ? 0 : id.endsWith('end') ? 2 : Number(id[4]) - 1]!;
+        this.manual = true;
+        if (this.cutscene?.id !== id) this.play(ev, [[s, ev.track]], () => {});
+        this.cutscene!.jump(shot, t);
+      },
       realtime: () => { this.manual = false; this.lastFrame = 0; },
       info: () => ({ ...this.renderer.info(), audio: this.audio.info() }),
     };

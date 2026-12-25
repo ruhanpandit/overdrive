@@ -5,13 +5,16 @@ import voiceLines from '../../src/data/voiceLines.json';
 import { CARS } from '../../src/data/cars';
 import { callDue, DRIVER_CARS, EPISODES, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, missedLine, STORY_EVENTS, starsFor, storyCars, storyStrength, type StoryProgress } from '../../src/data/story';
 import { afterEpisode, beforeEvent, CAST, openingOf, SCENES, timing } from '../../src/data/scenes';
+import { fault, kindOfSubject, read } from '../../src/data/film/lang';
+import { clean, pieces, type Recording } from '../../src/data/speech';
+import { LOOKS } from '../../src/render/stage/looks';
 import { trackById, TRACKS } from '../../src/data/tracks';
 import { SIM_DT } from '../../src/data/tuning';
 import { validate } from '../../src/save/storage';
 import { idleInput } from '../../src/sim/car';
 import { Race, RIVAL_NAMES } from '../../src/sim/race';
 // @ts-expect-error A plain script without types.
-import { parse } from '../../tools/script.mjs';
+import { parse, SOURCE } from '../../tools/script.mjs';
 
 const idle = idleInput();
 const field = RIVAL_NAMES.map((name) => ({ name, car: DRIVER_CARS[name]! }));
@@ -112,50 +115,70 @@ describe('cutscenes', () => {
   it('has an opening and a closing scene for every episode, and one before every event', () => {
     expect(SCENES).toHaveLength(EPISODES.length * 2 + STORY_EVENTS.length);
     expect(new Set(SCENES.map((x) => x.id)).size).toBe(SCENES.length);
-    EPISODES.forEach((_, i) => { expect(openingOf(i).title).toBeDefined(); expect(afterEpisode(i).shots.length).toBeGreaterThan(1); });
+    EPISODES.forEach((_, i) => { expect(openingOf(i).shots.some((x) => x.title)).toBe(true); expect(afterEpisode(i).shots.length).toBeGreaterThan(1); });
     for (const e of STORY_EVENTS) expect(beforeEvent(e.id).shots.length).toBeGreaterThan(1);
   });
-  it('says exactly what transcript.txt says', () => {
+  const every = SCENES.flatMap((s) => s.shots.map((x, i) => ({ id: s.id, i, x, at: `${s.id} ${i + 1}`, t: timing(s.id, x, i) })));
+  const spoken = every.flatMap(({ x, t }) => t.steps.map((s, k) => ({ clip: s.clip, ...x.lines[k]! })));
+
+  it('says exactly what overdrive-story-transcript.txt says', () => {
     // Changed the transcript? Run `npm run script`, then tools/voices.mjs.
-    expect(script).toEqual(parse(readFileSync('transcript.txt', 'utf8')));
-    const lines = SCENES.flatMap((s) => s.shots.flatMap((x, i) => timing(s.id, x, i).steps.flatMap((t) => t.line?.says ?? [])));
+    expect(script).toEqual(parse(readFileSync(SOURCE, 'utf8')));
     const written = Object.values(script.scenes).flat().flatMap((x) => (x.beats as { says?: string }[]).flatMap((b) => b.says ?? []));
-    expect(lines).toEqual(written);
-    // Nothing on the page was passed over: every quoted name in capitals followed by a colon is somebody's line.
-    const cues = readFileSync('transcript.txt', 'utf8').replace(/\r/g, '').split('\n').filter((l) => /^ {8}[A-Z][A-Z ]*(\([^)]*\))?:$/.test(l)).length;
-    expect(cues).toBeGreaterThanOrEqual(written.length);
-    expect(written.length).toBeGreaterThan(300);
+    expect(spoken.map((l) => l.says)).toEqual(written);
+    expect(every).toHaveLength(159);
+    expect(written).toHaveLength(309);
   });
-  it('only films known people from cameras that suit them', () => {
-    const roads = ['grid', 'front', 'side', 'chase', 'post'], people = ['talk', 'low', 'two', 'over', 'walk', 'crew', 'desk'];
-    for (const { id, shots } of SCENES) for (const [i, x] of shots.entries()) for (const v of x.views) {
-      const at = `${id} ${i + 1} ${v.cam}`;
-      for (const p of v.people) expect(CAST[p.name] ?? /^(You|Kestrel|Halo|Prism|Sable|Rigger|Grace|Morris|Guard|Crew)/.test(p.name), `${at} ${p.name}`).toBeTruthy();
-      for (const c of v.cars) expect(['You', 'Sable', ...RIVAL_NAMES], at).toContain(c.name);
-      if (people.includes(v.cam)) expect(v.people.length, at).toBeGreaterThan(0);
-      if (roads.includes(v.cam)) expect(v.cars.length, at).toBeGreaterThan(0);
-      if (v.cam === 'two' || v.cam === 'over') expect(v.people.length, at).toBeGreaterThanOrEqual(2);
+  it('shows the very words that were recorded, each phrase no sooner than it is heard', () => {
+    const clips = voiceLines as unknown as Record<string, Recording>;
+    for (const { clip, says } of [...spoken, ...STORY_EVENTS.flatMap((e) => e.radio)]) {
+      const r = clips[clip]!, ps = pieces(says, clip);
+      expect(r.text, clip).toBe(says);
+      // The caption is these pieces, one after another. Pause tags are silence and nothing else.
+      expect(ps.map((p) => p.text).join(' ').trim(), clip).toBe(says.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+      expect(clean(says), clip).not.toMatch(/[<>]/);
+      expect(r.parts, clip).toHaveLength(ps.length);
+      ps.forEach((p, k) => {
+        const [a, b] = r.parts[k]!, next = r.parts[k + 1];
+        if (p.text) expect(b, clip).toBeGreaterThan(a);
+        if (next) expect(next[0] - b, `${clip} pause ${k + 1}`).toBeGreaterThanOrEqual(p.rest - 0.02);
+      });
+      expect(r.parts.at(-1)![1], clip).toBeLessThanOrEqual(r.seconds + 0.02);
     }
   });
-  it('gives every shot time: lines never overlap, cuts and sounds come in order and inside the shot', () => {
+  it('has directions that can be read, for people, places and moments that exist', () => {
+    const names = new Set(['You', ...Object.keys(LOOKS)]);
+    for (const { at, x, t } of every) for (const [k, s] of t.stages.entries()) {
+      const placed = new Set<string>();
+      expect(s.from, at).toBeLessThan(t.total);
+      if (k) expect(s.from, at).toBeGreaterThan(t.stages[k - 1]!.from);
+      for (const e of read(s.take.play)) {
+        expect(fault(e), `${at}: ${e.source}`).toBe('');
+        const kind = kindOfSubject(e.who), name = e.who.replace(/^[#@]/, '');
+        if (kind === 'person') expect(names.has(name), `${at} ${name}`).toBe(true);
+        if (kind === 'car') expect(['You', 'Sable', ...RIVAL_NAMES], at).toContain(name);
+        if (['person', 'prop', 'car'].includes(kind) && e.acts.some((a) => ['at', 'on'].includes(a.verb))) placed.add(e.who);
+      }
+      // Nobody acts without being there.
+      for (const e of s.events) if (['person', 'car'].includes(kindOfSubject(e.who))) expect(placed.has(e.who), `${at}: ${e.source}`).toBe(true);
+      for (const e of s.events) expect(e.t, `${at}: ${e.source}`).toBeLessThanOrEqual(t.total + 0.01);
+      expect(s.events.some((e) => e.who === 'cam'), at).toBe(true);
+      void x;
+    }
+  });
+  it('gives every shot time: lines never overlap, and takes come in order', () => {
     let all = 0;
-    for (const { id, shots } of SCENES) for (const [i, x] of shots.entries()) {
-      const t = timing(id, x, i), at = `${id} ${i + 1}`;
+    for (const { at, x, t } of every) {
       all += t.total;
-      t.steps.reduce((end, s) => { expect(s.start, at).toBeCloseTo(end, 6); expect(s.from).toBeGreaterThanOrEqual(s.start); expect(s.end).toBeGreaterThanOrEqual(s.from); return s.end; }, 0);
-      // A shot in which nobody speaks still has to last long enough to be seen.
+      t.steps.reduce((end, s) => { expect(s.start, at).toBeCloseTo(end, 6); expect(s.from).toBeGreaterThanOrEqual(s.start); expect(s.end).toBeGreaterThanOrEqual(s.spoken); return s.end; }, 0);
       expect(t.total, at).toBeGreaterThanOrEqual(t.steps.at(-1)?.end ?? 1.5);
-      expect(t.cuts, at).toHaveLength(x.views.length);
-      t.cuts.forEach((c, k) => expect(c, at).toBeGreaterThanOrEqual(k ? t.cuts[k - 1]! + 0.4 : 0));
-      expect(t.cuts.at(-1), at).toBeLessThan(t.total);
-      for (const c of t.cues) expect(c.t, `${at} ${c.what}`).toBeLessThanOrEqual(t.total);
-      for (const s of t.steps) if (s.line) expect(CAST[s.line.who], `${at} ${s.line.who}`).toBeDefined();
+      for (const l of x.lines) expect(CAST[l.who], `${at} ${l.who}`).toBeDefined();
     }
     expect(all / 60).toBeGreaterThan(20);
-    expect(all / 60).toBeLessThan(45);
+    expect(all / 60).toBeLessThan(60);
   });
   it('introduces everybody, recaps and teases', () => {
-    const plates = SCENES.flatMap((s) => s.shots.flatMap((x) => x.plate?.[0] ?? []));
+    const plates = SCENES.flatMap((s) => s.shots.flatMap((x) => x.plate?.name ?? []));
     for (const who of ['Juno', 'Vega', 'Onyx', 'Kestrel', 'Prism', 'Halo', 'Vane', 'Sable']) expect(plates, who).toContain(who);
     expect(CAST.Juno!.role).toContain('Host');
     EPISODES.forEach((_, i) => {
@@ -166,9 +189,9 @@ describe('cutscenes', () => {
       expect(afterEpisode(i - 1).shots.at(-1)!.big).toBe('NEXT TIME');
     });
   });
-  it('has an up-to-date recording of every line and radio call, one voice per person and two for Juno', () => {
+  it('has an up-to-date recording of every line and radio call, one voice per person and three ways of speaking for Juno', () => {
     const clips = voiceLines as Record<string, { text: string; voice: string; seconds: number }>, voices: Record<string, Set<string>> = {}, wanted: { clip: string; who: string; says: string }[] = [];
-    for (const { id, shots } of SCENES) shots.forEach((x, i) => { for (const s of timing(id, x, i).steps) if (s.line) wanted.push({ clip: s.clip!, ...s.line }); });
+    wanted.push(...spoken);
     for (const e of STORY_EVENTS) wanted.push(...e.radio);
     for (const { clip, who, says } of wanted) {
       const v = clips[clip];
@@ -177,18 +200,20 @@ describe('cutscenes', () => {
       expect(existsSync(`public/assets/voice/${clip}.mp3`), clip).toBe(true);
       expect(statSync(`public/assets/voice/${clip}.mp3`).size / 5000, clip).toBeCloseTo(v!.seconds, 1);
       // Nobody gabbles, and no recording is cut short: at most 6 words a second.
-      expect(v!.seconds, `${clip} ${says}`).toBeGreaterThan(says.split(' ').length / 6);
+      expect(v!.seconds, `${clip} ${says}`).toBeGreaterThan(clean(says).split(' ').length / 6);
       (voices[who] ??= new Set()).add(v!.voice.split(' ').slice(0, 3).join(' '));
     }
     expect(new Set(wanted.map((w) => w.clip)).size).toBe(wanted.length);
     expect(Object.keys(clips).sort()).toEqual(wanted.map((w) => w.clip).sort());
     expect(readdirSync('public/assets/voice')).toHaveLength(wanted.length);
-    for (const [who, v] of Object.entries(voices)) expect(v.size, who).toBe(who === 'Juno' ? 2 : 1);
-    const every = Object.values(voices).flatMap((v) => [...v]);
-    expect(new Set(every).size).toBe(every.length);
-    // The other Juno is kept back for the end of episode 4.
+    for (const [who, v] of Object.entries(voices)) expect(v.size, who).toBe(who === 'Juno' ? 3 : 1);
+    // On air, off air, and once, right at the end of the season, somewhere in between.
+    expect(Object.keys(clips).filter((c) => clips[c]!.voice.startsWith('bf_emma 0.98 0.94'))).toEqual(['ep6-end-20-1']);
+    const used = Object.values(voices).flatMap((v) => [...v]);
+    expect(new Set(used).size).toBe(used.length);
+    // The other Juno is kept back for the end of episode 4, and is heard again in the recap after it.
     const real = clips['ep4-end-2-1']!.voice.split(' ').slice(0, 3).join(' ');
-    expect(Object.keys(clips).filter((c) => clips[c]!.voice.startsWith(real)).every((c) => /^ep(4|6)-end/.test(c))).toBe(true);
+    expect(Object.keys(clips).filter((c) => clips[c]!.voice.startsWith(real)).every((c) => /^ep(4|6)-end|^ep5-open-1-2$/.test(c))).toBe(true);
   });
   it('remembers which ones have played and ignores anything else in a save', () => {
     expect(validate({ version: 1, seen: ['ep1-open', 'nope', 7, 'ep2-3', 'open-1'] }).seen).toEqual(['ep1-open', 'ep2-3']);

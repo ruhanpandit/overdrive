@@ -1,4 +1,5 @@
 import { carById } from '../../data/cars';
+import { clean } from '../../data/speech';
 import {
   EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets, KIND_NAMES, KNOCKOUT, MAIN_NEEDS, MAX_STARS, SHOW, starsOf, STORY_EVENTS, storyStrength, totalStars,
   missedLine, type Line, type Stars, type StoryEvent,
@@ -15,7 +16,7 @@ import { damageRow, row, strengthRow, unitsRow } from './settings';
 export interface StoryOutcome { event: StoryEvent; race: Race; stars: Stars; strength: number; /** What this result opened, in plain words. */ opened: string[]; champion: boolean }
 
 const stars = (n: number, of = 3) => h('span', { class: 'stars', role: 'img', 'aria-label': `${n} of ${of} stars` }, ...Array.from({ length: of }, (_, i) => h('i', { class: i < n ? 'on' : '' })));
-const says = (lines: Line[]) => h('dl', { class: 'says' }, ...lines.flatMap((l) => [h('dt', {}, l.who === 'Juno' ? 'Juno, your host' : l.who), h('dd', {}, l.says)]));
+const says = (lines: Line[]) => h('dl', { class: 'says' }, ...lines.flatMap((l) => [h('dt', {}, l.who === 'Juno' ? 'Juno, your host' : l.who), h('dd', {}, clean(l.says))]));
 /** So the same consolation is not heard twice running. */
 let lastMissed = '';
 

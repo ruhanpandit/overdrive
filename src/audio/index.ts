@@ -1,3 +1,4 @@
+import type { Sound, Theme } from '../data/film/lang';
 import type { ThemeId } from '../data/tracks';
 import type { Race } from '../sim/race';
 import { EngineVoice } from './engine';
@@ -55,7 +56,8 @@ export class AudioSystem {
     if (!this.mix) return;
     const t = this.mix.ctx.currentTime;
     this.mix.master.gain.setTargetAtTime(v.master ** 1.6, t, 0.02);
-    this.mix.music.gain.setTargetAtTime(v.music ** 1.6 * (this.scene ? 0.22 : 0.55), t, 0.02);
+    this.mix.music.gain.setTargetAtTime(this.scene ? 0 : v.music ** 1.6 * 0.55, t, 0.02);
+    if (this.scene) this.scene.score.volume = v.music ** 1.6 * 0.9;
     this.mix.effects.gain.setTargetAtTime(v.effects ** 1.6 * 0.9, t, 0.02);
   }
 
@@ -144,7 +146,7 @@ export class AudioSystem {
     }
   }
 
-  /** Starts the sound of a cutscene and fetches its voices. The music steps back until `endScene`. */
+  /** Starts the sound of a cutscene and fetches its voices. The track's own music is silent until `endScene`. */
   startScene(theme: ThemeId, clips: string[]): void {
     this.endScene();
     const m = this.mix;
@@ -159,16 +161,9 @@ export class AudioSystem {
     this.scene?.shot(electric, opts);
   }
 
-  /** An explosion of some kind. */
-  boom(what = 'boom'): void {
-    if (!this.mix) return;
-    const big = what === 'hill' || what === 'span' ? 1.6 : 1;
-    blip(this.mix, 92 / big, 1.5 * big, 0.8, 'sine', 24);
-    burst(this.mix, 1500, 1.7 * big, 0.75);
-    burst(this.mix, 4200, 0.35, 0.3, 'bandpass');
-  }
-
-  cue(what: string): void { this.scene?.cue(what); }
+  cue(what: Sound): void { this.scene?.cue(what); }
+  /** A theme, or how loud it is. */
+  score(theme: Theme | null, level: number | null): void { const s = this.scene?.score; if (theme) { s?.play(theme); s?.level(level ?? 1); } else if (level !== null) s?.level(level); }
 
   /** Speaks a line, or falls silent without one. */
   say(clip: string): void {
@@ -245,6 +240,6 @@ export class AudioSystem {
   }
 
   info() {
-    return { state: this.mix?.ctx.state ?? 'off', sources: this.mix?.sources ?? 0, song: this.playing?.theme ?? null, scene: !!this.scene, spoken: this.spoken };
+    return { state: this.mix?.ctx.state ?? 'off', sources: this.mix?.sources ?? 0, song: this.playing?.theme ?? null, scene: !!this.scene, score: this.scene?.score.playing ?? null, spoken: this.spoken };
   }
 }

@@ -1,91 +1,92 @@
 import { carById } from '../../data/cars';
-import { CAST, onAir, timing, type Line, type Scene, type Shot, type Timing, type View } from '../../data/scenes';
+import type { Stage, Timing } from '../../data/film/lang';
+import { CAST, onAir, standing, timing, unseen, type Line, type Scene, type Shot } from '../../data/scenes';
+import { pieces } from '../../data/speech';
 import { DRIVER_CARS } from '../../data/story';
 import { h } from '../dom';
 import type { Screen } from '../router';
 
 /** What the player hands on to the picture and the sound. */
 export interface Crew {
-  /** A new view. `cut` counts from 0 within the shot. `back` stands at the back of the set. */
-  film(view: View, take: { n: number; roll?: [number, number]; back?: string }, shot: Shot, cut: number): void;
-  /** Somebody starts a line, or everybody is silent. */
-  say(line: Line | null, clip: string): void;
-  cue(what: string): void;
+  /** A new take, joined `t` seconds into its shot. */
+  film(take: Stage, t: number, opens: { title: boolean; plate: boolean }): void;
+  /** Somebody starts a line, or nobody. */
+  say(clip: string): void;
 }
-/** Tricks of the picture, which have to happen even if the moment is skipped. */
-const PICTURE = ['lost', 'dark', 'bright'];
+/** How long a line stays up once it has been said, and the longest silence it stays up through. */
+const LINGERS = 1.1, BRIDGES = 1.6;
 
 /** Plays one scene. Confirm moves on to the next line, back skips the rest. */
 export class Cutscene {
   readonly screen: Screen;
-  private readonly bubble = h('button', { class: 'caption', type: 'button', 'data-nav': 'next', 'data-initial': true, onclick: () => this.tap() });
+  private readonly words = h('span', {});
+  private readonly bubble = h('button', { class: 'caption', type: 'button', 'data-nav': 'next', 'data-initial': true, onclick: () => this.tap() }, this.words);
   private readonly plate = h('div', { class: 'plate' });
+  private readonly title = h('div', { class: 'title' });
   private readonly big = h('div', { class: 'shout', 'aria-hidden': true });
   private readonly badge = h('p', { class: 'on-air' }, h('b', {}, 'Live'));
   private readonly clock = h('div', { class: 'minute num', 'aria-hidden': true });
-  private time: Timing = { steps: [], cuts: [0], cues: [], total: 0 };
+  private time: Timing = { steps: [], stages: [], clock: [], total: 0 };
   private index = -1;
   private t = 0;
-  private cut = 0;
-  private cued = 0;
-  /** Which step this is, twice over, plus one once its line has begun. */
-  private said = -1;
+  private take = -1;
   private shown = 0;
+  private spoken = -1;
+  private caption = '';
+  /** What is written over the picture, unless the directions say otherwise. */
+  private readonly texts: Record<string, boolean> = {};
   private over = false;
 
   constructor(private readonly scene: Scene, private readonly crew: Crew, private readonly done: () => void) {
     this.screen = {
       name: 'scene', hints: { confirm: 'Next', back: 'Skip scene' }, back: () => this.finish(),
-      el: h('div', {}, h('div', { class: 'veil', 'aria-hidden': true }), this.badge, !!scene.title && h('div', { class: 'title' }, h('small', {}, scene.title.over), h('h1', {}, scene.title.name)), this.big, this.plate, this.clock,
+      el: h('div', {}, this.badge, this.title, this.big, this.plate, this.clock,
         h('div', { class: 'speech' }, this.bubble), h('button', { class: 'skip', type: 'button', 'data-nav': 'skip', onclick: () => this.finish() }, 'Skip scene')),
     };
   }
 
   private get shot(): Shot { return this.scene.shots[this.index]!; }
+  /** Seconds into the shot. */
+  get now(): number { return this.t; }
+  get id(): string { return this.scene.id; }
+  /** To a moment of any shot, counted from 0. */
+  jump(shot: number, t: number): void { this.index = shot - 1; this.nextShot(); this.t = Math.min(t, this.time.total - 0.01); this.take = -1; this.run(); }
 
   start(): void { this.nextShot(); }
 
   private nextShot(): void {
     if (++this.index >= this.scene.shots.length) return this.finish();
-    const { shot } = this, { el } = this.screen;
+    const { shot } = this, acts = shot.plan.takes.map((x) => x.play).join('\n'), directed = (what: string) => new RegExp(`\\btext\\b.*\\b${what}=1`).test(acts);
     this.time = timing(this.scene.id, shot, this.index);
-    this.t = this.cut = this.cued = 0;
-    this.said = -1;
-    el.classList.remove('lost', 'dark');
-    el.classList.toggle('recap', !!shot.recap);
-    el.classList.toggle('titled', !!shot.title);
-    el.classList.toggle('tipped', !!shot.cues?.some((c) => c[2] === 'tip'));
-    this.caption(null);
-    this.big.replaceChildren();
-    this.plate.hidden = !shot.plate;
-    if (shot.plate) { const [name, role] = shot.plate, car = DRIVER_CARS[name!]; this.plate.replaceChildren(h('b', {}, name!), role ? h('span', {}, role) : '', car && name !== 'Sable' ? h('small', {}, carById(car).name) : ''); }
-    this.clock.hidden = !shot.clock;
-    this.film();
+    this.t = 0;
+    this.take = this.spoken = -1;
+    // Words that the directions bring in later start hidden. Everything else is there from the first frame.
+    for (const what of ['big', 'title', 'plate', 'clock', 'caption']) this.texts[what] = !directed(what);
+    this.texts.live = true;
+    this.big.replaceChildren(shot.big ? h('b', {}, shot.big) : '');
+    this.title.replaceChildren(...(shot.title ? [h('small', {}, shot.title.over), h('h1', {}, shot.title.name)] : []));
+    if (shot.plate) { const { name, role } = shot.plate, car = DRIVER_CARS[name]; this.plate.replaceChildren(h('b', {}, name), role ? h('span', {}, role) : '', car ? h('small', {}, carById(car).name) : ''); }
+    this.crew.say('');
     this.run();
   }
 
-  /** Films the current view again, also after the graphics came back. */
-  refilm(): void { if (this.shot) this.film(); }
+  /** From the directions: shows or hides something written over the picture. */
+  text(what: string, on: boolean): void { this.texts[what] = on; }
+  /** Films the current take again, also after the graphics came back. */
+  refilm(): void { const s = this.time.stages[this.take]; if (s) this.crew.film(s, this.t, { title: false, plate: false }); }
 
-  private film(): void {
-    const { shot } = this, v = shot.views[this.cut]!;
-    this.badge.hidden = !onAir(shot, v);
-    this.crew.film(v, { n: this.index + this.cut * 0.37, roll: shot.roll, back: this.backOf(v) }, shot, this.cut);
+  /** Who is speaking this very moment. Mouths close in the pauses. */
+  get voice(): { who: string; loud: number } {
+    const { steps } = this.time, i = steps.findLastIndex((s) => this.t >= s.from), s = steps[i], line = this.shot?.lines[i];
+    if (!s || !line || unseen(line)) return { who: '', loud: 0 };
+    return { who: line.who, loud: s.parts.some(([a, b]) => this.t - s.from >= a && this.t - s.from < b - 0.05) ? 1 : 0 };
   }
-
-  /** Two people talking keep their places all scene long, whoever is on camera. */
-  private backOf(v: View): string | undefined {
-    if (v.cam !== 'over') return undefined;
-    const pair = v.people.slice(0, 2).map((p) => p.name).sort().join(), same = this.scene.shots.flatMap((s) => s.views).filter((x) => x.cam === 'over' && x.at === v.at && x.people.slice(0, 2).map((p) => p.name).sort().join() === pair);
-    return (same.find((x) => x.props.length) ?? same[0])?.people[0]!.name;
-  }
-
-  private caption(line: Line | null): void {
-    // Always say what somebody does, so a voice over other pictures is never a mystery.
-    if (line) this.bubble.replaceChildren(h('span', { 'aria-live': 'polite' }, h('b', {}, line.who, h('small', {}, /radio/.test(line.how ?? '') ? 'Over the radio' : CAST[line.who]!.role)), h('span', {}, line.says)));
-    else this.bubble.replaceChildren(h('span', { 'aria-hidden': true }, h('span', {}, '')));
-    this.bubble.classList.toggle('long', (line?.says.length ?? 0) > 150);
-    this.bubble.setAttribute('aria-label', line ? `${line.who}: ${line.says}` : 'Next');
+  /** The number on the clock, if this shot has one. */
+  get minute(): number | null {
+    const { clock } = this.time, i = clock.findLastIndex(([t]) => this.t >= t);
+    if (i < 0) return null;
+    const [t0, a] = clock[i]!, next = clock[i + 1];
+    return Math.max(0, Math.ceil(next ? a + (next[1] - a) * Math.min(1, (this.t - t0) / Math.max(0.01, next[0] - t0)) : a));
   }
 
   tick(dt: number): void {
@@ -93,39 +94,49 @@ export class Cutscene {
     if (this.t >= this.time.total) this.nextShot(); else this.run();
   }
 
-  /** Does everything that is due by now. */
-  private run(skipping = false): void {
-    const { t, time: { steps, cuts, cues, total }, shot } = this, { el } = this.screen;
-    for (let c = this.cut + 1; c < cuts.length && t >= cuts[c]!; c++) { this.cut = c; this.film(); }
-    for (; this.cued < cues.length && t >= cues[this.cued]!.t; this.cued++) {
-      const { what } = cues[this.cued]!;
-      if (PICTURE.includes(what)) { el.classList.toggle('dark', what === 'dark'); if (what === 'lost') el.classList.add('lost'); if (what === 'lost') this.badge.hidden = true; }
-      else if (!skipping) this.crew.cue(what);
+  /** Brings the picture, the voice and the writing up to this moment. */
+  private run(): void {
+    const { t, shot, texts, time: { steps, stages } } = this, take = stages.findLastIndex((s) => t >= s.from);
+    if (take !== this.take) {
+      const first = this.take < 0;
+      this.take = take;
+      this.crew.film(stages[take]!, t, { title: first && !!(shot.title || shot.big), plate: first && !!shot.plate });
     }
-    // Two phases to each step: the silence, then the line.
-    const i = steps.findLastIndex((s) => t >= s.start), now = steps[i], phase = now ? i * 2 + (now.line && t >= now.from ? 1 : 0) : -1;
-    if (now && phase !== this.said) {
-      this.said = phase;
-      const speaks = phase % 2 === 1;
-      if (speaks) { this.shown = performance.now(); this.caption(now.line!); }
-      // A long silence takes the last caption away. A short one leaves it up.
-      else if (!now.line || now.from - now.start > 1.2) this.caption(null);
-      this.crew.say(speaks ? now.line! : null, speaks ? now.clip! : '');
-    }
-    if (shot.big && !this.big.childElementCount && t >= (shot.bigAt ?? 0)) this.big.replaceChildren(h('b', {}, shot.big));
-    if (shot.cues?.some((c) => c[2] === 'bright')) this.plate.hidden = this.cued < cues.length;
-    if (shot.clock) { const [a, b] = shot.clock; this.clock.textContent = String(Math.max(0, Math.ceil(a + (b - a) * Math.min(1, t / total)))); }
+    const i = steps.findLastIndex((s) => t >= s.from), s = steps[i];
+    if (i !== this.spoken) { this.spoken = i; this.shown = performance.now(); if (s) this.crew.say(s.clip); }
+    const next = steps[i + 1], up = s && texts.caption && (t < s.spoken + LINGERS || !!next && next.from - s.spoken < BRIDGES);
+    this.write(up ? shot.lines[i]! : null, s ? t - s.from : 0, s?.clip ?? '', s?.parts ?? []);
+    this.badge.hidden = !texts.live || !onAir(shot, shot.plan.takes[take]!);
+    this.big.hidden = !shot.big || !texts.big;
+    this.title.hidden = !shot.title || !texts.title;
+    this.plate.hidden = !shot.plate || !texts.plate;
+    const n = this.minute;
+    this.clock.hidden = n === null || !texts.clock;
+    if (n !== null) this.clock.textContent = String(n);
   }
 
-  /** On to the next line: through the silence before one that has not been heard yet, or past the one being spoken. */
+  /** Words come up as they are spoken: nothing after a pause can be read before it is heard. */
+  private write(line: Line | null, into: number, clip: string, parts: [number, number][]): void {
+    const heard = parts.filter(([a]) => into >= a - 0.02).length, key = line ? `${clip} ${heard}` : '';
+    if (key === this.caption) return;
+    this.caption = key;
+    // Always say what somebody does, so a voice over other pictures is never a mystery.
+    if (line) {
+      const ps = pieces(line.says, clip);
+      this.words.replaceChildren(h('b', {}, line.who, h('small', {}, standing(line) || CAST[line.who]!.role)), h('span', {}, ...ps.map((p, k) => h('span', { class: k < heard ? '' : 'later', 'aria-hidden': k >= heard }, p.text + (k < ps.length - 1 ? ' ' : '')))));
+      this.bubble.classList.toggle('long', line.says.length > 170);
+    } else this.words.replaceChildren('');
+    this.words.toggleAttribute('aria-live', !!line);
+    this.bubble.setAttribute('aria-label', line ? `${line.who}: ${pieces(line.says).slice(0, heard).map((p) => p.text).join(' ')}` : 'Next');
+  }
+
+  /** On to the next line, or the next shot after the last one. */
   next(): void {
-    const { steps } = this.time, i = steps.findIndex((s) => this.t < s.end), now = steps[i];
-    if (!now) return this.nextShot();
-    const to = this.t < now.from && now.line ? now.from : steps[i + 1]?.start;
+    const to = this.time.steps.find((s) => s.from > this.t + 0.05)?.from;
+    this.crew.say('');
     if (to === undefined) return this.nextShot();
     this.t = to;
-    this.crew.say(null, '');
-    this.run(true);
+    this.run();
   }
 
   /** The press that opened the scene, or a double tap, must not eat a line. */

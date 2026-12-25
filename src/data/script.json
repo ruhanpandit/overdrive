@@ -32,7 +32,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "Last lap! Last lap, and I'm reading this off the board because I don't trust my own eyes. Sable leads. Sable leads Onyx!"
+      "says": "This is the last lap! <pause> I'm reading this off the board because I don't trust my own eyes. <pause> Sable is leading. <short pause> Sable is leading <short pause> Onyx!"
      }
     ],
     "big": "LAST SEASON. THE FINAL"
@@ -41,12 +41,13 @@
     "beats": [
      {
       "who": "Sable",
+      "how": "grinning",
       "says": "How's the weather?"
      },
      {
       "who": "Vega",
       "how": "over the radio",
-      "says": "It's dry. It's been dry all night. You ask me that every single race."
+      "says": "It's dry. <short pause> It's been dry all night. <pause> You ask me that every single race."
      },
      {
       "who": "Sable",
@@ -59,12 +60,12 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "Four corners left. Nobody's taken this off Onyx in three years, not one driver, and Sable's about to..."
+      "says": "Four corners left. Nobody's taken this off Onyx in three years, not one driver, and <short pause> Sable's about to..."
      },
      {
       "who": "Juno",
-      "how": "voice-over, after the gap",
-      "says": "Turn nine! Turn nine coming up!"
+      "how": "voice-over, after the gap, too loud, covering",
+      "says": "So! <short pause> Turn nine coming up!"
      }
     ]
    },
@@ -72,13 +73,13 @@
     "beats": [
      {
       "who": "Vega",
-      "how": "over the radio",
-      "says": "Sable?"
+      "how": "over the radio, unsure",
+      "says": "Sable? <long pause>"
      },
      {
       "who": "Vega",
-      "how": "over the radio",
-      "says": "Sable, ask me about the weather."
+      "how": "over the radio, very quiet",
+      "says": "Sable. <pause> Ask me about the weather."
      }
     ],
     "big": "SIGNAL LOST"
@@ -87,7 +88,8 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "Hello! Hello, good evening, sit down, put your phone away. I'm Juno and this is Overdrive Live!"
+      "how": "big, working the room",
+      "says": "Hello, hello! <pause> Good evening! Sit down, everybody, sit down! <pause> I'm Juno, <short pause> and this is Overdrive Live!"
      }
     ],
     "big": "ONE YEAR LATER",
@@ -100,13 +102,13 @@
     "beats": [
      {
       "who": "Juno",
-      "how": "voice-over",
-      "says": "A year ago tonight we lost Sable, right here. The inquiry found a fault in the battery. We, um. We miss them very much."
+      "how": "voice-over, softly, reading",
+      "says": "A year ago tonight we lost Sable, right here. <pause> The inquiry found a fault in the battery. We, um. <pause> We miss them very much."
      },
      {
       "who": "Juno",
-      "how": "voice-over, next card",
-      "says": "Now! Six places on the grid tonight, and a brand new face in one of them!"
+      "how": "voice-over, next card, instantly bright",
+      "says": "Now! <short pause> Six places on the grid tonight, and a brand new face in one of them!"
      }
     ],
     "title": "Episode 1: Late Entry"
@@ -124,11 +126,11 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "Oh. You're not noodles. Hi. Vega. They said four o'clock, and then they said you weren't coming, and then this turned up, and where it says \"name\" it just says T.B.C."
+      "says": "Oh. <pause> You're not noodles. <pause> Hi. <short pause> Vega. <pause> They said four o'clock, <short pause> and then they said you weren't coming, and then this turned up, and where it says \"name\" it just says <short pause> T.B.C."
      },
      {
       "who": "Vega",
-      "says": "So I've been calling you T.B.C. In my head. We can fix that."
+      "says": "So I've been calling you T.B.C. In my head. <pause> We can fix that."
      }
     ],
     "plate": [
@@ -140,11 +142,13 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "No, use it. Please. It's been empty a year and it's driving me nuts."
+      "how": "quick",
+      "says": "No, use it. <short pause> Please. <short pause> It's been empty a year and it's driving me nuts."
      },
      {
       "who": "Vega",
-      "says": "People are going to tell you I signed off that battery. I did. I'd sign it off again. It was a good battery."
+      "how": "rehearsed",
+      "says": "People are going to tell you I signed off that battery. <pause> I did. I'd sign it off again. <short pause> It was a good battery."
      }
     ]
    },
@@ -152,7 +156,7 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "Okay. Do you want to sit in it?"
+      "says": "Okay. <pause> Do you want to sit in it?"
      }
     ]
    }
@@ -163,12 +167,12 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "You know Onyx, four titles, hasn't smiled since the second one. Kestrel, eleven crashes last year, and I've been asked to say none of them were deliberate. Vega's back for Bay 6, which I think is very brave."
+      "says": "You know Onyx. <short pause> Four titles, hasn't smiled since <short pause> the second one. <pause> Kestrel! <short pause> Eleven crashes last year, <short pause> and I've been asked to say none of them were deliberate. <pause> Vega's back for Bay 6, <short pause> which I think is very brave."
      },
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "Prism, who would like you to know this is being recorded. And Halo! We did an interview with Halo. It was nine seconds long."
+      "says": "Prism, who would like you to know this is being recorded. <pause> And Halo! <short pause> We did an interview with Halo. <pause> It was nine seconds long."
      }
     ]
    },
@@ -177,17 +181,17 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "And in sixth, for Bay 6, it's..."
+      "says": "And in sixth place, <short pause> for Bay 6, <short pause> it's... <long pause>"
      },
      {
       "who": "Juno",
       "how": "voice-over, hand over the microphone",
-      "says": "Is that a name? Is that how you say it?"
+      "says": "Is that a name? <pause> Is that how you say it?"
      },
      {
       "who": "Juno",
-      "how": "voice-over",
-      "says": "T.B.C., everybody!"
+      "how": "voice-over, committing to it",
+      "says": "T.B.C., <short pause> everybody!"
      }
     ],
     "plate": [
@@ -207,7 +211,8 @@
      },
      {
       "who": "Vane",
-      "says": "Did it? Well, it's a nice car, no sense wasting it. What's Longshot giving on them?"
+      "how": "mildly",
+      "says": "Did it? <pause> Well, it's a nice car, no sense wasting it. <short pause> What's Longshot giving on them?"
      },
      {
       "who": "Pell",
@@ -215,7 +220,7 @@
      },
      {
       "who": "Vane",
-      "says": "Put that on the screen. People love that. And keep a camera on Vega's face tonight, would you? All night. Thanks, love."
+      "says": "Put that on the screen. People love that. <pause> And keep a camera on Vega's face tonight, would you? <short pause> All night. <short pause> Thanks, love."
      }
     ],
     "plate": [
@@ -229,7 +234,8 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "Tomorrow, T.B.C. does two laps all alone at the Oval, so that the... so that the insurance people can watch. That can't be the exciting version. Is there an exciting version?"
+      "how": "reading it for the first time",
+      "says": "Tomorrow, T.B.C. does two laps all alone at the Oval, so that the... <pause> so that the insurance people can watch. That can't be the exciting version. <pause> Is there an exciting version?"
      }
     ]
    },
@@ -237,11 +243,11 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "See the gap? That was Sable. Thirty-one two."
+      "says": "See the gap? <pause> That was Sable. <pause> Thirty-one two."
      },
      {
       "who": "Vega",
-      "says": "They took it down the next morning. Not the week after. The next morning. I was still wearing the same clothes."
+      "says": "They took it down the next morning. <short pause> Not the week after. <short pause> The <short pause> next morning. <pause> I was still wearing the same clothes."
      }
     ]
    },
@@ -249,7 +255,8 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "The report said \"out of respect.\" Go on. Go and put something in the gap."
+      "how": "flat",
+      "says": "The report said \"out of respect.\" <long pause> Go on. <short pause> Go and put something in the gap."
      }
     ]
    }
@@ -264,8 +271,8 @@
      },
      {
       "who": "Juno",
-      "how": "voice-over, after the bang",
-      "says": "That was a test! That's what a test sounds like!"
+      "how": "voice-over, shouting over the bang",
+      "says": "That was a test! <pause> That's what a test sounds like!"
      }
     ]
    },
@@ -273,11 +280,11 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "They have given you the number as well. I did not think they would do that."
+      "says": "They have given you the number as well. <pause> I did not think they would do that."
      },
      {
       "who": "Onyx",
-      "says": "I was half a second behind. There was no time to stop. I drove through it."
+      "says": "I was half a second behind. There was no time to stop. <pause> I drove through it."
      }
     ],
     "plate": [
@@ -289,11 +296,12 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "I carried the coffin. There was nothing in it, you understand. They had not found anything to put in. It weighed as much as a coffin weighs."
+      "how": "low, no expression",
+      "says": "I carried the coffin. <pause> There was nothing in it, you understand. They had not found anything to put in. It weighed as much as a coffin weighs."
      },
      {
       "who": "Onyx",
-      "says": "I would do some other job, if I were you."
+      "says": "I would do some other job, <short pause> if I were you."
      }
     ]
    },
@@ -301,11 +309,11 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "What did they want? Did they say something to you?"
+      "says": "What did they want? <pause> Did they say something to you?"
      },
      {
       "who": "Vega",
-      "says": "Because Onyx hasn't said a word to me since the funeral. I've said hello to that person about sixty times."
+      "says": "Because Onyx hasn't said a word to me since the funeral. <pause> I've said hello to that person about sixty times."
      }
     ]
    }
@@ -315,12 +323,12 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "And how do you feel?"
+      "says": "And how <short pause> do you feel? <long pause>"
      },
      {
       "who": "Juno",
-      "how": "after a while",
-      "says": "They feel great! Goodnight, everybody!"
+      "how": "giving up",
+      "says": "They feel great! <pause> Goodnight, everybody!"
      }
     ]
    },
@@ -328,10 +336,12 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "That's not ours. Ours is over there. That's..."
+      "how": "mouth full",
+      "says": "That's not ours. <short pause> Ours is over there. <pause> That's..."
      },
      {
       "who": "Vega",
+      "how": "barely audible",
       "says": "That's been switched off for a year."
      }
     ]
@@ -341,7 +351,7 @@
      {
       "who": "Unknown",
       "how": "over the radio",
-      "says": "Bay 6. Don't answer, I can't stay on. Somebody's going to be nice to you soon. They'll offer to make a race easy. Say no. They keep a list of who says yes."
+      "says": "Bay 6. <short pause> Don't answer, I can't stay on. <pause> Somebody's going to be nice to you soon. They'll offer to make a race easy. <short pause> Say no. <short pause> They keep a list of who says yes."
      },
      {
       "who": "Unknown",
@@ -355,10 +365,11 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "They played that on the news. \"How's the weather.\" They played it for weeks. Anybody could know that."
+      "says": "They played that on the news. <short pause> \"How's the weather.\" <pause> They played it for weeks. <pause> Anybody could know that."
      },
      {
       "who": "Vega",
+      "how": "voice goes",
       "says": "That's a really sick thing to do to someone."
      }
     ]
@@ -367,7 +378,7 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "Half now. Half when it's done."
+      "says": "Half now. <pause> Half when it's done."
      }
     ],
     "big": "NEXT TIME",
@@ -403,7 +414,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "Welcome to the desert! The sun goes down at seven forty and we're paying for it by the minute, so let's get on."
+      "says": "Welcome to the desert! <short pause> The sun goes down at seven forty and we're paying for it by the minute, so let's get on."
      }
     ],
     "title": "Episode 2: Hard Contact"
@@ -412,15 +423,15 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "How are the kids? How's the truck?"
+      "says": "How are the kids? <short pause> How's the truck?"
      },
      {
       "who": "Kestrel",
-      "says": "Kids are fine. Truck's yours till March."
+      "says": "Kids are fine. <pause> Truck's yours till March."
      },
      {
       "who": "Vane",
-      "says": "No, no, it's the bank's. I just signed for you. Listen, I've got a problem, and it's a lovely one. People like the new driver."
+      "says": "No, no, it's the bank's. <short pause> I just signed for you. <pause> Listen, I've got a problem, <short pause> and it's a lovely one. People like the new driver."
      }
     ],
     "plate": [
@@ -432,7 +443,7 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "It's a good story. Nobody from nowhere. But it's all going up, isn't it, up and up. It needs a bad bit in the middle."
+      "says": "It's a good story. <short pause> Nobody from nowhere. But it's all going up, isn't it, up and up. <pause> It needs a bad bit in the middle."
      },
      {
       "who": "Kestrel",
@@ -440,7 +451,7 @@
      },
      {
       "who": "Vane",
-      "says": "In the wall and walking away from it. Kestrel. I'm not an animal."
+      "says": "In the wall and walking away from it. <pause> Kestrel. I'm not an animal."
      }
     ]
    },
@@ -456,7 +467,8 @@
      },
      {
       "who": "Kestrel",
-      "says": "I was, yeah. All of it."
+      "how": "looking straight at Vane",
+      "says": "I was, yeah. <pause> All of it."
      },
      {
       "note": "Vane stirs, and doesn't look up. The silence goes on a moment longer than it should. Neither of them says anything else about last year."
@@ -469,11 +481,12 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "That's loose. Who did this up? That's no good at all."
+      "how": "tutting",
+      "says": "That's loose. <short pause> Who did this up? <pause> That's no good at all."
      },
      {
       "who": "Kestrel",
-      "says": "Listen. If you get a knock tonight, let go of the wheel. Cross your arms, like this. It's thumbs that go, people hang on and it takes their thumbs off."
+      "says": "Listen. If you get a knock tonight, let go of the wheel. <short pause> Cross your arms, like this. <pause> It's thumbs that go, people hang on and it takes their thumbs off."
      }
     ]
    },
@@ -486,13 +499,13 @@
      },
      {
       "who": "Vega",
-      "how": "over the radio",
-      "says": "That's nice. Why would Kestrel..."
+      "how": "over the radio, puzzled",
+      "says": "That's nice. <pause> Why would Kestrel..."
      },
      {
       "who": "Vega",
-      "how": "over the radio",
-      "says": "Oh, no. Oh, okay. Don't let Kestrel behind you. Do not let Kestrel get behind you."
+      "how": "over the radio, working it out",
+      "says": "Oh, no. <pause> Oh, okay. <short pause> Don't let Kestrel behind you. <short pause> Do <short pause> not <short pause> let Kestrel get behind you."
      }
     ]
    }
@@ -502,7 +515,8 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "New event tonight. When the clock runs out, whoever's last gets their power cut, and there's a \"visual moment.\" That's all it says. A visual moment."
+      "how": "reading, slowing down",
+      "says": "New event tonight. <short pause> When the clock runs out, whoever's last gets their power cut, and there's a \"visual moment.\" <pause> That's all it says. <pause> \"A visual moment.\""
      }
     ]
    },
@@ -510,8 +524,8 @@
     "beats": [
      {
       "who": "Juno",
-      "how": "voice-over",
-      "says": "Halo's fine! That's Halo, waving. Is that a wave?"
+      "how": "voice-over, relieved",
+      "says": "Halo's fine! <pause> That's Halo, waving. <pause> Is that a wave?"
      }
     ],
     "big": "LAST CAR OUT"
@@ -520,11 +534,11 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "The radio went again Tuesday. Eleven seconds. I had the aerial up this time and I got a direction off it."
+      "says": "The radio went again Tuesday. <short pause> Eleven seconds. <short pause> I had the aerial up this time and I got a direction off it."
      },
      {
       "who": "Vega",
-      "says": "It came from our truck park. So it's somebody on the crew. There's four hundred and twelve people on this crew, and one of them's learned Sable's line and says it to me for a laugh."
+      "says": "It came from our truck park. <pause> So it's somebody on the crew. There's four hundred and twelve people on this crew, and one of them's learned Sable's line and says it to me for a laugh."
      }
     ]
    },
@@ -532,7 +546,7 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "That's what it is. Because if it isn't that, I don't know what it is."
+      "says": "That's what it is. <long pause> Because if it isn't that, <pause> I don't know what it is."
      }
     ]
    }
@@ -542,11 +556,11 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "I've done eleven. Eleven people I've put in a wall for this show. I go and see them all after. I bring fruit."
+      "says": "I've done eleven. <pause> That's eleven people I've put in a wall for this show. I go and see them all after. <short pause> I bring fruit."
      },
      {
       "who": "Kestrel",
-      "says": "Sable was meant to be twelve. I had it all worked out. Turn ten."
+      "says": "Sable was meant to be twelve. <pause> I had it all worked out. Turn ten."
      }
     ]
    },
@@ -554,6 +568,7 @@
     "beats": [
      {
       "who": "Kestrel",
+      "how": "quietly",
       "says": "It went up at nine."
      }
     ]
@@ -562,6 +577,7 @@
     "beats": [
      {
       "who": "Vega",
+      "how": "very calm",
       "says": "You were going to hit Sable."
      },
      {
@@ -570,11 +586,11 @@
      },
      {
       "who": "Vega",
-      "says": "You stood next to me at the funeral. You held my umbrella."
+      "says": "You stood next to me at the funeral. <pause> You held my umbrella."
      },
      {
       "who": "Kestrel",
-      "says": "Yeah. I did."
+      "says": "Yeah. <pause> I did."
      }
     ]
    },
@@ -582,7 +598,7 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "Here's the bit that keeps me up. It's half before and half after. I never touched that car. I was three hundred yards back. Monday morning, they paid me the other half."
+      "says": "Here's the bit that keeps me up. It's half before and half after. <pause> I never touched that car. I was three hundred yards back. Monday morning, they paid me the other half."
      },
      {
       "who": "Vega",
@@ -590,7 +606,7 @@
      },
      {
       "who": "Kestrel",
-      "says": "I've got two kids and a truck. If I hand it over, I'm finished. If I lose it, in front of everybody, well. Nobody hires a heavy who loses. Then I've got nothing to protect, have I?"
+      "says": "I've got two kids and a truck. <pause> If I hand it over, I'm finished. If I lose it, in front of everybody, well. <pause> Nobody hires a heavy who loses. <pause> Then I've got nothing to protect, have I?"
      }
     ]
    }
@@ -600,11 +616,11 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "It's what I had. Don't laugh at the frogs."
+      "says": "It's what I had. <pause> Don't laugh at the frogs."
      },
      {
       "who": "Kestrel",
-      "says": "It says \"consultancy\" on all of them. Look at the bottom. It's the same name every time."
+      "says": "It says \"consultancy\" on all of them. <short pause> Look at the bottom. <pause> It's the same name every time."
      }
     ]
    },
@@ -612,14 +628,16 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "Vane."
+      "how": "reading it",
+      "says": "Vane. <long pause>"
      },
      {
       "who": "Vega",
-      "says": "Vane came here. After. Sat right there where you are, and held my hand, and said nobody blamed me, and the report just had to say what it said."
+      "says": "Vane came here. <pause> After. <pause> Sat right there where you are, and held my hand, <short pause> and said nobody blamed me, <short pause> and the report just had to say what it said."
      },
      {
       "who": "Vega",
+      "how": "disgusted with themselves",
       "says": "I said thank you."
      }
     ]
@@ -628,15 +646,15 @@
     "beats": [
      {
       "who": "Pell",
-      "says": "It looks like a straight win. T.B.C. just went faster."
+      "says": "It looks like a straight win. <short pause> T.B.C. just went faster."
      },
      {
       "who": "Vane",
-      "says": "Kestrel hasn't braked that politely in twenty years. No. That's somebody who's decided something."
+      "says": "Kestrel hasn't braked that politely in twenty years. <pause> No. That's somebody who's decided something."
      },
      {
       "who": "Vane",
-      "says": "Let's get out of the city for a bit. The gardens, then the bridge. And Prism's always writing things down, isn't it funny, I've never asked what. Have somebody bring me the drives."
+      "says": "Let's get out of the city for a bit. The gardens, then the bridge. <pause> And Prism's always writing things down, isn't it funny, <short pause> I've never asked what. Have somebody bring me the drives."
      }
     ]
    },
@@ -644,7 +662,7 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "I did report it, you know. At the time. There's a form."
+      "says": "I did report it, you know. <pause> At the time. <short pause> There's a form."
      }
     ],
     "big": "NEXT TIME",
@@ -689,11 +707,11 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "On the night of the final, at eleven minutes and four seconds past nine, the control room sent a message to Sable's car."
+      "says": "On the night of the final, at eleven minutes and four seconds past nine, <short pause> the control room sent a message to Sable's car."
      },
      {
       "who": "Prism",
-      "says": "Cars send messages to the control room. Speed, heat, fuel. It isn't meant to go the other way. There's no reason for there to be a wire."
+      "says": "Cars send messages to the control room. Speed, heat, fuel. <short pause> It isn't meant to go the other way. There's no reason for there to be a wire."
      }
     ]
    },
@@ -705,7 +723,8 @@
      },
      {
       "who": "Prism",
-      "says": "Since the Tuesday."
+      "how": "smaller",
+      "says": "Since <short pause> the Tuesday."
      },
      {
       "who": "Vega",
@@ -713,7 +732,7 @@
      },
      {
       "who": "Prism",
-      "says": "The first one."
+      "says": "The first <short pause> one."
      }
     ]
    },
@@ -721,11 +740,12 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "A year. You let me walk around for a year."
+      "how": "voice rising",
+      "says": "A year. <pause> You let me walk around for a year."
      },
      {
       "who": "Prism",
-      "says": "I told the stewards. I filled in the form and I put it in the box, and they wrote back and thanked me. I thought it was being dealt with. I kept waiting for it to be dealt with."
+      "says": "I told the stewards. I filled in the form and I put it in the box, and they wrote back <short pause> and thanked me. <pause> I thought it was being dealt with. <pause> I kept waiting for it to be dealt with."
      }
     ]
    },
@@ -733,11 +753,11 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "Last night I looked up where the box is. It's on Vane's floor."
+      "says": "Last night I looked up where the box is. <pause> It's on Vane's floor."
      },
      {
       "who": "Prism",
-      "says": "And they've taken my drives now. All of it. I had eleven thousand pictures of my dog."
+      "says": "And they've taken my drives now. <short pause> All of it. <pause> I had eleven thousand pictures of my dog."
      }
     ]
    }
@@ -747,7 +767,7 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "My drives are in the timing hut. There's one guard. His name's Morris and he thinks you're wonderful. If you were doing something worth watching, he'd come out and watch it."
+      "says": "My drives are in the timing hut. There's one guard. <short pause> His name's Morris and he thinks you're wonderful. If you were doing something worth watching, he'd come out and watch it."
      }
     ]
    },
@@ -755,7 +775,7 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "Can I ask you a favor? When T.B.C. does the lap, can you get all the cameras on the car? Every camera there is."
+      "says": "Can I ask you a favor? <pause> When T.B.C. does the lap, can you get all the cameras on the car? <short pause> Every camera there is."
      },
      {
       "who": "Juno",
@@ -771,7 +791,7 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "No. No, I don't think I do."
+      "says": "No. <long pause> No, I don't think I do."
      }
     ]
    },
@@ -779,7 +799,8 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "Hot lap in the Glasshouse! I want every camera on that car, please, everybody, including you, Morris!"
+      "how": "full volume",
+      "says": "Hot lap in the Glasshouse! <short pause> I want every camera on that car, please, everybody, including you, Morris!"
      }
     ]
    }
@@ -789,7 +810,8 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "They left me one. Look at that. That's either a mistake or that's a sense of humor."
+      "how": "amused",
+      "says": "They left me one. <pause> Look at that. That's either a mistake or that's a sense of humor."
      },
      {
       "who": "Pell",
@@ -797,7 +819,7 @@
      },
      {
       "who": "Vane",
-      "says": "And say what's missing? No. We're on the bridge tonight. Tell the effects people the flares were a bit small last time. The left side, after the second tower. I'd like to see it from the ground."
+      "says": "And say what's missing? <pause> No. We're on the bridge tonight. Tell the effects people the flares were a bit small last time. <pause> The left side, after the second tower. I'd like to see it from the ground."
      }
     ]
    },
@@ -805,11 +827,12 @@
     "beats": [
      {
       "who": "Halo",
-      "says": "Left side. Second tower."
+      "how": "muffled, helmet to helmet",
+      "says": "Left side. <pause> Second tower."
      },
      {
       "who": "Halo",
-      "says": "They read lips. Keep yours shut."
+      "says": "They read lips. <pause> Keep yours shut."
      }
     ],
     "plate": [
@@ -822,7 +845,7 @@
      {
       "who": "Vega",
       "how": "over the radio",
-      "says": "Did Halo just talk to you? What's Halo sound like?"
+      "says": "Did Halo just talk to you? <pause> What's Halo sound like?"
      }
     ]
    },
@@ -830,8 +853,8 @@
     "beats": [
      {
       "who": "Juno",
-      "how": "voice-over",
-      "says": "That wasn't on my... Was anybody on that? Can someone tell me if anybody was standing on that?"
+      "how": "voice-over, the TV voice gone",
+      "says": "That wasn't on my... <pause> Was anybody on that? <pause> Can someone tell me if anybody was standing on that?"
      }
     ],
     "big": "LIGHTS OUT"
@@ -843,7 +866,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "It's forty below, my microphone has frozen to my glove, and I'd like to thank whoever designed this season."
+      "says": "It's forty below, my microphone has frozen to my glove, <short pause> and I'd like to thank whoever designed this season."
      }
     ]
    },
@@ -851,7 +874,7 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "Kestrel has been telling people in the canteen that races are bought. I would prefer to hear it from you."
+      "says": "Kestrel has been telling people in the canteen that races are bought. <pause> I would prefer to hear it from you."
      }
     ]
    },
@@ -859,7 +882,7 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "These are payments to Kestrel. None of these has my name on it."
+      "says": "These are payments to Kestrel. <pause> None of these has my name on it."
      },
      {
       "who": "Vega",
@@ -875,10 +898,11 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "This is the bridge, in my second year. Kestrel took Adair out at the bridge. Adair was leading."
+      "says": "This is the bridge, in my second year. <pause> Kestrel took Adair out at the bridge. <pause> Adair was leading."
      },
      {
       "who": "Onyx",
+      "how": "after a moment",
       "says": "I sent Adair a card."
      }
     ]
@@ -887,7 +911,7 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "They didn't know. I really wanted them to know."
+      "says": "They didn't know. <long pause> I really wanted them to know."
      }
     ]
    }
@@ -897,7 +921,7 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "There's something else in the files. There's a switch in the driver's seat, so the airbag knows if somebody's in it. In turn eight it's on."
+      "says": "There's something else in the files. <pause> There's a switch in the driver's seat, so the airbag knows if somebody's in it. In turn eight <short pause> it's on."
      },
      {
       "who": "Prism",
@@ -913,7 +937,7 @@
      },
      {
       "who": "Prism",
-      "says": "It went off two seconds before the explosion. The door opened before that. Vega, I don't think it broke."
+      "says": "It went off two seconds before the explosion. <pause> The door opened before that. <pause> Vega, I don't think it broke."
      }
     ]
    },
@@ -924,6 +948,7 @@
     "beats": [
      {
       "who": "Sable",
+      "how": "hoarse",
       "says": "How's the weather?"
      }
     ],
@@ -936,18 +961,21 @@
     "beats": [
      {
       "who": "Vega",
+      "how": "almost no voice",
       "says": "I picked the music."
      },
      {
       "who": "Vega",
-      "says": "For the funeral. They rang and asked me what you liked. I picked the music, Sable!"
+      "how": "building to a shout",
+      "says": "For the funeral. <pause> They rang and asked me what you liked. <pause> I picked the music, Sable!"
      },
      {
       "who": "Sable",
-      "says": "I heard it. I was up a ladder at the back."
+      "says": "I heard it. <pause> I was up a ladder at the back."
      },
      {
       "who": "Sable",
+      "how": "trying not to smile",
       "says": "It was terrible."
      },
      {
@@ -959,7 +987,7 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "They had a camera on your face. All year. If you'd known, they'd have known."
+      "says": "They had a camera on your face. <pause> All year. <pause> If you'd known, they'd have known."
      }
     ]
    },
@@ -967,7 +995,7 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "Again. Play it again."
+      "says": "Again. <pause> Play it again."
      }
     ],
     "big": "NEXT TIME"
@@ -999,7 +1027,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "We're back underground! There are some new rules this week, which I'll read out as I get to them, because that's when I find out as well."
+      "says": "We're back underground! <short pause> There are some new rules this week, which I'll read out as I get to them, because that's when I find out as well."
      }
     ],
     "title": "Episode 4: House Rules"
@@ -1008,7 +1036,7 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "Somebody got on my radio. Last lap, turn eight. They said, \"Get out of the car.\" That was all."
+      "says": "Somebody got on my radio. <pause> Last lap, turn eight. They said, <short pause> \"Get out of the car.\" That was all."
      },
      {
       "who": "Vega",
@@ -1016,7 +1044,7 @@
      },
      {
       "who": "Sable",
-      "says": "I don't know. It didn't sound like a joke, so I got out of the car."
+      "says": "I don't know. <pause> It didn't sound like a joke. <pause> So I got out of the car."
      }
     ]
    },
@@ -1024,7 +1052,7 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "I've spent a year up ladders, listening to four hundred people order lunch. I thought if I heard that voice again I'd know it."
+      "says": "I've spent a year up ladders, listening to four hundred people order lunch. <pause> I thought if I heard that voice again I'd know it."
      }
     ]
    },
@@ -1032,11 +1060,11 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "You know the Minute. Whoever wins the final gets sixty seconds, live. That's how Longshot settles up. If the Minute doesn't go out, every bet's off and they give all the money back. So it always goes out."
+      "says": "You know the Minute. <short pause> Whoever wins the final gets sixty seconds, live. That's how Longshot settles up. <pause> If the Minute doesn't go out, every bet's off and they give all the money back. <pause> So it always goes out."
      },
      {
       "who": "Sable",
-      "says": "I was going to win and then stand there and tell people it's fixed. I told one person. I told Dell, in this room, with the intercom on."
+      "says": "I was going to win and then stand there and tell people it's fixed. <pause> I told one person. <pause> I told Dell, in this room, with the intercom on."
      }
     ]
    },
@@ -1044,15 +1072,15 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "Dell still had a stamp. Didn't he? This is Dell's stamp."
+      "says": "Dell still had a stamp. <pause> Didn't he? <pause> This is Dell's stamp."
      },
      {
       "who": "Vega",
-      "says": "You sent this. You picked them."
+      "says": "You sent this. <long pause> You picked them."
      },
      {
       "who": "Sable",
-      "says": "I saw them at a club night. It was pouring. They came from eleventh to second with one headlight."
+      "says": "I saw them at a club night. <short pause> It was pouring. <short pause> They came from eleventh to second with one headlight."
      }
     ]
    },
@@ -1067,7 +1095,7 @@
      },
      {
       "who": "Vega",
-      "says": "You saw them race. You'd have heard it read out. Why did you leave the name off, Sable?"
+      "says": "You saw them race. <short pause> You'd have heard it read out. <pause> Why did you leave the name off, Sable?"
      }
     ]
    },
@@ -1075,7 +1103,8 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "Because I didn't want to know it. In case it happened again."
+      "how": "to you",
+      "says": "Because I didn't want to know it. <pause> In case it happened again."
      }
     ]
    },
@@ -1083,7 +1112,7 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "You don't have to do that. You know that, right?"
+      "says": "You don't have to do that. <pause> You know that, right?"
      }
     ]
    }
@@ -1093,7 +1122,7 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "New engines for everybody. Isn't that nice? Bay 6 will have to wait for theirs, it's stuck in customs."
+      "says": "New engines for everybody. <pause> Isn't that nice? Bay 6 will have to wait for theirs, it's stuck in customs."
      },
      {
       "who": "Pell",
@@ -1109,11 +1138,12 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "\"Due to unforeseen supply issues.\" That's it. That's the whole letter."
+      "how": "reading aloud",
+      "says": "\"Due to unforeseen supply issues.\" <pause> That's it. <pause> That's the whole letter."
      },
      {
       "who": "Vega",
-      "says": "They've spelled Vega with two g's. I've worked here six years."
+      "says": "They've spelled Vega with two g's. <pause> I've worked here six years."
      }
     ]
    },
@@ -1121,7 +1151,7 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "Will this fit? I took it off mine."
+      "says": "Will this fit? <pause> I took it off mine."
      },
      {
       "who": "Vega",
@@ -1129,7 +1159,7 @@
      },
      {
       "who": "Kestrel",
-      "says": "Yeah, slowly. I've got a bad knee anyway."
+      "says": "Yeah, slowly. <pause> I've got a bad knee anyway."
      }
     ]
    }
@@ -1139,11 +1169,11 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "I've been told to let you past on the first lap, and to brake in front of you on the second. I've written down who said it and when. We'll want that."
+      "says": "I've been told to let you past on the first lap, and to brake in front of you on the second. I've written down who said it and when. <pause> We'll want that."
      },
      {
       "who": "Prism",
-      "says": "I'm not going to do it. But they'll be watching for whether I'm helping you, so I'm going to try and win. I was going to anyway."
+      "says": "I'm not going to do it. <pause> But they'll be watching for whether I'm helping you, so I'm going to try and win. <pause> I was going to anyway."
      }
     ]
    },
@@ -1151,7 +1181,7 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "I've printed the full record for you. You can have it if you win. You can also have it if I win. But I'd like to win."
+      "says": "I've printed the full record for you. You can have it if you win. <pause> You can also have it if I win. <pause> But I'd like to win."
      }
     ]
    },
@@ -1159,14 +1189,16 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "Tonight! T.B.C. against Prism, and it's a real thriller, with heartbreak on lap two when..."
+      "how": "TV voice, reading ahead of themselves",
+      "says": "Tonight! <short pause> T.B.C. against Prism, and it's a real thriller, with heartbreak on lap two <short pause> when... <long pause>"
      },
      {
       "note": "Juno stops and reads the card again. The race hasn't started. On the big screen behind the desk, both cars are still parked. Juno puts the card face down on the desk and keeps a hand on it."
      },
      {
       "who": "Juno",
-      "says": "Well. Let's see what happens, shall we?"
+      "how": "careful",
+      "says": "Well. <pause> Let's see what happens, shall we?"
      }
     ]
    }
@@ -1176,15 +1208,15 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "Onyx! Sit down. Have you eaten?"
+      "says": "Onyx! <short pause> Sit down. <pause> Have you eaten?"
      },
      {
       "who": "Onyx",
-      "says": "The second year. The third year. Last year. Which of them did I win?"
+      "says": "The second year. <pause> The third year. <pause> Last year. <pause> Which of them did I win?"
      },
      {
       "who": "Vane",
-      "says": "You were wonderful in all of them."
+      "says": "You were wonderful <short pause> in all of them."
      },
      {
       "who": "Onyx",
@@ -1196,11 +1228,11 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "I started here carrying cables. We were about nine weeks from closing when Longshot came in, and they wanted a champion, not a raffle. There are four hundred people out there with rent to pay because you look good on the side of a truck."
+      "says": "I started here carrying cables. <pause> We were about nine weeks from closing when Longshot came in, and they wanted a champion, not a raffle. <pause> There are four hundred people out there with rent to pay because you look good on the side of a truck."
      },
      {
       "who": "Vane",
-      "says": "You can drive. I've always said so. I just couldn't leave it to chance."
+      "says": "You can drive. <pause> I've always said so. I just couldn't leave it to chance."
      }
     ]
    },
@@ -1208,6 +1240,7 @@
     "beats": [
      {
       "who": "Onyx",
+      "how": "very quietly",
       "says": "I would have liked to."
      }
     ]
@@ -1216,11 +1249,11 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "I told my crew there would be no team orders tonight. Then I had to explain to them that there had been team orders."
+      "says": "I told my crew there would be no team orders tonight. <pause> Then I had to explain to them that there had been team orders."
      },
      {
       "who": "Onyx",
-      "says": "One of them laughed. He thought I was joking. He thought I'd always known."
+      "says": "One of them laughed. <pause> He thought I was joking. <pause> He thought I'd always known."
      }
     ]
    }
@@ -1230,11 +1263,11 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "I looked you up. There's nothing there. You came second once, in the rain."
+      "says": "I looked you up. <pause> There's nothing there. <pause> You came second once, <short pause> in the rain."
      },
      {
       "who": "Onyx",
-      "says": "I'd like to find out if I'm any good. I can't do it with the others, they've all been told to lose to me at some point. You're the only one nobody's asked."
+      "says": "I'd like to find out if I'm any good. <pause> I can't do it with the others, they've all been told to lose to me at some point. You're the only one nobody's asked."
      }
     ]
    },
@@ -1242,7 +1275,8 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "I want to show you something. I've never shown anyone. You can tell me I'm being stupid."
+      "how": "off-air voice, low and tired",
+      "says": "I want to show you something. <pause> I've never shown anyone. <pause> You can tell me I'm being stupid."
      }
     ]
    },
@@ -1250,11 +1284,11 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "That's what I read out, the night Sable died. Look in the corner. That's when it was printed."
+      "says": "That's what I read out, the night Sable died. Look in the corner. <pause> That's when it was printed."
      },
      {
       "who": "Vega",
-      "says": "Six minutes past nine."
+      "says": "Six minutes <short pause> past nine."
      },
      {
       "who": "Juno",
@@ -1266,11 +1300,11 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "I told myself the clock on the printer was wrong. I've been telling myself that for a year. This morning I went down and looked at it."
+      "says": "I told myself the clock on the printer was wrong. <pause> I've been telling myself that for a year. <pause> This morning I went down and looked at it."
      },
      {
       "who": "Juno",
-      "says": "The clock's fine."
+      "says": "The clock's <short pause> fine."
      }
     ]
    },
@@ -1278,16 +1312,17 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "You had that in your hand before it happened. Did you tell anyone? Did you do anything?"
+      "says": "You had that in your hand before it happened. <pause> Did you tell anyone? <pause> Did you do anything?"
      },
      {
       "who": "Juno",
+      "how": "too fast",
       "says": "No."
      },
      {
       "who": "Juno",
-      "how": "too late",
-      "says": "No. I just read it out."
+      "how": "not meeting Vega's eye",
+      "says": "No. <pause> I just read it out."
      }
     ]
    },
@@ -1295,7 +1330,7 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "Six years here, and Vega's never won a thing. I don't think anybody's ever even asked them what they want. Let's have them up."
+      "says": "Six years here, <short pause> and Vega's never won a thing. I don't think anybody's ever even asked them what they want. <pause> Let's have them up."
      }
     ],
     "big": "NEXT TIME"
@@ -1327,7 +1362,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "So, they've changed the final. It used to be a full grid and now it's two cars. Onyx is in one. The other goes to somebody from Bay 6, and Bay 6 has two people in it. I didn't come up with this."
+      "says": "So, they've changed the final. It used to be a full grid and now it's two cars. <pause> Onyx is in one. <pause> The other goes to somebody from Bay 6, and Bay 6 has two people in it. <pause> I didn't come up with this."
      }
     ],
     "title": "Episode 5: Two Seats"
@@ -1336,7 +1371,7 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "It was never the battery. We both know that, and I'm so sorry. I can have the inquiry reopened. I could have it in writing by Friday. Your name, and Dell's license, and all of it."
+      "says": "It was never the battery. <pause> We both know that, <short pause> and I'm so sorry. I can have the inquiry reopened. I could have it in writing by Friday. <pause> Your name, and Dell's license, and all of it."
      },
      {
       "who": "Vega",
@@ -1344,7 +1379,7 @@
      },
      {
       "who": "Vane",
-      "says": "Win a race. You'd enjoy that. And tell me who's been using Sable's radio."
+      "says": "Win a race. <pause> You'd enjoy that. <pause> And tell me who's been using Sable's radio."
      }
     ]
    },
@@ -1356,11 +1391,12 @@
      },
      {
       "who": "Vane",
-      "says": "I know, love. That's what makes it so unkind."
+      "how": "gently",
+      "says": "I know, love. <pause> That's what makes it so unkind."
      },
      {
       "who": "Vane",
-      "says": "Somebody out there knows what you've been through, and they let you go on thinking you did it. For a year. I'd never have done that to you. I came and told you it wasn't your fault."
+      "says": "Somebody out there knows what you've been through, and they let you go on thinking you did it. <pause> For a year. <pause> I'd never have done that to you. I came and told you it wasn't your fault."
      }
     ]
    },
@@ -1368,11 +1404,12 @@
     "beats": [
      {
       "who": "Vega",
+      "how": "after too long",
       "says": "Can I think about it?"
      },
      {
       "who": "Vane",
-      "says": "Of course you can. Take the cookies."
+      "says": "Of course you can. <pause> Take the cookies."
      }
     ]
    }
@@ -1382,11 +1419,12 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "You've heard the story about me qualifying with a wheel coming off. Everybody tells it. It's a very funny story."
+      "says": "You've heard the story about me qualifying with a wheel coming off. <pause> Everybody tells it. <short pause> It's a very funny story."
      },
      {
       "who": "Sable",
-      "says": "I cried the whole way round. I could see it going, in the mirror. I just didn't know how to stop."
+      "how": "matter of fact",
+      "says": "I cried the whole way round. <pause> I could see it going, in the mirror. I just didn't know how to stop."
      }
     ]
    },
@@ -1398,7 +1436,8 @@
      },
      {
       "who": "Vega",
-      "says": "Getting parts."
+      "how": "a beat late",
+      "says": "Getting <short pause> parts."
      },
      {
       "who": "Sable",
@@ -1410,7 +1449,7 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "They didn't have them. Good luck out there, T. You'll be fine. You're always fine."
+      "says": "They didn't have them. <pause> Good luck out there, T. <pause> You'll be fine. <pause> You're always fine."
      }
     ]
    }
@@ -1420,7 +1459,7 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "That's not flares. That's quarry stuff. That'd take the road up, and everybody on it. We dug all night, and we got six."
+      "says": "That's not flares. <short pause> That's quarry stuff. That'd take the road up, and everybody on it. We dug all night, <short pause> and we got six."
      },
      {
       "who": "Halo",
@@ -1428,7 +1467,7 @@
      },
      {
       "who": "Kestrel",
-      "says": "It's six, I counted them. They're on the sled."
+      "says": "It's six, <short pause> I counted them. They're on the sled."
      }
     ]
    },
@@ -1448,7 +1487,7 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "All right. Seven."
+      "says": "All right. <pause> Seven."
      }
     ]
    }
@@ -1458,11 +1497,11 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "Vane asked me up there. I didn't tell you. I said parts."
+      "says": "Vane asked me up there. <pause> I didn't tell you. <pause> I said parts."
      },
      {
       "who": "Vega",
-      "says": "They said they'd fix the report, and Dell could come back. And I could have your place tonight, if I told them who's on the radio. And I said yes."
+      "says": "They said they'd fix the report, and Dell could come back. And I could have your place tonight, if I told them who's on the radio. <pause> And I said yes."
      }
     ]
    },
@@ -1470,7 +1509,8 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "It's a trick. I told Sable already, it's a trick. I gave them the name of some guy who quit in June. They'll be looking for him for a week."
+      "how": "rushing",
+      "says": "It's a trick. <pause> I told Sable already, it's a trick. <pause> I gave them the name of some guy who quit in June. <pause> They'll be looking for him for a week."
      }
     ]
    },
@@ -1478,7 +1518,8 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "But it's a long drive back. And for about an hour it wasn't a trick yet. I hadn't decided. I just thought you should know there was an hour."
+      "how": "slowing right down",
+      "says": "But it's a long drive back. <pause> And for about an hour it wasn't a trick yet. <pause> I hadn't decided. <pause> I just thought you should know there was an hour."
      },
      {
       "note": "You think about it. Then you hold out the tire gauge, which Vega must have left on your car. Vega laughs, sort of, and wipes their nose on a sleeve."
@@ -1489,11 +1530,11 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "I'm not going to lift, though. I've never been in a final. If I beat you I'm taking it, and I'm going to feel amazing. Okay?"
+      "says": "I'm not going to lift, though. <pause> I've never been in a final. If I beat you I'm taking it, <short pause> and I'm going to feel amazing. <pause> Okay?"
      },
      {
       "who": "Vega",
-      "says": "Your left front was low. I put some air in it."
+      "says": "Your left front was low. <pause> I put some air in it."
      }
     ]
    },
@@ -1502,7 +1543,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "I've been doing this nine years and I don't want either of them to lose. Is that allowed? Three laps!"
+      "says": "I've been doing this nine years and I don't want either of them to lose. <pause> Is that allowed? <pause> Three laps!"
      }
     ]
    }
@@ -1512,11 +1553,11 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "I'm okay. I'm actually okay. I thought I'd be more upset."
+      "says": "I'm okay. <pause> I'm actually okay. <pause> I thought I'd be more upset."
      },
      {
       "who": "Vega",
-      "says": "I'm on your radio for the final. That's my job. I'm not doing anything else that day."
+      "says": "I'm on your radio for the final. <short pause> That's my job. <pause> I'm not doing anything else that day."
      }
     ]
    },
@@ -1528,11 +1569,11 @@
      },
      {
       "who": "Vane",
-      "says": "Yes. I thought he might have."
+      "says": "Yes. <pause> I thought he might have."
      },
      {
       "who": "Pell",
-      "says": "Longshot sent over the book on the final. When it was two hundred to one, people put a dollar on for a joke. It was two million people."
+      "says": "Longshot sent over the book on the final. When it was two hundred to one, people put a dollar on for a joke. <pause> It was two million people."
      }
     ]
    },
@@ -1540,11 +1581,11 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "That's four hundred million. That's Longshot gone, and then that's us. That's the caterers. That's everybody."
+      "says": "That's four hundred million. <pause> That's Longshot gone. <pause> Then that's us. <pause> That's the caterers. <pause> That's everybody."
      },
      {
       "who": "Vane",
-      "says": "Same as last year, then. One for the car. And do the track as well, so it looks like the track."
+      "says": "Same as last year, then. <pause> One for the car. <pause> And do the track as well, so it looks like the track."
      }
     ]
    },
@@ -1556,7 +1597,8 @@
      },
      {
       "who": "Vane",
-      "says": "Nobody wanted to do it the first time."
+      "how": "not unkindly",
+      "says": "Nobody wanted <short pause> to do it the first time."
      }
     ]
    },
@@ -1564,14 +1606,14 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "Next time, it's the final!"
+      "says": "Next time, <short pause> it's the final!"
      },
      {
       "note": "Juno turns the card over. Nothing on the back. Looks under the desk."
      },
      {
       "who": "Juno",
-      "says": "That's all it says. There's usually more."
+      "says": "That's all it says. <pause> There's usually more."
      }
     ],
     "big": "NEXT TIME"
@@ -1603,7 +1645,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "It's the final! We've run out of places on the ground! If you drop anything today, you will not be getting it back!"
+      "says": "It's the final! <pause> We've run out of places on the ground! If you drop anything today, you will not be getting it back!"
      }
     ],
     "title": "Episode 6: Season Finale"
@@ -1612,7 +1654,7 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "This is the stage. This is the control room. Kestrel gets me from here to here. You're the mustard."
+      "says": "This is the stage. <short pause> This is the control room. Kestrel gets me from here to here. <pause> You're the mustard."
      },
      {
       "who": "Kestrel",
@@ -1632,7 +1674,8 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "You were not in the box."
+      "how": "stiff with shock",
+      "says": "You were not <short pause> in the box."
      },
      {
       "who": "Sable",
@@ -1640,7 +1683,7 @@
      },
      {
       "who": "Onyx",
-      "says": "No. I said at the time it was light."
+      "says": "No. <pause> I said at the time it was light."
      }
     ]
    },
@@ -1652,7 +1695,7 @@
      },
      {
       "who": "Vega",
-      "says": "We're out of... you can be the pepper."
+      "says": "We're out of... <pause> you can be the pepper."
      },
      {
       "who": "Onyx",
@@ -1664,7 +1707,7 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "They've had thirty charges delivered. We need to find thirty. I'd like us all to remember about the seven."
+      "says": "They've had thirty charges delivered. <pause> We need to find thirty. <pause> I'd like us all to remember about the seven."
      }
     ]
    }
@@ -1674,7 +1717,7 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "Everybody has two arches. Look at them on the way past and tell me what you see. If somebody could be slow in front of me at the fourth arch, I'd appreciate it."
+      "says": "Everybody has two arches. <short pause> Look at them on the way past and tell me what you see. If somebody could be slow in front of me at the fourth arch, I'd appreciate it."
      },
      {
       "who": "Kestrel",
@@ -1687,7 +1730,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "They're away! And they're all looking at the walls. Is there something on the walls?"
+      "says": "They're away! <pause> And they're all looking at the walls. <pause> Is there something on the walls?"
      }
     ]
    }
@@ -1697,7 +1740,7 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "Before the title race, the producer's asked for one more knockout. Back in Neon City, where we lost Sable. The card says it'll be \"poignant.\""
+      "says": "Before the title race, the producer's asked for one more knockout. Back in Neon City, where we lost Sable. <pause> The card says it'll be <short pause> \"poignant.\""
      },
      {
       "who": "Juno",
@@ -1710,11 +1753,11 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "It's smaller than I remember. Who's leaving flowers? I'm not even dead."
+      "says": "It's smaller than I remember. <pause> Who's leaving flowers? <pause> I'm not even dead."
      },
      {
       "who": "Vega",
-      "says": "They're not for you. They're from Grace Oduya, for the medics."
+      "says": "They're not for you. <pause> They're from Grace Oduya, for the medics."
      }
     ]
    },
@@ -1722,7 +1765,7 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "She was the marshal here. She had the flag. It broke both her legs. Halo dragged her out. Did nobody tell you?"
+      "says": "She was the marshal here. She had the flag. <pause> It broke both her legs. <pause> Halo dragged her out. <pause> Did nobody tell you?"
      },
      {
       "who": "Sable",
@@ -1734,7 +1777,8 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "I got out and I left it running. I never thought about who was standing here."
+      "how": "to the road",
+      "says": "I got out and I left it running. <pause> I never thought about who was standing here."
      },
      {
       "note": "Vega could say it's all right. They climb over the barrier and stand next to Sable instead."
@@ -1766,7 +1810,7 @@
      {
       "who": "Vega",
       "how": "over the radio",
-      "says": "Brandt. In the spare helmet. Nobody's noticed."
+      "says": "Brandt. <pause> In the spare helmet. <pause> Nobody's noticed."
      }
     ]
    }
@@ -1776,11 +1820,11 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "Found it."
+      "says": "Found <short pause> it."
      },
      {
       "who": "Kestrel",
-      "says": "It's behind the seat. Same place as last time, I should think."
+      "says": "It's behind the seat. <pause> Same place as last time, I should think."
      }
     ]
    },
@@ -1792,11 +1836,11 @@
      },
      {
       "who": "Kestrel",
-      "says": "It's wired to the seat bolts. If I pull it, it goes. They learned from last year."
+      "says": "It's wired to the seat bolts. <pause> If I pull it, <short pause> it goes. <pause> They learned from last year."
      },
      {
       "who": "Vega",
-      "says": "Then nobody's driving that car."
+      "says": "Then nobody's <short pause> driving that car."
      },
      {
       "who": "Sable",
@@ -1804,6 +1848,7 @@
      },
      {
       "who": "Vega",
+      "how": "shouting",
       "says": "I know there's no Minute!"
      }
     ]
@@ -1813,17 +1858,17 @@
      {
       "who": "Halo",
       "how": "over the radio",
-      "says": "I can stop it. It's one cable. But they'll see it drop out, so I can't pull it early. I have to wait till somebody reaches for the button."
+      "says": "I can stop it. <pause> It's one cable. <pause> But they'll see it drop out, so I can't pull it early. <pause> I have to wait till somebody reaches for the button."
      },
      {
       "who": "Halo",
       "how": "over the radio",
-      "says": "I was first to Sable's car. I looked in, and there was no one in it, and I got scared, and I didn't tell anybody. Vega, I should have told you. I saw you every day."
+      "says": "I was first to Sable's car. <pause> I looked in, <short pause> and there was no one in it, and I got scared, <pause> and I didn't tell anybody. Vega, I should have told you. <pause> I saw you every day."
      },
      {
       "who": "Halo",
       "how": "over the radio",
-      "says": "I'll get the cable. I won't miss it."
+      "says": "I'll get the cable. <pause> I won't miss it."
      }
     ]
    },
@@ -1831,7 +1876,8 @@
     "beats": [
      {
       "who": "Vega",
-      "says": "You can go home. I mean it. There's a shuttle at six, and I'll walk you to it, and nobody here will ever say a word."
+      "how": "to you, steady",
+      "says": "You can go home. <pause> I mean it. <pause> There's a shuttle at six, and I'll walk you to it, and nobody here will ever say a word."
      }
     ]
    },
@@ -1843,7 +1889,7 @@
      },
      {
       "who": "Vega",
-      "says": "Okay. Your left front's fine. I checked it four times."
+      "says": "Okay. <long pause> Your left front's fine. <pause> I checked it four times."
      }
     ]
    },
@@ -1851,11 +1897,11 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "They've told me what's behind your seat. I'm going to stay as close to you as I can, for the whole race. They'd have to be willing to lose both of us."
+      "says": "They've told me what's behind your seat. <pause> I'm going to stay as close to you as I can, for the whole race. They'd have to be willing to lose both of us."
      },
      {
       "who": "Onyx",
-      "says": "I'm still going to try and beat you. I want to be clear about that."
+      "says": "I'm still going to try and beat you. <pause> I want to be clear about that."
      }
     ]
    },
@@ -1863,7 +1909,7 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "I had a card for this. For the title. On the left, Onyx! And on the right, I've asked, everybody's asked, we still don't know. T.B.C.!"
+      "says": "I had a card for this. <pause> For the title. On the left, <short pause> Onyx! And on the right, <pause> I've asked, everybody's asked, we still don't know. <pause> T.B.C.!"
      }
     ]
    }
@@ -1874,7 +1920,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "Last lap! T.B.C. leads Onyx, by less than half a..."
+      "says": "Last lap! <short pause> T.B.C. leads Onyx, by less than half a..."
      },
      {
       "note": "Juno stops. No paper this time. Just a person who has remembered something."
@@ -1889,7 +1935,7 @@
      },
      {
       "who": "Pell",
-      "says": "Onyx isn't back. They're level."
+      "says": "Onyx isn't back. <pause> They're level."
      },
      {
       "who": "Vane",
@@ -1919,8 +1965,8 @@
     "beats": [
      {
       "who": "Vega",
-      "how": "over the radio",
-      "says": "That's nine. That's nine! You're past nine! Go, go, go!"
+      "how": "over the radio, starts as a whisper, ends as a scream",
+      "says": "That's nine. <pause> That's nine! <short pause> You're past nine! Go, go, go!"
      }
     ]
    },
@@ -1929,7 +1975,7 @@
      {
       "who": "Juno",
       "how": "voice-over",
-      "says": "It's T.B.C.! It's... they've done it! I don't know who they are! They've done it!"
+      "says": "It's T.B.C.! <pause> They've... <short pause> they've done it! <pause> I don't know who they are, and they've done it!"
      }
     ],
     "big": "CHAMPION"
@@ -1938,7 +1984,7 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "Champion, you've got sixty seconds, and they're all... what are you doing? Who's that for?"
+      "says": "Champion, you've got sixty seconds, and they're all... <pause> what are you doing? <pause> Who's that for?"
      }
     ]
    },
@@ -1949,7 +1995,8 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "Oh. There you are."
+      "how": "almost fond",
+      "says": "Oh. <long pause> There you are."
      }
     ]
    },
@@ -1957,11 +2004,12 @@
     "beats": [
      {
       "who": "Sable",
-      "says": "Hi. I'm Sable. I'm not dead. Sorry."
+      "how": "blinking at the lights",
+      "says": "Hi. <pause> I'm Sable. <long pause> I'm not dead. <short pause> Sorry."
      },
      {
       "who": "Sable",
-      "says": "The producer of this show is called Vane. Last year I was going to win, so Vane had my car blown up. There was a marshal standing there. Her name's Grace Oduya, and it broke both her legs, and nobody ever read her name out. So that's her name."
+      "says": "The producer of this show is called Vane. <pause> Last year I was going to win, so Vane had my car blown up. There was a marshal standing there. <pause> Her name's Grace Oduya, and it broke both her legs, and nobody ever read her name out. <pause> So that's her name."
      }
     ]
    },
@@ -1969,11 +2017,11 @@
     "beats": [
      {
       "who": "Kestrel",
-      "says": "I got paid to crash people. It's all in here. I'm not proud of it."
+      "says": "I got paid to crash people. <pause> It's all in here. <pause> I'm not proud of it."
      },
      {
       "who": "Prism",
-      "says": "This is the command that was sent to the car. Eleven minutes and four seconds past nine. I've brought copies."
+      "says": "This is the command that was sent to the car. <pause> Eleven minutes and four seconds past nine. I've brought copies."
      }
     ]
    },
@@ -1985,7 +2033,7 @@
      },
      {
       "who": "Vane",
-      "says": "Then they'll give it back. Juno? Juno, love, it's the red switch, by your left hand. Turn it off for me."
+      "says": "Then they'll give it back. <pause> Juno? <pause> Juno, love, it's the red switch, by your left hand. <pause> Turn it off for me."
      }
     ]
    },
@@ -1993,7 +2041,8 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "No."
+      "how": "off-air voice",
+      "says": "<long pause> No."
      }
     ]
    },
@@ -2001,7 +2050,8 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "I read this out last year. It says Sable's dead. It was printed five minutes before it happened. I knew that night, and I read it out anyway."
+      "how": "off-air voice",
+      "says": "I read this out last year. It says Sable's dead. <pause> It was printed five minutes before it happened. I knew that night, <short pause> and I read it out anyway."
      }
     ]
    },
@@ -2017,7 +2067,8 @@
      },
      {
       "who": "Sable",
-      "says": "Turn eight. \"Get out of the car.\" Say that."
+      "how": "stepping closer",
+      "says": "Turn eight. <pause> \"Get out of the car.\" Say that."
      }
     ]
    },
@@ -2025,10 +2076,11 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "They'd handed me the card. I had about ten seconds. I didn't know if I'd got the right channel."
+      "says": "They'd handed me the card. <pause> I had about ten seconds. <pause> I didn't know if I'd got the right channel."
      },
      {
       "who": "Juno",
+      "how": "cracking",
       "says": "I thought you hadn't heard me."
      },
      {
@@ -2040,11 +2092,12 @@
     "beats": [
      {
       "who": "Vane",
-      "says": "Stay on Juno's face. Go in a bit. Slower than that."
+      "how": "murmuring, to an empty room",
+      "says": "Stay on Juno's face. <pause> Go in a bit. <pause> Slower than that."
      },
      {
       "who": "Vane",
-      "says": "There. That's lovely."
+      "says": "There. <pause> That's lovely."
      }
     ]
    },
@@ -2052,7 +2105,7 @@
     "beats": [
      {
       "who": "Prism",
-      "says": "This is your first year. Longshot weren't involved yet. I've been through it four times, and nobody touched it."
+      "says": "This is your first year. <pause> Longshot weren't involved yet. <pause> I've been through it four times, and nobody touched it."
      },
      {
       "who": "Onyx",
@@ -2068,7 +2121,8 @@
     "beats": [
      {
       "who": "Onyx",
-      "says": "Next year I'm going to be horrible to you."
+      "how": "failing to scowl",
+      "says": "Next year <short pause> I'm going to be horrible to you."
      }
     ]
    },
@@ -2076,14 +2130,15 @@
     "beats": [
      {
       "who": "Juno",
-      "says": "I haven't got a card for this bit. Um. That's the show. I don't know if there'll be another one. What do I put on the trophy?"
+      "how": "somewhere between the two voices",
+      "says": "I haven't got a card for this bit. <pause> Um. <pause> That's the show. <pause> I don't know if there'll be another one. <pause> What do I put on the trophy?"
      },
      {
       "note": "Everybody looks at you. You look at the trophy. Cut to the plate: four other years of ONYX, with small question marks scratched next to three of them, and underneath, freshly cut, T.B.C."
      },
      {
       "who": "Juno",
-      "says": "Goodnight. Go to bed."
+      "says": "Goodnight. <pause> Go to bed."
      }
     ]
    },
@@ -2095,6 +2150,7 @@
      },
      {
       "who": "Vega",
+      "how": "without looking up",
       "says": "Floor."
      }
     ]
@@ -2103,7 +2159,7 @@
     "beats": [
      {
       "who": "Voice on the phone",
-      "says": "Hi, it's Longshot. So, we lost an awful lot of money last night. We've also never had so many people sign up in one day."
+      "says": "Hi, it's Longshot. <pause> So, we lost an awful lot of money last night. <pause> We've also never had so many people sign up in one day."
      },
      {
       "who": "Voice on the phone",
@@ -2119,24 +2175,24 @@
    "brief": [
     {
      "who": "Vega",
-     "says": "They let you keep the seat if you finish top three. If you don't, there's a kid called Brandt whose dad sells tires. I've met Brandt. Please finish top three."
+     "says": "They let you keep the seat if you finish top three. <short pause> If you don't, there's a kid called Brandt whose dad sells tires. I've met Brandt. <pause> Please finish top three."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "Breathe. You're holding your breath. I can hear you not breathing."
+     "says": "Breathe. <pause> You're holding your breath. I can hear you not breathing."
     },
     {
      "who": "Vega",
-     "how": "at turn nine",
-     "says": "This is nine. Just, um. It's a normal corner. Go through it."
+     "how": "at turn nine, quieter",
+     "says": "This is nine. <pause> Just, um. <pause> It's a normal corner. Go through it."
     }
    ],
    "won": [
     {
      "who": "Juno",
-     "says": "T.B.C. gets on the board! We're getting calls. One gentleman wants to know if you're a bank."
+     "says": "T.B.C. gets on the board! <pause> We're getting calls. One gentleman <short pause> wants to know if you're a bank."
     }
    ],
    "odds": "200 to 1, now 150 to 1."
@@ -2145,19 +2201,19 @@
    "brief": [
     {
      "who": "Vega",
-     "says": "There's a bump on the way into three. Sable used to steer round it. I think you should just hit it, honestly, it's not a big bump."
+     "says": "There's a bump on the way into three. <short pause> Sable used to steer round it. I think you should just hit it, honestly, <short pause> it's not a big bump."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "You hit the bump. How was it?"
+     "says": "You hit the bump. <pause> How was it?"
     }
    ],
    "won": [
     {
      "who": "Vega",
-     "says": "They had to go and find the letters for the board. They only had one B."
+     "says": "They had to go and find the letters for the board. <pause> They only had one B."
     }
    ],
    "odds": "120 to 1."
@@ -2166,23 +2222,23 @@
    "brief": [
     {
      "who": "Juno",
-     "says": "First main event of the season! Three laps, live fireworks, and the harbor master is watching from behind a van."
+     "says": "First main event of the season! <pause> Three laps, <short pause> live fireworks, <short pause> and the harbor master is watching from behind a van."
     },
     {
      "who": "Vega",
-     "says": "Top three and we're in for the year. That's all I want. I don't need a win. I mean, I wouldn't say no."
+     "says": "Top three and we're in for the year. That's all I want. I don't need a win. <pause> I mean, <short pause> I wouldn't say no."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "Somebody just asked me on the radio what T.B.C. stands for. I said \"The Big Car.\" I panicked."
+     "says": "Somebody just asked me on the radio what T.B.C. stands for. I said \"The Big Car.\" <pause> I panicked."
     }
    ],
    "won": [
     {
      "who": "Vega",
-     "says": "You're in. You're in for the season. I'm going to go sit down for a second."
+     "says": "You're in. <pause> You're in for the season. I'm going to go sit down for a second."
     }
    ],
    "odds": "90 to 1."
@@ -2195,20 +2251,20 @@
     },
     {
      "who": "Vega",
-     "says": "Kestrel can't corner. That thing corners like a shed. Get through the long bends in front and it can't reach you."
+     "says": "Kestrel can't corner. <short pause> That thing corners like a shed. Get through the long bends in front and it can't reach you."
     }
    ],
    "radio": [
     {
      "who": "Kestrel",
      "how": "over the radio",
-     "says": "You're braking early for the left. I'm only saying."
+     "says": "You're braking early for the left. <pause> I'm only saying."
     }
    ],
    "won": [
     {
      "who": "Kestrel",
-     "says": "Thumbs all right? Good. That's good."
+     "says": "Thumbs all right? <pause> Good. <short pause> Yeah, good."
     }
    ],
    "odds": "75 to 1."
@@ -2217,23 +2273,23 @@
    "brief": [
     {
      "who": "Vega",
-     "says": "You start at the back, because they think that's funny. You've got thirty-five seconds to be in front of literally anyone."
+     "says": "You start at the back, because they think that's funny. <pause> You've got thirty-five seconds to be in front of literally anyone."
     },
     {
      "who": "Prism",
-     "says": "The flares burn at six hundred degrees. The car is rated for eight. I thought you'd like to know there's a margin."
+     "says": "The flares burn at six hundred degrees. The car is rated for eight. <pause> I thought you'd like to know there's a margin."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "Ten seconds. You're fine. You're not fine, go!"
+     "says": "Ten seconds. You're fine. <pause> You're not fine, <short pause> go!"
     }
    ],
    "won": [
     {
      "who": "Prism",
-     "says": "I had you going out third. I've been over it, and I can't find what I did wrong."
+     "says": "I had you going out third. <pause> I've been over it, and I can't find what I did wrong."
     }
    ],
    "odds": "60 to 1. A diner in Harbor Nine has put a dollar on you for every customer."
@@ -2242,24 +2298,24 @@
    "brief": [
     {
      "who": "Kestrel",
-     "says": "I'm not going to let you. It'd show. You'll have to actually do it."
+     "says": "I'm not going to let you. <short pause> It'd show. <pause> You'll have to actually do it."
     },
     {
      "who": "Vega",
-     "says": "I don't want to talk about it. Beat the Goliath."
+     "says": "I don't want to talk about it. <pause> Beat the Goliath."
     }
    ],
    "radio": [
     {
      "who": "Kestrel",
      "how": "over the radio",
-     "says": "That's more like it. Come on."
+     "says": "That's more like it. <short pause> Come on."
     }
    ],
    "won": [
     {
      "who": "Kestrel",
-     "says": "Well. That's me done. Take the Goliath, it's paid for. It's the only thing I've got that is."
+     "says": "Well. That's me done. <pause> Take the Goliath, it's paid for. <pause> It's the only thing I've got that is."
     }
    ],
    "odds": "50 to 1."
@@ -2268,19 +2324,19 @@
    "brief": [
     {
      "who": "Prism",
-     "says": "The lap record here is mine. I'd be grateful if you'd break it. I'll be sad about it later on, when there's time."
+     "says": "The lap record here is mine. I'd be grateful if you'd break it. <pause> I'll be sad about it later on, when there's time."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "Morris is out. Morris is standing on a chair. Keep going."
+     "says": "Morris is out. <pause> He's standing on a chair. Keep going."
     }
    ],
    "won": [
     {
      "who": "Prism",
-     "says": "I have the drives. I have the dog. You were four tenths quicker than me through the fern section, and I'd like to discuss that at some point."
+     "says": "I have the drives. <pause> I have the dog. <pause> You were four tenths quicker than me through the fern section, and I'd like to discuss that at some point."
     }
    ],
    "odds": "40 to 1. Vega goes quiet when it comes up. It's what they gave on Sable."
@@ -2293,19 +2349,20 @@
     },
     {
      "who": "Juno",
-     "says": "I've been told nobody was hurt and that we're carrying on. So, we're carrying on."
+     "how": "shaken, reading",
+     "says": "I've been told nobody was hurt <short pause> and that we're carrying on. So. <pause> We're carrying on."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "Second tower. Right side, right side, right side. Okay. Okay, good."
+     "says": "Second tower. <short pause> Right side, right side, right side! <long pause> Okay. <pause> Okay, good."
     }
    ],
    "won": [
     {
      "who": "Juno",
-     "says": "I asked what's under the clouds. They told me it was a parking lot. I asked if it was full."
+     "says": "I asked what's under the clouds. <short pause> They told me it was a parking lot. <pause> I asked if it was full."
     }
    ],
    "odds": "28 to 1."
@@ -2314,23 +2371,23 @@
    "brief": [
     {
      "who": "Onyx",
-     "says": "I have nothing to say to you. Drive."
+     "says": "I have nothing to say to you. <pause> Drive."
     },
     {
      "who": "Vega",
-     "says": "The ice is only slippery where it's shiny. It's all shiny. I don't know why I said that."
+     "says": "The ice is only slippery where it's shiny. <pause> It's all shiny. <pause> I don't know why I said that."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "Onyx is going way too deep into these corners. That's not like them. Give them some room."
+     "says": "Onyx is going way too deep into these corners. <short pause> That's not like them. Give them some room."
     }
    ],
    "won": [
     {
      "who": "Juno",
-     "says": "That's the halfway point, everybody, and Onyx has just walked straight past me. That's never happened. They always stop. They hate it, but they stop."
+     "says": "That's the halfway point, everybody, and Onyx has just walked straight past me. <pause> That's never happened. They always stop. <short pause> They hate it, but they stop."
     }
    ],
    "odds": "20 to 1."
@@ -2339,24 +2396,24 @@
    "brief": [
     {
      "who": "Vega",
-     "says": "We've got two thirds of our engine and some of Kestrel's. It makes a noise at the top end. If it stops making the noise, tell me."
+     "says": "We've got two thirds of our engine and some of Kestrel's. <pause> It makes a noise at the top end. If it stops making the noise, tell me."
     },
     {
      "who": "Juno",
-     "says": "My card says the field is \"closer than ever.\" That's in quotes. I don't know who they're quoting."
+     "says": "My card says the field is \"closer than ever.\" <pause> That's in quotes. I don't know who they're quoting."
     }
    ],
    "radio": [
     {
      "who": "Kestrel",
      "how": "over the radio",
-     "says": "That's my intake going past me. Go on, go on."
+     "says": "That's my intake going past me. <pause> Go on, go on."
     }
    ],
    "won": [
     {
      "who": "Vega",
-     "says": "New engines, all of them, and you beat them with a shed part. I'm framing that letter."
+     "says": "New engines, all of them, and you beat them with a shed part. <pause> I'm framing that letter."
     }
    ],
    "odds": "16 to 1. The bedsheet from Harbor Nine is now on sale as a shirt."
@@ -2365,19 +2422,19 @@
    "brief": [
     {
      "who": "Prism",
-     "says": "I give myself fifty-four percent. I'm not saying it to upset you."
+     "says": "I give myself fifty-four percent. <pause> I'm not saying it to upset you."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "This is where Prism's meant to brake. They're not braking. They're really, really not braking."
+     "says": "This is where Prism's meant to brake. <pause> They're not braking. <pause> They're really, really not braking."
     }
    ],
    "won": [
     {
      "who": "Prism",
-     "says": "Here's the record. It's in date order with an index. I was at fifty-four percent, so this isn't even that unlikely. I keep telling myself that."
+     "says": "Here's the record. It's in date order with an index. I was at fifty-four percent, so this isn't even that unlikely. <pause> I keep telling myself that."
     }
    ],
    "odds": "12 to 1."
@@ -2386,23 +2443,23 @@
    "brief": [
     {
      "who": "Onyx",
-     "says": "Nobody will move over for me tonight. I've asked them not to. I'm not sure what happens now."
+     "says": "Nobody will move over for me tonight. <pause> I've asked them not to. I'm not sure what happens now."
     },
     {
      "who": "Vega",
-     "says": "Onyx looks sick. Onyx looks like I used to look."
+     "says": "Onyx looks sick. <pause> Onyx looks like I used to look."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "Nobody's letting Onyx through. Did you see that? They had to actually pass someone!"
+     "says": "Nobody's letting Onyx through. Did you see that? <pause> They had to actually pass someone!"
     }
    ],
    "won": [
     {
      "who": "Onyx",
-     "says": "I was fourth, for a while. I've never been fourth. It's very noisy back there."
+     "says": "I was fourth, for a while. <pause> I've never been fourth. <pause> It's very noisy back there."
     }
    ],
    "odds": "8 to 1."
@@ -2411,13 +2468,13 @@
    "brief": [
     {
      "who": "Sable",
-     "says": "Mind the hole."
+     "says": "Mind <short pause> the hole."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "That's a good first half. That's really... yeah. Keep going."
+     "says": "That's a good first half. That's really... yeah. <pause> Keep going."
     }
    ],
    "won": [
@@ -2427,7 +2484,7 @@
     },
     {
      "who": "Vega",
-     "says": "Did Halo say that out loud? With people there?"
+     "says": "Did Halo say that out loud? <pause> With people there?"
     }
    ],
    "odds": "5 to 1."
@@ -2436,20 +2493,20 @@
    "brief": [
     {
      "who": "Kestrel",
-     "says": "We've checked the road. Twice. It's clear. I drove my own truck round it, so if I'm wrong I'd have been the first to know."
+     "says": "We've checked the road. <short pause> Twice. <pause> It's clear. I drove my own truck round it, so if I'm wrong I'd have been the first to know."
     }
    ],
    "radio": [
     {
      "who": "Kestrel",
      "how": "over the radio",
-     "says": "If I'm last, I'm last. Don't you dare slow down for me."
+     "says": "If I'm last, <short pause> I'm last. Don't you dare slow down for me."
     }
    ],
    "won": [
     {
      "who": "Kestrel",
-     "says": "My youngest wants your autograph. I said you don't really do words. She said just do the letters."
+     "says": "My youngest wants your autograph. I said you don't really do words. <pause> She said just do the letters."
     }
    ],
    "odds": "3 to 1."
@@ -2458,18 +2515,18 @@
    "brief": [
     {
      "who": "Vega",
-     "says": "This is weird. Who's going to be on your radio? I'm always on your radio."
+     "says": "This is weird. <pause> Who's going to be on your radio? I'm always on your radio."
     },
     {
      "who": "Sable",
-     "says": "I'll do it. On the old handsets. Nobody listens to those any more."
+     "says": "I'll do it. <pause> On the old handsets. Nobody listens to those any more."
     }
    ],
    "radio": [
     {
      "who": "Sable",
      "how": "over the radio",
-     "says": "Vega always goes wide at three. Six years, I've been telling them."
+     "says": "Vega always goes wide at three. <pause> Six years, I've been telling them."
     },
     {
      "who": "Vega",
@@ -2480,7 +2537,7 @@
    "won": [
     {
      "who": "Vega",
-     "says": "I had you at turn three. I had you! And I was so happy about it I forgot to brake."
+     "says": "I had you at turn three. <pause> I had you! <pause> And I was so happy about it I forgot to brake."
     }
    ],
    "odds": "6 to 4."
@@ -2489,20 +2546,20 @@
    "brief": [
     {
      "who": "Vega",
-     "says": "You've got arch two and arch nine. And you've got to win. I know it's a lot."
+     "says": "You've got arch two and arch nine. <pause> And you've got to win. I know it's a lot."
     }
    ],
    "radio": [
     {
      "who": "Prism",
      "how": "over the radio",
-     "says": "That's eleven. Fourteen. Kestrel, that's a light fitting."
+     "says": "That's eleven. Fourteen. <pause> Kestrel, that's a light fitting."
     }
    ],
    "won": [
     {
      "who": "Prism",
-     "says": "Twenty-six. Four to go. Thank you, everybody. Halo, please get back in the car properly."
+     "says": "Twenty-six. <short pause> Four to go. <pause> Thank you, everybody. <pause> Halo, please get back in the car properly."
     }
    ],
    "odds": "Longshot has stopped taking bets on you."
@@ -2511,19 +2568,19 @@
    "brief": [
     {
      "who": "Vega",
-     "says": "Every camera's got to be on you for this. If they get bored and look up, they'll see boots sticking out of the ceiling."
+     "says": "Every camera's got to be on you for this. <pause> If they get bored and look up, they'll see boots sticking out of the ceiling."
     }
    ],
    "radio": [
     {
      "who": "Vega",
-     "says": "Nine's coming up. You know what? It's a normal corner. Go through it."
+     "says": "Nine's coming up. You know what? <pause> It's a normal corner. Go through it."
     }
    ],
    "won": [
     {
      "who": "Prism",
-     "says": "Twenty-nine. I've looked everywhere. There isn't anywhere else on the track for it to be."
+     "says": "Twenty-nine. <pause> I've looked everywhere. <pause> There isn't anywhere else on the track for it to be."
     }
    ],
    "odds": "Longshot has asked for a meeting with Vane. Vane has not called back."
@@ -2532,34 +2589,34 @@
    "brief": [
     {
      "who": "Onyx",
-     "says": "Nobody's told me how this one ends. I didn't sleep at all. It was marvelous."
+     "says": "Nobody's told me how this one ends. <pause> I didn't sleep at all. It was marvelous."
     },
     {
      "who": "Vega",
-     "says": "I'm here. I'm going to be here the whole time. Say something if you... no, you won't. Fine. I'll do the talking."
+     "says": "I'm here. <pause> I'm going to be here the whole time. Say something if you... <pause> no, you won't. <pause> Fine. <pause> I'll do the talking."
     }
    ],
    "radio": [
     {
      "who": "Vega",
      "how": "lap one",
-     "says": "Onyx is right there. That's good. I hate it, but it's good."
+     "says": "Onyx is right there. <short pause> That's good. I hate it, but it's good."
     },
     {
      "who": "Vega",
-     "how": "lap two",
-     "says": "I'm going to stop talking for a bit. I'm still here. I'm just going to stop talking."
+     "how": "lap two, tight",
+     "says": "I'm going to stop talking for a bit. I'm still here. <pause> I'm just going to stop talking."
     },
     {
      "who": "Sable",
      "how": "last lap",
-     "says": "It's dry. Go."
+     "says": "It's dry. <pause> Go."
     }
    ],
    "won": [
     {
      "who": "Onyx",
-     "says": "That was me. That was all of it, that was everything I've got. You were just faster."
+     "says": "That was me. <pause> That was all of it, that was everything I've got. <pause> You were just faster."
     }
    ],
    "odds": "Final price: Longshot's board has been switched off."
@@ -2569,7 +2626,7 @@
   "race": [
    {
     "who": "Vega",
-    "says": "That's okay. It isn't, but we'll say it is. Drift more, you're not getting enough boost."
+    "says": "That's okay. <pause> It isn't, but we'll say it is. Drift more, you're not getting enough boost."
    },
    {
     "who": "Vega",
@@ -2587,18 +2644,18 @@
    },
    {
     "who": "Prism",
-    "says": "You lost nearly all of it in one corner. I can tell you which one. I'd like to tell you which one."
+    "says": "You lost nearly all of it in one corner. I can tell you which one. <pause> I'd like to tell you which one."
    },
    {
     "who": "Sable",
     "how": "from episode 4",
-    "says": "Slower in, faster out. Everyone says that. I never listened either."
+    "says": "Slower in, faster out. Everyone says that. <pause> I never listened either."
    }
   ],
   "knockout": [
    {
     "who": "Vega",
-    "says": "You don't have to be first. You just have to not be last. Then do that five times."
+    "says": "You don't have to be first. You just have to not be last. <pause> Then do that five times."
    },
    {
     "who": "Halo",
@@ -2606,25 +2663,25 @@
    },
    {
     "who": "Juno",
-    "says": "And that's T.B.C. out! They're waving! No, they're not. They're just standing there."
+    "says": "And that's T.B.C. out! <short pause> They're waving! <pause> No, they're not. <pause> They're just standing there."
    }
   ],
   "duel": [
    {
     "who": "Kestrel",
-    "says": "No shame in it. Have some water. Go again."
+    "says": "No shame in it. <short pause> Have some water. <pause> Go again."
    },
    {
     "who": "Prism",
-    "says": "You were ahead for thirty-one seconds. I thought that might help."
+    "says": "You were ahead for thirty-one seconds. <pause> I thought that might help."
    },
    {
     "who": "Vega",
-    "says": "Don't you dare let me have it. Come back here."
+    "says": "Don't you dare let me have it. <pause> Come back here."
    },
    {
     "who": "Onyx",
-    "says": "I don't want it like that. Again, please."
+    "says": "I don't want it like that. <pause> Again, please."
    }
   ]
  }

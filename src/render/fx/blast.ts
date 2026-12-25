@@ -2,7 +2,7 @@ import { Color, Group, IcosahedronGeometry, Mesh, Vector3, type BufferGeometry, 
 import { Builder, type SurfaceMaterial } from '../surface';
 import type { Particles } from './particles';
 
-const FIRE = [0xfff2c8, 0xffb43c, 0xff6a1c, 0xe0301a], SPARK = new Color(0xffb43c).multiplyScalar(5), SOOT = new Color(0x1c1822);
+const FIRE = [0xffd27a, 0xffa030, 0xff6a1c, 0xe0301a], SPARK = new Color(0xffb43c).multiplyScalar(5), SOOT = new Color(0x1c1822);
 interface Bit { mesh: Mesh; vx: number; vy: number; vz: number; size: number; late: number; fire: boolean }
 
 /** A low-poly explosion: faceted fireballs that swell and shrink, and pieces that bounce. */
@@ -15,7 +15,7 @@ export class Blast {
   constructor(private readonly scene: Scene, surface: SurfaceMaterial) {
     for (const [i, color] of FIRE.entries()) {
       const g = new IcosahedronGeometry(1, 1);
-      this.shapes.push(new Builder().geometry(g, { color, glow: [3.4, 2.6, 2, 1.3][i]! }).build());
+      this.shapes.push(new Builder().geometry(g, { color, glow: [2.1, 1.7, 1.4, 1][i]! }).build());
       g.dispose();
     }
     this.shapes.push(new Builder().box(1, 0.35, 0.7, { color: 0x1b1824, rough: 0.6 }).build());

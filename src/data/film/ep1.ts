@@ -1,0 +1,233 @@
+import { BAY_CAR, CRATE, PEG, ROADSIDE, SABLE_PEG } from './common';
+import { shot, type Plan } from './lang';
+
+export const ep1: Record<string, Plan[]> = {
+  'ep1-open': [
+    shot({ gap: { 1: 0.8 }, tail: 0.5, live: false },
+      { set: 'road', drive: 62, grade: 'last', play: `
+        0 music play=drive
+        0 @Sable at=1.7,7,0
+        0 @Onyx at=0,0,0
+        0~3 @Onyx go=-1.8,0.5
+        0 #mirror at=0.98,0.86,0.75 on=@Sable
+        0 cam at=-1.4,0.55,-7.2 to=0.4,0.75,6 f=44 shake=0.7
+        0~L1"Sable is leading" cam at=0.35,0.75,1.6 ease=smooth
+        0~L1"Sable is leading" cam to=1.5,0.7,9
+        0.2 sfx taps
+        1.2 sfx taps
+        2.2 sfx taps` },
+      { set: 'road', at: 'L1"Sable is leading"-0.2', drive: 62, grade: 'last', play: `
+        0 @Sable at=1.7,7,0
+        0 @Onyx at=-0.4,0.6,0
+        0 @Kestrel at=2,-58,0
+        0 @Prism at=-1.5,-70,0
+        0 @Halo at=1,-84,0
+        0 #mirror at=0.98,0.86,0.75 on=@Sable
+        0 cam at=5.0,1.45,8.4 to=0.9,0.65,5.2 f=46 shake=0.6
+        L1"Sable is leading"~L1"Sable is leading"+1.3 @Onyx go=-1.5,2.6
+        L1"Onyx"~E @Onyx go=-0.2,0.6
+        L1"leading Onyx" sfx pass
+        L1"Sable is leading" sfx taps
+        L1$ sfx taps
+        E-0.9~E cam at=3.7,1.15,8.7 to=@Sable.door` }),
+    shot({ gap: { 1: 0.9, 2: 0.6, 3: 1.2 }, tail: 0.15, live: false },
+      { set: 'cabin', grade: 'last', play: `
+        0 Sable at=0,0,0 drive wear=hoodDown off=coat,skirt face=grin look=-2,2 r=0.02,0.42,0.5 grip=grip mood=heavy
+        0 Sable l=^0.12,1.32,0.72 gripl=flat
+        0.1 Sable scrub
+        1.6 Sable scrub
+        L2 Sable scrub
+        L2"every single" Sable face=tv
+        L3-0.75/0.35 Sable l=^0.2,1.0,0.8 gripl=fist
+        L3-0.35 sfx taps
+        L3-0.4 Sable look=^0.2,0.95,0.85
+        L3+0.1 Sable look=-4,2 face=grin
+        L3$-0.1/0.3 Sable l=^0.2,1.0,0.8
+        0 #label_DONT at=-0.02,1.0,0.82,-115 rot=-40,0,0
+        0 cam at=-0.6,1.62,0.42 to=0.1,1.3,0.42 f=52 shake=0.45
+        0 sfx crackle
+        L2-0.2 sfx crackle` }),
+    shot({ gap: { 1: 1.1, 2: 2.2 }, tail: 0.1, live: false },
+      { set: 'road', spot: 'nine', grade: 'last', play: `
+        0 Grace at=8.7,-4.6,-20 look=^2,0.8,-60 both=mouth hold=flag gripl=loose
+        0 #flag rot=70,0,80
+        1.4 Grace breath
+        3.4 Grace wipe
+        5.4 Grace breath
+        0 #beams at=1.5,0.8,-118
+        0~E #beams go=1.5,0.8,-72
+        0 ${ROADSIDE}
+        L1<+2 sfx paper
+        L1$+1.9 sfx click
+        0 music level=0.5` }),
+    shot({ gap: { 1: 5.4, 2: 0.3 }, tail: 3, live: false },
+      { set: 'road', spot: 'nine', grade: 'last', play: `
+        0 Grace at=8.7,-4.6,-20 look=@Sable r=rest l=chest hold=flag
+        0 #flag rot=20,0,20
+        0 #beams at=1.5,0.75,-72
+        0~1.05 #beams go=1.5,0.75,-48
+        1.05 #beams vis=0
+        0 @Sable at=1.5,-72,0
+        0~1.9 @Sable go=1.3,-27
+        0~2.6 @Onyx at=1.8,-90,0
+        0 ${ROADSIDE}
+        1.9 fx white=1
+        1.94/0.12 fx white=0
+        1.92 @Sable boom
+        1.92 fx at=1.2,1,-29 size=1.3 boom
+        1.92 music play=none
+        1.92/0.12 cam shake=2.4 roll=5
+        2.1/1.2 cam shake=0.2
+        1.92 fx speed=0.32
+        3.4 fx speed=1
+        1.95/0.2 Grace recoil
+        2.05 Grace both=face crouch
+        1.95 #wheel at=1.6,0.5,-27
+        1.95/0.85 #wheel arc=2.4 go=3.6,0.35,-11
+        2.8/0.55 #wheel arc=1 go=4.3,0.35,-2.5
+        3.35/0.35 #wheel go=4.7,0.5,4
+        2~3.6 #wheel rot=1500,0,0
+        2.3 fx at=7.2,0.6,-8 size=5 smoke
+        2.8 fx at=7.6,0.8,-6 size=6 smoke
+        3.3 fx at=7.2,1,-5 size=6 smoke
+        2.1~4.2 @Onyx go=1.0,-9
+        3.7 fx at=0.9,0.2,-13 size=0.5 boom
+        2.1 sfx fire
+        4.25 fx freeze=1
+        4.35/0.4 fx tear=1
+        4.35 sfx static` },
+      { set: 'road', at: '4.85', spot: 'nine', play: `
+        0 cam at=0,30,0 to=0,60,-1
+        0 fx black=1
+        0 music play=none
+        4.85 text big=1
+        4.9 sfx static
+        L1$+0.2 sfx static
+        L2$+0.4 sfx static
+        L2$+1.8 sfx static` }),
+    shot({ gap: { 1: 0.45 }, tail: 0.9, live: true },
+      { set: 'studio', play: `
+        0 music play=studio
+        0 sfx applause
+        0 Juno at=0,-0.75,0 tall face=tv look=cam both=up grip=spread holdl=card
+        0 #cards at=0.62,1.02,0.05
+        L1"Good evening" Juno r=out l=out
+        L1"Sit down"/0.3 Juno r=0.34,0.42,0.42 l=0.3,0.42,0.42 grip=flat
+        L1"Sit down"+0.3 Juno pat
+        L1"sit down everybody sit" Juno pat
+        L1"sit down everybody sit"+0.9 Juno pat
+        L1"I'm Juno"-0.15/0.3 Juno r=chest l=near face=grin
+        L1"and this is"/0.4 Juno r=^2.4,2.6,-1 l=chest face=tv grip=flat turn=28
+        L1"Overdrive Live" Juno look=30,-18
+        L1"Overdrive Live"+0.7 Juno look=cam
+        L1$ sfx cheer
+        0 cam at=0.5,1.75,6.2 to=0.45,1.75,-2 f=42
+        0~L1"I'm Juno" cam at=0.05,1.72,1.85 to=0.25,1.72,-0.75 f=40
+        E-0.05 music play=none` }),
+    shot({ gap: { 1: 1.6, 2: 0.3 }, tail: 0.1, live: false },
+      { set: 'road', spot: 'nine', play: `
+        0 music play=none
+        0 sfx wind
+        3 sfx wind
+        6.2 sfx wind
+        9.4 sfx wind
+        0 #patch at=1,0,-3
+        0 #barrier at=6.9,0,-4.4,90
+        0 #post at=5.2,0,0.2 scale=0.8
+        0 #strip at=5.2,0.95,0.2
+        0 text title=0
+        L1"The inquiry"-0.1 text title=1
+        L2-0.5 text title=0
+        0 cam at=1,1,15 to=1,0.35,-5 f=48
+        0~L1"We miss" cam at=1,1,2.6
+        L1"We miss"~L1$ cam to=1,0,-0.6
+        L2/0.25 cam to=1,1.15,-14
+        L2$-0.8 sfx rumble` }),
+    shot({ gap: { 1: 2.4 }, tail: 0.6 },
+      { set: 'garage', play: `
+        ${BAY_CAR}
+        0 Vega at=-1.72,0.15,-90 lie
+        0 You at=-1.0,5.9,180 look=0
+        0 Vega tap
+        0.9~2.1 You go=-1.0,4.5,180
+        1.5 sfx step
+        0.3 sfx wrench
+        1.9 sfx step
+        2 Vega mood=still
+        0 cam at=-2.35,0.2,-1.75 to=-1.25,0.72,3.4 f=42 hand=0
+        0 #daylight at=0,0,8.6,180
+        E-0.25 sfx squeak` }),
+    shot({ gap: { 1: 0.7, 2: 0.5 }, tail: 1.9 },
+      { set: 'garage', play: `
+        ${BAY_CAR}
+        ${CRATE}
+        0 Vega at=-1.75,0.0,-72 lie face=calm
+        0.1/0.6 Vega floor move=-1.5,0.0 face=shock look=You
+        0.6 sfx squeak
+        0 You at=-1.95,1.42,186 look=Vega
+        0 music play=bay
+        L1"You're not noodles"/0.8 Vega stand move=-1.95,0.05,8 turn=8 face=worry
+        L1"Hi" Vega face=smile l=rest
+        L1"Vega"-0.1/0.4 Vega r=offer grip=flat
+        L1"They said four"-0.55 Vega look=Vega.r face=worry
+        L1"They said four"-0.2/0.3 Vega r=belly
+        L1"They said four" Vega wipe look=You
+        L1"and then they said"/0.4 Vega l=back
+        L1"and then this"-0.35 Vega holdl=form
+        L1"and then this"-0.3/0.5 Vega l=0.02,0.5,0.34 r=-0.02,0.42,0.32 grip=flat face=squint look=#form
+        L1"and then this" sfx paper
+        L1"and where it says"/0.35 Vega r=0.02,0.52,0.4 grip=point
+        L1"T.B.C." Vega face=worry look=You shrug
+        L2 Vega face=smile r=near grip=loose
+        L2"In my head"/0.4 Vega look=20,18
+        L2"We can fix" Vega look=You nod
+        L2$+0.4/0.5 Vega l=back r=rest
+        L2$+0.9 Vega dropl
+        L2$+0.4 sfx paper
+        0 cam at=-5.4,1.42,0.75 to=-1.6,1.24,0.74 f=33
+        0~E cam at=-5.2,1.44,0.72
+        0 #form rot=0,48,0` }),
+    shot({ gap: { 1: 1.6, 2: 0.9 }, tail: 1 },
+      { set: 'garage', play: `
+        ${BAY_CAR}
+        ${SABLE_PEG}
+        0 You at=2.72,-1.62,78 look=#label_SABLE hold=gloves r=near l=rest
+        0 Vega at=3.0,-0.12,-160 look=You face=calm both=belly hold=rag
+        0.3/0.7 You r=^3.22,1.5,-0.95 look=^3.35,1.45,-0.8
+        1.2 sfx clunk
+        1.25/0.5 You r=^3.08,1.52,-1.2 look=^3.35,1.5,-1.3
+        1 Vega face=shock
+        L1/0.3 Vega face=worry l=open
+        L1"Please" Vega face=smile l=belly
+        L1"it's been empty"/0.7 You r=^${PEG.sable}
+        L1$-0.4 #gloves go=3.3,1.36,-1.35,-90
+        L1$-0.3 You grip=loose
+        L1$/0.6 You r=rest
+        L1$ sfx swish
+        L1$-0.2 Vega look=#gloves face=sad
+        L2-0.2 You look=Vega
+        L2"I did"-0.3 Vega look=0,28 face=tight
+        L2"I'd sign it off" Vega look=You
+        L2"It was a good" Vega look=20,24 face=sad
+        0 cam at=1.15,1.9,-0.2 to=3.3,1.56,-1.22 f=31 blur=0.75 focus=#label_SABLE
+        L2"People"~L2"I did" cam to=3.15,1.6,-0.85
+        L2"People"-0.1 cam focus=Vega` }),
+    shot({ gap: { 1: 2.6 }, tail: 1.9 },
+      { set: 'garage', play: `
+        ${BAY_CAR}
+        0 #cardoor at=-0.78,0,1.05 on=@You
+        0 Vega at=-1.75,0.75,-42 look=cam face=calm both=belly
+        0.7 Vega eyes=0.4,0.3
+        1.3 Vega eyes=0,0 blink
+        1.9 Vega nod face=kind
+        L1 Vega face=smile
+        L1"Do you want"/0.5 Vega r=^-0.95,0.95,0.35 look=^-0.9,1.45,0.3
+        L1"Do you want"+0.3/0.7 #cardoor k=1
+        L1"Do you want"+0.35/0.5 light is=door
+        L1"Do you want"+0.3 sfx door
+        L1"sit in it" Vega look=cam
+        0 cam at=-2.6,1.8,1.62 to=-1.64,1.74,0.72 f=25 hand=0
+        E-1~E fx black=1
+        E-0.7/0.6 music level=0` }),
+  ],
+};
