@@ -3,6 +3,7 @@ import { SCENES } from '../data/scenes';
 import { STORY_EVENTS, type StoryProgress } from '../data/story';
 import { TRACKS, type TrackId } from '../data/tracks';
 import { DAMAGE_LEVELS, type DamageLevel, type Difficulty } from '../data/tuning';
+import { standardKeys, validKeys, type KeyMap } from '../input/keys';
 import { PAD_ACTIONS, type PadBinding, type PadMapping } from '../input/types';
 
 export const KEY = 'overdrive.v1';
@@ -22,6 +23,7 @@ export interface SaveData {
   settings: Settings;
   records: Partial<Record<TrackId, TrackRecord>>;
   pads: Record<string, PadMapping>;
+  keys: KeyMap;
   last: { track: TrackId; car: CarId; difficulty: Difficulty };
   story: StoryProgress;
   /** Cutscenes already played. */
@@ -31,7 +33,7 @@ export interface SaveData {
 export const defaults = (): SaveData => ({
   version: 1,
   settings: { master: 0.8, music: 0.6, effects: 0.8, quality: 'auto', shake: true, vibration: true, units: 'kmh', damage: 'light', miniMap: 'track' },
-  records: {}, pads: {},
+  records: {}, pads: {}, keys: standardKeys(),
   last: { track: 'neon-city', car: 'zenra', difficulty: 50 },
   story: {}, seen: [],
 });
@@ -68,6 +70,7 @@ export function validate(raw: unknown): SaveData {
       && g.data.length >= 6 && g.data.length % 3 === 0 && g.data.length < 30000 && g.data.every((n) => Number.isFinite(n));
     d.records[id] = { lap: r.lap, car: r.car as CarId, ghost: good ? (g as unknown as Ghost) : null };
   }
+  d.keys = validKeys(raw.keys) ?? d.keys;
   if (isObject(raw.pads)) for (const [id, m] of Object.entries(raw.pads).slice(0, 12)) {
     if (isObject(m) && PAD_ACTIONS.every((a) => binding(m[a]))) d.pads[id] = m as unknown as PadMapping;
   }

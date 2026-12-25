@@ -18,7 +18,7 @@ src/
     ai.ts            racing line, speed profile, driver
     rng.ts           seeded random
   data/              cars.ts, tracks.ts, tuning.ts
-  input/             keyboard.ts, gamepad.ts, manager.ts
+  input/             keyboard.ts, keys.ts, gamepad.ts, manager.ts
   render/            renderer.ts, post.ts, carView.ts, trackView.ts, scenery/, fx/, camera.ts
   audio/             engine.ts, sfx.ts, music.ts, scene.ts (cutscenes)
   ui/                router.ts, focus.ts, screens/, hud.ts, minimap.ts, styles.css
@@ -49,7 +49,7 @@ Accumulator at 1/120 s, at most 12 steps per frame, then drop the remaining time
 ## Input
 
 ### Keyboard
-Use `event.code`. Ramp steering toward the target at 5/s and back to centre at 8/s. Clear all keys on `blur`. Call `preventDefault` on arrows and Space during play.
+Use `event.code`. Ramp steering toward the target at 5/s and back to centre at 8/s. Clear all keys on `blur`. Call `preventDefault` on arrows, Space and every bound key. Bindings are in `src/input/keys.ts`, two keys per action, saved as `keys`. Menu keys are fixed. Full screen (`src/ui/fullscreen.ts`) needs a key press or click; Esc is locked to the game where the browser allows it, and elsewhere leaving full screen pauses the race.
 
 ### Controllers
 Uses the Gamepad API. Xbox and DualSense both report the `standard` mapping in current Chrome, Edge and Safari. Firefox added DualSense mapping in version 153.

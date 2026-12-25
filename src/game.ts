@@ -5,6 +5,7 @@ import { DRIVER_CARS, EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets
 import { afterEpisode, beforeEvent, clipOf, openingOf, sceneCar, type Scene } from './data/scenes';
 import { trackById, type TrackId } from './data/tracks';
 import { DAMAGE_LEVELS, MAX_STEPS_PER_FRAME, SIM_DT, type DamageLevel } from './data/tuning';
+import { readLayout } from './input/keys';
 import { InputManager } from './input/manager';
 import { CAMERA_MODES } from './render/camera';
 import { loadModels, type Models } from './render/models';
@@ -16,6 +17,7 @@ import { Store } from './save/storage';
 import { idleInput, type CarInput } from './sim/car';
 import { Race, RIVAL_NAMES, type RaceMode } from './sim/race';
 import { formatTime, ordinal } from './ui/dom';
+import { onLeftFullscreen, toggleFullscreen } from './ui/fullscreen';
 import { Hud } from './ui/hud';
 import { Router, type Screen } from './ui/router';
 import type { GameApi } from './ui/screens/api';
@@ -73,6 +75,10 @@ export class Game implements GameApi {
     this.router = new Router(ui);
     this.hud = new Hud(hud);
     this.input.pads.mappings = this.store.data.pads;
+    this.input.keys.map = this.store.data.keys;
+    this.input.keys.onFullscreen = () => void toggleFullscreen();
+    onLeftFullscreen(() => this.pause(null));
+    void readLayout();
     this.input.onKind = (k) => this.router.setKind(k);
     this.input.onActivity = () => this.audio.unlock();
     this.router.onSound = (s) => this.audio.tick(s);

@@ -77,7 +77,7 @@ function roadMaterial(t: Theme, length: number): MeshStandardMaterial {
         float da = abs(fract(along / 12.0) - 0.5) * 12.0, dw = fwidth(along);
         float dash = (1.0 - smoothstep(0.16 - fwidth(lat), 0.16 + fwidth(lat), abs(lat))) * (1.0 - smoothstep(2.2 - dw, 2.2 + dw, da)) * (1.0 - startZone);
         totalEmissiveRadiance += uStrip * strip * 1.15;
-        totalEmissiveRadiance += vec3(0.95, 0.92, 1.0) * dash;
+        totalEmissiveRadiance += vec3(0.27, 0.26, 0.3) * dash;
         totalEmissiveRadiance += vec3(0.5) * checker;
         float fall = abs(edge - 1.0);
         totalEmissiveRadiance += uStrip * (exp(-fall * 1.6) * 0.12 + exp(-fall * 0.55) * 0.03);

@@ -31,9 +31,9 @@ This follows the team's original UI map: Start Screen > Play > Track Selection >
 | Race | HUD as described below |
 | Pause | Resume, Restart, Settings, Quit |
 | Results | Finishing order, total time, best lap, new-record marker. Race again, Change track, Menu |
-| Settings | Master/music/effects volume, quality (low/medium/high/auto), camera shake, controller vibration, speed units (km/h or mph), mini-map (whole track, or a close view that turns with the player), controls and controller remapping |
+| Settings | Master/music/effects volume, quality (low/medium/high/auto), camera shake, controller vibration, speed units (km/h or mph), mini-map (whole track, or a close view that turns with the player), full screen, and a Controls page where every key and controller button can be changed |
 
-**HUD:** position (3/6), lap (2/3), current and best lap, speed, boost meter, minimap. Also a wrong-way warning, countdown and lap split messages. Keep the centre of the screen clear.
+**HUD:** position (3/6), lap (2/3), current and best lap, speed (as a GT3 car would read, see PHYSICS.md), boost meter, minimap. Also a wrong-way warning, countdown and lap split messages. Keep the centre of the screen clear.
 
 **Navigation:** arrow keys/D-pad/left stick move focus, Enter/A/Cross confirms, Esc/B/Circle goes back. Mouse works too. Exactly one element is visibly focused at any time. Button hints switch to match the last device used (keyboard, Xbox or PlayStation glyphs).
 
@@ -49,7 +49,10 @@ This follows the team's original UI map: Start Screen > Play > Track Selection >
 | Look back | C | B | Circle |
 | Change camera | V | Y | Triangle |
 | Reset to track | R | View | Create |
-| Pause | Esc | Menu | Options |
+| Pause | Esc or P | Menu | Options |
+| Full screen | F | - | - |
+
+These are the defaults. All can be changed except Esc, which always pauses, and the menu controls.
 
 The player can switch devices mid-race with no setting to change. If the active controller disconnects during a race, pause and say so.
 

@@ -102,6 +102,8 @@ Six more tracks were laid out later. Their points are in `src/data/tracks.ts`, a
 
 Base car on open ground: 0 to 100 km/h in 1.82 s, top speed 78 m/s (281 km/h), 89.5 m/s after 2.9 s of boost, 67 m to stop from top speed.
 
+These are true speeds. The speedometer reads through a curve (`src/ui/speed.ts`) so the figures look like a GT3 car's: the same flat out, lower in corners and off the line, and under 200 mph on boost. Display only.
+
 Full right steer and full throttle for 1.5 s:
 
 | Entry speed | Grip: turned, exit speed | Drift: turned, slip, exit speed, boost gained |

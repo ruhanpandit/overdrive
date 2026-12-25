@@ -32,7 +32,10 @@ npm run preview
 | Look back | C | B | Circle |
 | Change camera | V | Y | Triangle |
 | Reset to track | R | View | Create |
-| Pause | Esc | Menu | Options |
+| Pause | Esc or P | Menu | Options |
+| Full screen | F | - | - |
+
+Change any of these in **Settings > Controls and key bindings**: pick one, then press the new key or button. If it was in use, the two swap. Full screen is also on the main menu and in Settings. Browsers only allow it from a key press or click, not a controller.
 
 **Story** is a TV season of six episodes with races, duels, hot laps and knockouts. Earn stars to open main events, and win those for new cars and the next episode. Your rival strength and damage settings apply there too. Cutscenes play once each: Enter for the next line, Esc to skip, and "Watch scene again" on the briefing. Every line is spoken, with a voice per character (the Effects volume controls them). **Restart season** at the top right of the season screen clears stars, story cars and seen cutscenes, after asking; best laps and settings stay.
 
@@ -40,7 +43,7 @@ npm run preview
 
 **Mini-map** in Settings shows the whole track, or a close-up that turns with you so the road ahead is always up. It can be changed mid-race.
 
-Drifting through a corner fills the boost bar. Browsers hide a controller until you press a button on it. If yours is not recognised, the game offers to remap it, and Settings > Controls can do it at any time.
+Drifting through a corner fills the boost bar. Browsers hide a controller until you press a button on it. If yours is not recognised, the game offers to remap it, and the Controls page can do it at any time.
 
 ## Tests
 

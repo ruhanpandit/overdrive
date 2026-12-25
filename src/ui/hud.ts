@@ -1,6 +1,7 @@
 import type { Settings } from '../save/storage';
 import type { Damage } from '../sim/damage';
 import type { Race } from '../sim/race';
+import { shownSpeed } from './speed';
 import { formatTime, h, ordinal, svg } from './dom';
 import { mapShape } from './trackMap';
 
@@ -127,7 +128,7 @@ export class Hud {
     this.lapOf.set(race.laps < Infinity ? `/ ${race.laps}` : '');
     this.cur.set(p.nextCheckpoint > 0 && race.phase === 'racing' ? formatTime(Math.max(0.001, race.time - p.lapStart)) : race.phase === 'finished' ? formatTime(p.lastLap) : '0:00.000');
     this.best.set(formatTime(best));
-    const v = Math.hypot(p.car.vf, p.car.vr) * (units === 'mph' ? 2.23694 : 3.6);
+    const v = shownSpeed(Math.hypot(p.car.vf, p.car.vr)) * (units === 'mph' ? 2.23694 : 3.6);
     this.speed.set(String(Math.round(v)));
     this.unit.set(units === 'mph' ? 'mph' : 'km/h');
     const b = Math.round(p.car.boost * 200) / 200;

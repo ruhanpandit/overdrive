@@ -31,7 +31,7 @@ export class InputManager {
   poll(dt: number): CarInput {
     this.pads.poll(dt);
     const p = this.pads.state, k = this.keys, o = this.out, steer = k.steering(dt);
-    o.throttle = Math.max(p.throttle, k.held('throttle') ? 1 : 0);
+    o.throttle = Math.max(p.throttle, k.held('accelerate') ? 1 : 0);
     o.brake = Math.max(p.brake, k.held('brake') ? 1 : 0);
     o.steer = Math.abs(p.steer) > Math.abs(steer) ? p.steer : steer;
     o.drift = p.drift || k.held('drift');

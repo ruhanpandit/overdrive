@@ -1,4 +1,4 @@
-import type { DeviceKind, MenuAction, PadAction, PadBinding, PadMapping, RaceButton } from './types';
+import { dpadSteers, spareDrift, type DeviceKind, type MenuAction, type PadAction, type PadBinding, type PadMapping, type RaceButton } from './types';
 
 const btn = (index: number): PadBinding => ({ type: 'button', index });
 const axis = (index: number, dir: 1 | -1): PadBinding => ({ type: 'axis', index, dir });
@@ -29,6 +29,8 @@ export function shapeTrigger(v: number): number {
 export interface PadState { throttle: number; brake: number; steer: number; drift: boolean; boost: boolean; lookBack: boolean }
 
 export class Gamepads {
+  /** Whether the browser knows this controller's layout. */
+  standard = true;
   /** Index of the controller in use, or -1. */
   index = -1;
   id = '';
@@ -99,7 +101,8 @@ export class Gamepads {
   }
 
   private read(p: Gamepad, dt: number): void {
-    const map = this.mappings[p.id] ?? STANDARD, custom = !!this.mappings[p.id];
+    const map = this.mappings[p.id] ?? STANDARD, standard = p.mapping === 'standard';
+    this.standard = standard;
     const raw = (b: PadBinding): number => {
       if (b.type === 'axis') return Math.max(0, (p.axes[b.index] ?? 0) * (b.dir ?? 1));
       return this.muted.has(b.index) ? 0 : (p.buttons[b.index]?.value ?? 0);
@@ -128,10 +131,10 @@ export class Gamepads {
     s.throttle = shapeTrigger(raw(map.accelerate));
     s.brake = shapeTrigger(raw(map.brake));
     s.steer = shapeStick(raw(map.steerRight) - raw(map.steerLeft));
-    const dpad = p.mapping === 'standard' ? (held(15) ? 1 : 0) - (held(14) ? 1 : 0) : 0;
+    const dpad = standard && dpadSteers(map) ? (held(15) ? 1 : 0) - (held(14) ? 1 : 0) : 0;
     if (dpad) s.steer = dpad;
     // The standard layout has two drift buttons: A/Cross and RB/R1.
-    s.drift = raw(map.drift) > 0.5 || (!custom && held(5));
+    s.drift = raw(map.drift) > 0.5 || (standard && spareDrift(map) && held(5));
     s.boost = raw(map.boost) > 0.5;
     s.lookBack = raw(map.lookBack) > 0.5;
     if (Math.abs(s.steer) > 0.2 || s.throttle > 0.2 || pressed.some(Boolean)) this.onUse(padKind(p.id));
