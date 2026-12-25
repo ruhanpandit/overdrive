@@ -20,7 +20,7 @@ src/
   data/              cars.ts, tracks.ts, tuning.ts
   input/             keyboard.ts, gamepad.ts, manager.ts
   render/            renderer.ts, post.ts, carView.ts, trackView.ts, scenery/, fx/, camera.ts
-  audio/             engine.ts, sfx.ts, music.ts
+  audio/             engine.ts, sfx.ts, music.ts, scene.ts (cutscenes)
   ui/                router.ts, focus.ts, screens/, hud.ts, minimap.ts, styles.css
   save/              storage.ts (versioned, validated)
 tools/               convert_assets.py, optimize.mjs, contact_sheet.py, trace_track.py

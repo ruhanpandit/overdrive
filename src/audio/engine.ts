@@ -12,7 +12,7 @@ export class EngineVoice {
   private rpm = 0.2;
   private shift = 0;
 
-  constructor(private readonly mix: Mixer, private readonly electric: boolean, private readonly level: number, pitch = 1) {
+  constructor(private readonly mix: Mixer, private readonly electric: boolean, private readonly level: number, pitch = 1, out: AudioNode = mix.effects) {
     const { ctx } = mix;
     this.gain = ctx.createGain();
     this.gain.gain.value = 0;
@@ -34,12 +34,12 @@ export class EngineVoice {
       this.oscs.push({ osc, ratio: ratio * pitch });
       this.nodes.push(osc, level);
     }
-    shaper.connect(this.filter).connect(this.gain).connect(mix.effects);
+    shaper.connect(this.filter).connect(this.gain).connect(out);
     this.nodes.push(shaper, this.filter, this.gain);
   }
 
-  /** `speed` is a fraction of top speed. */
-  update(dt: number, speed: number, throttle: number, boost: boolean, volume = 1): void {
+  /** `speed` is a fraction of top speed. `bend` shifts the pitch of a car going past. */
+  update(dt: number, speed: number, throttle: number, boost: boolean, volume = 1, bend = 1): void {
     const t = this.mix.ctx.currentTime, v = Math.max(0, speed);
     let base: number, cut: number, vol: number;
     if (this.electric) {
@@ -57,7 +57,7 @@ export class EngineVoice {
       cut = 260 + this.rpm * 1500 + throttle * 900 + (boost ? 900 : 0);
       vol = (0.1 + this.rpm * 0.09) * (0.5 + throttle * 0.5) * (this.shift > 0 ? 0.45 : 1);
     }
-    for (const { osc, ratio } of this.oscs) osc.frequency.setTargetAtTime(base * ratio, t, 0.02);
+    for (const { osc, ratio } of this.oscs) osc.frequency.setTargetAtTime(base * ratio * bend, t, 0.02);
     this.filter.frequency.setTargetAtTime(cut, t, 0.04);
     this.gain.gain.setTargetAtTime(vol * this.level * volume, t, 0.03);
   }

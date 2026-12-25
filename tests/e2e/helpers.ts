@@ -8,7 +8,7 @@ export interface State {
   input: { throttle: number; brake: number; steer: number; drift: boolean; boost: boolean };
   race: { track: string; mode: string; phase: string; time: number; countdown: number; n: number; running: number; nextCut: number; cars: CarInfo[] } | null;
 }
-export interface Info { calls: number; triangles: number; geometries: number; textures: number; programs: number; level: string; audio: { state: string; sources: number; song: string | null } }
+export interface Info { calls: number; triangles: number; geometries: number; textures: number; programs: number; level: string; audio: { state: string; sources: number; song: string | null; scene: boolean; spoken: number } }
 interface Hook { getState(): State; advance(s: number): void; renderOnce(): void; info(): Info; setInput(i: object | null): void; setCar(i: object): void; setCamera(m: string): void; angle(a: number): void; realtime(): void }
 declare global { interface Window { __overdrive: Hook; __pad: FakePad; __rumbles: number } }
 export interface FakePad { id: string; mapping: string; connected: boolean; buttons: number[]; axes: number[] }

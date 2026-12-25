@@ -1,4 +1,5 @@
 import type { CarId } from './cars';
+import voiceLines from './voiceLines.json';
 import { DRIVER_CARS, EPISODES, STORY_EVENTS, type Line } from './story';
 
 /**
@@ -187,5 +188,10 @@ export const beforeEvent = (id: string): Scene => ({ id: `before-${id}`, shots: 
 export const afterEpisode = (episode: number): Scene => ({ id: `after-${episode + 1}`, shots: AFTER[episode]! });
 export const SCENES: Scene[] = [...EPISODES.map((_, i) => openingOf(i)), ...STORY_EVENTS.map((e) => beforeEvent(e.id)), ...EPISODES.map((_, i) => afterEpisode(i))];
 
-/** Seconds a shot stays up by itself: unhurried reading speed. */
-export const shotSeconds = (shot: Shot): number => Math.max(4.2, 2 + shot.line[1].split(' ').length * 0.4);
+/** Name of the recording for a line. */
+export const clipOf = (scene: string, index: number): string => `${scene}-${index}`;
+/** Seconds a shot stays up by itself: unhurried reading speed, and never less than the spoken line needs. */
+export function shotSeconds(shot: Shot, clip: string): number {
+  const spoken = (voiceLines as Record<string, { seconds: number } | undefined>)[clip]?.seconds ?? 0;
+  return Math.max(4.2, 2 + shot.line[1].split(' ').length * 0.32, spoken + 1.1);
+}

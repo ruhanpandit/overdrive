@@ -1,7 +1,9 @@
+import { statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import voiceLines from '../../src/data/voiceLines.json';
 import { CARS } from '../../src/data/cars';
 import { DRIVER_CARS, EPISODES, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, STORY_EVENTS, starsFor, storyCars, storyStrength, type StoryProgress } from '../../src/data/story';
-import { afterEpisode, beforeEvent, CAST, openingOf, SCENES, shotSeconds } from '../../src/data/scenes';
+import { afterEpisode, beforeEvent, CAST, clipOf, openingOf, SCENES, shotSeconds } from '../../src/data/scenes';
 import { trackById, TRACKS } from '../../src/data/tracks';
 import { SIM_DT } from '../../src/data/tuning';
 import { validate } from '../../src/save/storage';
@@ -111,15 +113,31 @@ describe('cutscenes', () => {
     for (const e of STORY_EVENTS) expect(beforeEvent(e.id).shots.length).toBeGreaterThan(1);
   });
   it('only uses known people, and leaves time to read every line', () => {
-    for (const { id, shots } of SCENES) for (const x of shots) {
+    for (const { id, shots } of SCENES) for (const [i, x] of shots.entries()) {
       const [who, says] = x.line;
       expect(CAST[who], `${id} ${who}`).toBeDefined();
       for (const c of x.cars) expect(['You', ...RIVAL_NAMES], id).toContain(c);
       expect(x.cars.length > 0, `${id} ${x.cam}`).toBe(x.cam !== 'place');
       expect(says.length, says).toBeLessThan(125);
       // 180 words a minute is a relaxed pace.
-      expect(shotSeconds(x)).toBeGreaterThan(says.split(' ').length / 3);
+      expect(shotSeconds(x, clipOf(id, i))).toBeGreaterThan(says.split(' ').length / 3);
     }
+  });
+  it('has an up-to-date recording of every line, one voice per person, that fits its shot', () => {
+    const clips = voiceLines as Record<string, { text: string; voice: string; seconds: number }>, voices: Record<string, Set<string>> = {};
+    let count = 0;
+    for (const { id, shots } of SCENES) for (const [i, x] of shots.entries()) {
+      const clip = clipOf(id, i), v = clips[clip];
+      count++;
+      // Changed a line? Run `node tools/voices.mjs` again.
+      expect(v?.text, clip).toBe(x.line[1]);
+      expect(statSync(`public/assets/voice/${clip}.mp3`).size, clip).toBeGreaterThan(2000);
+      expect(shotSeconds(x, clip), clip).toBeGreaterThan(v!.seconds + 1);
+      (voices[x.line[0]] ??= new Set()).add(v!.voice);
+    }
+    expect(Object.keys(clips)).toHaveLength(count);
+    expect(Object.values(voices).every((v) => v.size === 1)).toBe(true);
+    expect(new Set(Object.values(voices).map((v) => [...v][0])).size).toBe(Object.keys(CAST).length);
   });
   it('remembers which ones have played and ignores anything else in a save', () => {
     expect(validate({ version: 1, seen: ['open-1', 'nope', 7, 'before-2-3'] }).seen).toEqual(['open-1', 'before-2-3']);

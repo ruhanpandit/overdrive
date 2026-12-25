@@ -23,6 +23,8 @@ export interface GameApi {
   openEvent(e: StoryEvent): void;
   /** Plays an event's cutscenes again. */
   watchAgain(e: StoryEvent): void;
+  /** Clears stars, story cars and seen cutscenes. Best laps and settings stay. */
+  restartSeason(): void;
   /** From the results back to the season, by way of a closing scene if there is a new one. */
   leaveResults(): void;
   /** Leaves a race: back to the season from the story, otherwise to the menu. */

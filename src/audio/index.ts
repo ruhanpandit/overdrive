@@ -3,6 +3,7 @@ import type { Race } from '../sim/race';
 import { EngineVoice } from './engine';
 import { Mixer } from './mixer';
 import { renderSong } from './music';
+import { SceneSounds, type Heard } from './scene';
 import { blip, burst, NoiseLoop } from './sfx';
 
 interface RaceSounds { engine: EngineVoice; rival: EngineVoice | null; squeal: NoiseLoop; wind: NoiseLoop; scrape: NoiseLoop; boost: NoiseLoop; wasBoosting: boolean; scraping: number }
@@ -18,6 +19,11 @@ export class AudioSystem {
   private wanted: ThemeId | null = null;
   private volumes = { master: 0.8, music: 0.6, effects: 0.8 };
   private hidden = false;
+  private scene: SceneSounds | null = null;
+  private speaking = '';
+  private readonly voices = new Map<string, Promise<AudioBuffer | null>>();
+  /** Lines spoken so far, for tests. */
+  private spoken = 0;
 
   /** Call from a user gesture. Safe to call often. */
   unlock(): void {
@@ -49,7 +55,7 @@ export class AudioSystem {
     if (!this.mix) return;
     const t = this.mix.ctx.currentTime;
     this.mix.master.gain.setTargetAtTime(v.master ** 1.6, t, 0.02);
-    this.mix.music.gain.setTargetAtTime(v.music ** 1.6 * 0.55, t, 0.02);
+    this.mix.music.gain.setTargetAtTime(v.music ** 1.6 * (this.scene ? 0.22 : 0.55), t, 0.02);
     this.mix.effects.gain.setTargetAtTime(v.effects ** 1.6 * 0.9, t, 0.02);
   }
 
@@ -127,6 +133,49 @@ export class AudioSystem {
     }
   }
 
+  /** Starts the sound of a cutscene and fetches its voices. The music steps back until `endScene`. */
+  startScene(theme: ThemeId, clips: string[]): void {
+    this.endScene();
+    const m = this.mix;
+    if (!m) return;
+    this.scene = new SceneSounds(m, theme);
+    this.setVolumes(this.volumes);
+    this.voices.clear();
+    for (const id of clips) {
+      this.voices.set(id, fetch(`${import.meta.env.BASE_URL}assets/voice/${id}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(id)))).then((b) => m.ctx.decodeAudioData(b)).catch(() => null));
+    }
+  }
+
+  sceneShot(clip: string, electric: boolean[], opts: { title: boolean; plate: boolean; cheer: boolean }): void {
+    const s = this.scene;
+    if (!s) return;
+    s.quiet();
+    s.shot(electric, opts);
+    this.speaking = clip;
+    void this.voices.get(clip)?.then((buffer) => {
+      // The player may have moved on while it loaded.
+      if (this.scene !== s || this.speaking !== clip) return;
+      if (buffer) { s.say(buffer); this.spoken++; } else s.chirp();
+    });
+  }
+
+  updateScene(dt: number, heard: Heard[]): void {
+    this.scene?.update(dt, heard, 78);
+  }
+
+  hushScene(): void {
+    this.speaking = '';
+    this.scene?.hush();
+  }
+
+  endScene(): void {
+    if (!this.scene) return;
+    this.scene.stop();
+    this.scene = null;
+    this.speaking = '';
+    this.setVolumes(this.volumes);
+  }
+
   thud(strength: number): void {
     if (!this.mix) return;
     blip(this.mix, 120, 0.22, Math.min(0.8, 0.12 + strength * 0.05), 'sine', 40);
@@ -148,6 +197,6 @@ export class AudioSystem {
   }
 
   info() {
-    return { state: this.mix?.ctx.state ?? 'off', sources: this.mix?.sources ?? 0, song: this.playing?.theme ?? null };
+    return { state: this.mix?.ctx.state ?? 'off', sources: this.mix?.sources ?? 0, song: this.playing?.theme ?? null, scene: !!this.scene, spoken: this.spoken };
   }
 }

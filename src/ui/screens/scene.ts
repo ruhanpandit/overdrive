@@ -1,4 +1,4 @@
-import { CAST, shotSeconds, type Scene, type Shot } from '../../data/scenes';
+import { CAST, clipOf, shotSeconds, type Scene, type Shot } from '../../data/scenes';
 import { DRIVER_CARS } from '../../data/story';
 import { carById } from '../../data/cars';
 import { h, svg } from '../dom';
@@ -33,7 +33,7 @@ export class Cutscene {
     const shot = this.scene.shots[++this.index];
     if (!shot) return this.finish();
     const [who, text] = shot.line, star = shot.intro ? (shot.line[0] === 'Sable' ? 'Sable' : shot.cars[0]!) : null;
-    this.left = shotSeconds(shot);
+    this.left = shotSeconds(shot, clipOf(this.scene.id, this.index));
     this.shown = performance.now();
     this.screen.el.classList.toggle('titled', this.index === 0 && !!this.scene.title);
     this.bubble.replaceChildren(face(who), h('span', { 'aria-live': 'polite' }, h('b', {}, who), h('span', {}, text)));

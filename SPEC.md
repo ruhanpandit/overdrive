@@ -25,7 +25,7 @@ This follows the team's original UI map: Start Screen > Play > Track Selection >
 | Start | OVERDRIVE wordmark over a live 3D city scene with a slow camera. Play, Story, Time Trial, Settings. Small credit: "M.O.N.C.H. Studios" |
 | Track select | Nine tracks: name, length, map outline drawn from the spline, your best lap |
 | Season | Story only. Six episodes, their three events with stars, rival strength, damage and speed units |
-| Cutscene | Story only. Filmed live with the game's cars: an opening per episode, one before each event, one after each main event. Plays once; next, skip, and watch again from the briefing |
+| Cutscene | Story only. Filmed live with the game's cars: an opening per episode, one before each event, one after each main event. Plays once; next, skip, and watch again from the briefing. Every line is spoken and captioned, over engine, crowd and background sound |
 | Briefing | Story only. The event's track live behind the dialogue, the rules, and what each star takes |
 | Car select | Rotating 3D car on a reflective floor, four stat bars (speed, acceleration, grip, drift) |
 | Race | HUD as described below |
@@ -135,7 +135,7 @@ Judge the look against the team's own renders (see `ASSETS.md`), especially `PRO
 **Speed feel:** field of view 65 to 82 degrees with speed, camera pulls back slightly on boost, light streaks above 60 m/s, tyre smoke and skid marks when drifting, subtle shake. Respect `prefers-reduced-motion` by turning off shake and streaks.
 
 ## 8. Audio
-All synthesised with WebAudio, so there are no files to license.
+All synthesised with WebAudio, so there are no files to license. The one exception is the cutscene voices: recordings made ahead of time with `tools/voices.mjs` and shipped with the game (see `ASSETS.md`).
 - Engine: layered oscillators, pitch from speed with 6 simulated gears. Retura-E gets an electric whine instead
 - Tyre squeal from slip, wind from speed, boost whoosh, wall scrape, collision thud, countdown beeps, UI ticks
 - Music: a generated synthwave loop (bass arpeggio, pad, drums), one key and tempo per track, seamless

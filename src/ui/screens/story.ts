@@ -61,9 +61,20 @@ export function seasonScreen(g: GameApi, from: StoryEvent | null): Screen {
   const save = () => { g.store.save(); g.settingsChanged(); };
   return {
     name: 'season', hints: { move: 'Move', confirm: 'Select', back: 'Back' }, back: () => g.goStart(),
-    el: h('div', {}, h('header', {}, h('h1', {}, SHOW), h('p', { class: 'num' }, `${totalStars(p)} of ${MAX_STARS} stars${starsOf(p, EPISODES[EPISODES.length - 1]!.events[2].id) ? '. Season champion.' : ''}`)),
+    el: h('div', {}, (totalStars(p) > 0 || g.store.data.seen.length > 0) && button('restart-season', 'Restart season', () => g.router.show(restartScreen(g), false), { class: 'item restart' }), h('header', {}, h('h1', {}, SHOW), h('p', { class: 'num' }, `${totalStars(p)} of ${MAX_STARS} stars${starsOf(p, EPISODES[EPISODES.length - 1]!.events[2].id) ? '. Season champion.' : ''}`)),
       h('nav', { class: 'episodes', 'aria-label': 'Episodes' }, ...tabs), ...pages,
       h('div', { class: 'under' }, row(strengthRow(g), save), row(damageRow(g), save), row(unitsRow(g), save))),
+  };
+}
+
+function restartScreen(g: GameApi): Screen {
+  const p = g.store.data.story, keep = () => g.goStory();
+  return {
+    name: 'restart', hints: { move: 'Move', confirm: 'Select', back: 'Back' }, back: keep,
+    el: h('div', {}, h('div', { class: 'panel dialog' }, h('h1', {}, 'Restart the season?'),
+      h('p', {}, `This clears your ${totalStars(p)} stars, the cars you won in the story and the cutscenes you have seen. It cannot be undone.`),
+      h('p', {}, 'Best laps, ghosts and settings stay.'),
+      h('nav', { class: 'list' }, button('keep', 'Keep my progress', keep, { 'data-initial': true }), button('restart', 'Restart season', () => g.restartSeason())))),
   };
 }
 

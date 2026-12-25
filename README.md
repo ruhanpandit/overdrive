@@ -34,7 +34,7 @@ npm run preview
 | Reset to track | R | View | Create |
 | Pause | Esc | Menu | Options |
 
-**Story** is a TV season of six episodes with races, duels, hot laps and knockouts. Earn stars to open main events, and win those for new cars and the next episode. Your rival strength and damage settings apply there too. Cutscenes play once each: Enter for the next line, Esc to skip, and "Watch scene again" on the briefing.
+**Story** is a TV season of six episodes with races, duels, hot laps and knockouts. Earn stars to open main events, and win those for new cars and the next episode. Your rival strength and damage settings apply there too. Cutscenes play once each: Enter for the next line, Esc to skip, and "Watch scene again" on the briefing. Every line is spoken, with a voice per character (the Effects volume controls them). **Restart season** at the top right of the season screen clears stars, story cars and seen cutscenes, after asking; best laps and settings stay.
 
 **Rival strength** runs from 0 to 100 on the track screen. **Damage** is Off, Light or Realistic, for you and your rivals: hard hits dent the car and cost speed, acceleration and grip, and on Realistic a bent side pulls the steering. It can also be changed in Settings, even mid-race. **Speed units** (km/h or mph) are on the track screen, the season screen and in Settings. Time Trial has no damage.
 

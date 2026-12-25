@@ -108,3 +108,12 @@ Asked for by the player: "the ai difficulty is not hard enough", "allow a settin
 - **Cutscenes:** 30, all filmed live with the game's own cars and tracks (`src/data/scenes.ts`, `src/render/cinema.ts`): an opening per episode, one before each event and one after each main event. They play once, can be stepped or skipped, and can be watched again from the briefing. A new thread runs through them: why the player's seat was empty. No voices; captions only.
 - **Not verified:** whether 50 now feels right to a person, and whether the scenes are the right length.
 - Final run: 123 unit tests and 59 browser tests pass, build and lint clean.
+
+## Cutscene voices and sound, and restarting the season
+Asked for by the player: "can you add sounds to the cutscenes?", "say out the words in different voices", "reset my progress so i can redo season 1".
+- **Voices:** all 80 lines are spoken, one voice per character (7), rendered ahead of time by `tools/voices.mjs` and shipped as 2.2 MB of MP3. This replaces "captions only" above. A shot never ends before its line does. Lines cut off when the player skips.
+- **Other sound:** engines of the cars in shot, background air per track, a crowd after main events, and quieter music during scenes.
+- **Restart season:** the save lives in the player's browser, so it is a button on the season screen, with a confirmation. Clears stars, story cars and seen cutscenes only.
+- **Checked:** a speech recogniser transcribed all 80 clips: 28 differences in 1202 words, nearly all spelling (such as "11,000"). Clip loudness is within about 5 dB.
+- **Not verified:** nobody has listened to the acting, or to the balance of voices, engines and music.
+- Final run: 124 unit tests and 61 browser tests pass, build and lint clean.

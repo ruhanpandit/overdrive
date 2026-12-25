@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { EPISODES, STORY_EVENTS } from '../../src/data/story';
-import { advance, installPad, me, onScreen, open, press, shot, state, watch } from './helpers';
+import { advance, info, installPad, me, onScreen, open, press, shot, state, watch } from './helpers';
 
 /** Starts with every event before `id` won. */
 const upTo = (page: Page, id: string) => page.addInitScript((story) => {
@@ -265,4 +265,87 @@ test('cutscenes play once, run by themselves, can be stepped, skipped and watche
   await advance(page, 2);
   await shot(page, 'story-after-scene');
   expect(problems).toEqual([]);
+});
+
+/** Listens to what reaches the speakers. */
+const meter = (page: Page) => page.addInitScript(() => {
+  const connect = AudioNode.prototype.connect as (this: AudioNode, ...a: unknown[]) => AudioNode;
+  AudioNode.prototype.connect = function (this: AudioNode, ...a: unknown[]) {
+    if (a[0] instanceof AudioDestinationNode) {
+      const tap = new AnalyserNode(this.context, { fftSize: 2048 });
+      connect.call(this, tap);
+      (window as unknown as { __loud: () => number }).__loud = () => { const d = new Float32Array(2048); tap.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((s, v) => s + v * v, 0) / 2048); };
+    }
+    return connect.call(this, ...a);
+  } as typeof AudioNode.prototype.connect;
+});
+const loudest = (page: Page, ms: number) => page.evaluate(async (t) => { let m = 0; for (const end = performance.now() + t; performance.now() < end;) { m = Math.max(m, (window as unknown as { __loud: () => number }).__loud()); await new Promise((r) => setTimeout(r, 30)); } return m; }, ms);
+
+test('cutscenes are spoken over engine sound, stop cleanly, and only click when a recording is missing', async ({ page }) => {
+  const problems = watch(page, [/Failed to load resource.*404/]);
+  await meter(page);
+  // Music off, so whatever is heard belongs to the scene.
+  await page.addInitScript(() => { if (!localStorage.getItem('overdrive.v1')) localStorage.setItem('overdrive.v1', JSON.stringify({ version: 1, settings: { music: 0 } })); });
+  await open(page);
+  await page.locator('[data-nav=story]').click();
+  await page.waitForTimeout(500);
+  expect(await loudest(page, 300)).toBeLessThan(0.002);
+  await page.locator('[data-nav="1-1"]').click();
+  await onScreen(page, 'scene');
+  await expect.poll(async () => (await info(page)).audio.spoken).toBe(1);
+  expect(await loudest(page, 1200)).toBeGreaterThan(0.03);
+  await page.keyboard.press('Enter');
+  await expect.poll(async () => (await info(page)).audio.spoken).toBe(2);
+  await page.waitForTimeout(300);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  await page.keyboard.press('Escape');
+  await onScreen(page, 'briefing');
+  expect((await info(page)).audio.scene).toBe(false);
+  // Only the (silent) music is still running.
+  await expect.poll(async () => (await info(page)).audio.sources).toBe(1);
+  await page.waitForTimeout(300);
+  expect(await loudest(page, 300)).toBeLessThan(0.002);
+
+  const before = (await info(page)).audio.spoken;
+  await page.route('**/assets/voice/**', (r) => r.fulfill({ status: 404, body: '' }));
+  await page.locator('[data-nav=watch]').click();
+  await onScreen(page, 'scene');
+  const line = await page.locator('.caption').innerText();
+  await advance(page, 12);
+  expect(await page.locator('.caption').innerText()).not.toBe(line);
+  expect((await info(page)).audio.spoken).toBe(before);
+  expect(problems).toEqual([]);
+});
+
+test('the season can be restarted, after asking, and nothing else is lost', async ({ page }) => {
+  await page.addInitScript((story) => {
+    if (!localStorage.getItem('overdrive.v1')) localStorage.setItem('overdrive.v1', JSON.stringify({ version: 1, story, seen: ['open-1', 'before-1-1'], settings: { units: 'mph' }, records: { 'neon-city': { lap: 45, car: 'retura', ghost: null } }, last: { track: 'neon-city', car: 'goliath', difficulty: 70 } }));
+  }, Object.fromEntries(STORY_EVENTS.slice(0, 7).map((e) => [e.id, 3])));
+  const save = () => page.evaluate(() => JSON.parse(localStorage.getItem('overdrive.v1')!));
+  await open(page);
+  await page.locator('[data-nav=story]').click();
+  await focus(page, '3-2');
+  await shot(page, 'story-restart-button');
+  await page.locator('[data-nav=restart-season]').click();
+  await onScreen(page, 'restart');
+  await shot(page, 'story-restart');
+  // The safe answer is the default, and Back is safe too.
+  await focus(page, 'keep');
+  await page.keyboard.press('Enter');
+  await onScreen(page, 'season');
+  expect(Object.keys((await save()).story)).toHaveLength(7);
+  await page.locator('[data-nav=restart-season]').click();
+  await page.keyboard.press('Escape');
+  await onScreen(page, 'season');
+  await page.locator('[data-nav=restart-season]').click();
+  await page.locator('[data-nav=restart]').click();
+  await onScreen(page, 'season');
+  await focus(page, '1-1');
+  await expect(page.locator('header p')).toHaveText('0 of 54 stars');
+  await expect(page.locator('[data-nav=restart-season]')).toHaveCount(0);
+  const s = await save();
+  expect([s.story, s.seen, s.settings.units, s.records['neon-city'].lap, s.last.difficulty]).toEqual([{}, [], 'mph', 45, 70]);
+  await page.keyboard.press('Enter');
+  await onScreen(page, 'scene');
 });

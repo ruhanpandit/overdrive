@@ -1,4 +1,5 @@
 import { Color, DirectionalLight, HemisphereLight, InstancedMesh, Mesh, Scene, type Material, type Object3D, type Texture } from 'three';
+import type { Heard } from '../audio/scene';
 import type { CarId } from '../data/cars';
 import { sceneCar, type Shot } from '../data/scenes';
 import type { TrackDef } from '../data/tracks';
@@ -260,12 +261,13 @@ export class World {
     this.cinema.begin(shot.cam, cast, take);
   }
 
-  film(dt: number, still: boolean): void {
+  film(dt: number, still: boolean): Heard[] {
     this.time += dt;
     this.cinema.update(dt, still);
     this.streaks.update(this.camera.camera, 0, false, false, dt);
     const f = this.cinema.focus;
     this.finishFrame(f.x, f.y, f.z, dt);
+    return this.cinema.hear(dt);
   }
 
   /** Slow flight along the track for the menus. */

@@ -1,4 +1,5 @@
 import { Vector3, type PerspectiveCamera } from 'three';
+import type { Heard } from '../audio/scene';
 import type { CarId } from '../data/cars';
 import type { Cam } from '../data/scenes';
 import { emptySample, sampleAt, type Track } from '../sim/track';
@@ -23,6 +24,9 @@ export class Cinema {
   private start = 0;
   private readonly s = emptySample();
   private readonly look = new Vector3();
+  private readonly heard: (Heard & { last: number })[] = [];
+  private readonly rel = new Vector3();
+  private readonly right = new Vector3();
   /** Where the star is, for shadows. */
   readonly focus = new Vector3();
 
@@ -33,6 +37,7 @@ export class Cinema {
     this.cam = cam;
     this.cast = cast;
     this.t = 0;
+    this.heard.length = 0;
     // Line-ups happen on the grid. Everything else looks for a straight piece of road.
     this.start = cam === 'grid' ? this.track.n - 8 : this.straight(((take * 0.31 + 0.12) % 1) * this.track.n);
   }
@@ -53,6 +58,21 @@ export class Cinema {
     sampleAt(this.track, this.start + along / this.track.ds, this.s);
     const room = this.s.w / 2 - 1.3, d = Math.max(-room, Math.min(room, side));
     return out.set(this.s.x - this.s.tz * d, this.s.y + up, this.s.z + this.s.tx * d);
+  }
+
+  /** The first two cars as heard from the camera. */
+  hear(dt: number): Heard[] {
+    this.right.setFromMatrixColumn(this.camera.matrixWorld, 0);
+    const parked = PARKED.includes(this.cam);
+    this.cast.slice(0, 2).forEach(({ view }, k) => {
+      const distance = this.rel.copy(view.root.position).sub(this.camera.position).length(), h = (this.heard[k] ??= { speed: 0, distance, closing: 0, pan: 0, boost: false, last: distance });
+      h.speed = parked ? 0 : this.cam === 'pass' ? 60 : 48;
+      h.closing = dt > 0 ? (h.last - distance) / dt * (this.cam === 'pass' ? 1.8 : 0) : 0;
+      h.last = h.distance = distance;
+      h.pan = distance > 0.1 ? this.rel.dot(this.right) / distance : 0;
+      h.boost = k === 0 && this.cam === 'pass' && this.t > 2.1;
+    });
+    return this.heard;
   }
 
   /** `still` holds the camera steady for players who asked for less motion. */
