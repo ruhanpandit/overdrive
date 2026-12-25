@@ -133,7 +133,7 @@ Asked for by the player: the fifth-place car always cuts in at the start ("only 
 ## Full screen, key bindings, dimmer centre line and a GT3 speedometer
 Asked for by the player: dim the middle lines, "add a full screen mode", "add a keybinds page to customize buttons", and show speeds like a high-end GT3 car without changing the real speed. Drifting is good as it is, so it was left alone.
 - **Centre line:** glows at about 28% of what it did, on every track. Edge strips unchanged.
-- **Full screen:** main menu, Settings and F. Browsers refuse it from a controller, and the game then says which key to press. If the browser leaves full screen on Esc, the race pauses.
+- **Full screen:** main menu, Settings and F. The main menu button reads "Enter full screen" or "Exit full screen", whichever it will do. Browsers refuse it from a controller, and the game then says which key to press. If the browser leaves full screen on Esc, the race pauses.
 - **Controls page:** two keys and one controller button per action. A key or button already in use swaps. Esc and menu keys are fixed so nobody can lock themselves out. The step-by-step controller setup is still there.
 - **Speedometer:** top speed already matched a GT3 car (174 mph) but corners read 105 mph and up, and 60 came up in 1.7 s. It now reads through a curve: tight corners about 45 to 80, 60 mph in 2.6 s, 165 to 184 flat out, under 200 on boost. The simulation is untouched.
 - Final run: 143 unit tests and 66 browser tests pass, build and lint clean. Settings was then tightened to fit without scrolling at 720p, and the menu and controls tests rerun.
