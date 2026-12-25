@@ -1,7 +1,7 @@
 import { Group, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3, Euler } from 'three';
 import { PALETTE } from '../palette';
 import { at, Builder, type Finish } from '../surface';
-import { cornerProps } from './instances';
+import { byCell, cornerProps } from './instances';
 import type { SceneryContext } from './index';
 
 export function buildDesert(ctx: SceneryContext): Group {
@@ -32,10 +32,13 @@ export function buildDesert(ctx: SceneryContext): Group {
     p.setXYZ(i, p.getX(i) * (1 + h), p.getY(i) * (1 + h), p.getZ(i) * (1 + h));
   }
   geo.computeVertexNormals();
-  const mesh = new InstancedMesh(geo, new MeshStandardMaterial({ color: 0x6d3a3c, roughness: 0.95, flatShading: true }), rocks.length);
-  rocks.forEach((m, i) => mesh.setMatrixAt(i, m));
-  mesh.computeBoundingSphere();
-  group.add(mesh);
+  const stone = new MeshStandardMaterial({ color: 0x6d3a3c, roughness: 0.95, flatShading: true }), where = new Vector3();
+  for (const cell of byCell(rocks, (m) => where.setFromMatrixPosition(m))) {
+    const mesh = new InstancedMesh(geo, stone, cell.length);
+    cell.forEach((m, i) => mesh.setMatrixAt(i, m));
+    mesh.computeBoundingSphere();
+    group.add(mesh);
+  }
 
   // Marker pylons every 30 m, tall signs on the straights, and saguaro cacti.
   const b = new Builder();

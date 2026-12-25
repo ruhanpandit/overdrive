@@ -1,0 +1,71 @@
+# Overdrive
+
+A neon arcade racer for the browser: three tracks, four low-poly supercars, keyboard and controller. It revives an unfinished 2021-22 Unity game by M.O.N.C.H. Studios, using the team's original Blender models. Static site, no backend, nothing loaded from other domains.
+
+## Run it
+
+Needs Node 20.19 or newer. `npm install` also downloads the Chromium build used by the browser tests.
+
+```
+npm install
+npm run dev
+```
+
+Open the address it prints. For the production version:
+
+```
+npm run build
+npm run preview
+```
+
+`dist/` can go on any static host. `netlify.toml` is included. It must be served over HTTP; opening `index.html` from disk will not work.
+
+## Controls
+
+| Action | Keyboard | Xbox | PlayStation |
+|---|---|---|---|
+| Accelerate | W or Up | RT | R2 |
+| Brake, reverse | S or Down | LT | L2 |
+| Steer | A D or Left Right | Left stick or D-pad | Left stick or D-pad |
+| Drift | Space | A or RB | Cross or R1 |
+| Boost | Shift | X | Square |
+| Look back | C | B | Circle |
+| Change camera | V | Y | Triangle |
+| Reset to track | R | View | Create |
+| Pause | Esc | Menu | Options |
+
+Drifting through a corner fills the boost bar. Browsers hide a controller until you press a button on it. If yours is not recognised, the game offers to remap it, and Settings > Controls can do it at any time.
+
+## Tests
+
+| Command | What it does |
+|---|---|
+| `npm test` | Headless simulation, music and allocation tests |
+| `npm run e2e` | Real-browser flows, every track and car, screenshots in `test-results/shots/`. Needs a build first |
+| `npm run check` | Lint, unit tests, build, then e2e |
+| `node tools/perf.mjs [width height]` | Frame cost on High for each track, from the production build |
+
+## Converting the models
+
+The converted files in `public/assets/` are committed, so you only need this after changing a source model.
+
+1. Put the original files in `assets-raw/` (see `ASSETS.md`).
+2. Install Blender 5. Set `BLENDER` to its path if it is not in a standard place.
+3. Run `npm run assets`.
+
+`tools/convert_assets.py` cleans and exports each model in Blender with script auto-run turned off. `tools/optimize.mjs` compresses them and writes `public/assets/manifest.json`. A model that is missing or broken is replaced by a procedural one when the game loads.
+
+## Where things are
+
+- `src/sim/`: car physics, tracks, AI and race rules. Deterministic, no browser code
+- `src/render/`: three.js scenes, scenery, effects and quality levels
+- `src/input/`, `src/audio/`, `src/save/`, `src/ui/`: one job each
+- `src/data/`: every tuning number, car and track
+
+## Known issues
+
+- Controllers are tested with a simulated gamepad only, not real Xbox or PlayStation hardware. Vibration works only where the browser supports it (mainly Chrome and Edge).
+- The team's original city circuit is too tight for these cars' speeds, so the tracks use new layouts.
+- Goliath's source model had no wheels, lights or glass. Those parts are new.
+- Quality starts on Auto and steps down if frames are slow. On a laptop running on battery, expect it to pick Medium.
+- Tested in Chromium. Firefox and Safari should work but have not been checked.

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { advance, driveLaps, giveTrack, info, me, onScreen, open, shot, state, watch } from './helpers';
+import { advance, driveLaps, giveTrack, info, onScreen, open, shot, state, watch } from './helpers';
 import { CARS } from '../../src/data/cars';
 import { TRACKS } from '../../src/data/tracks';
 
