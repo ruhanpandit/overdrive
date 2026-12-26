@@ -1,8 +1,5 @@
 import { Color, DirectionalLight, HemisphereLight, InstancedMesh, Mesh, Scene, type Material, type Object3D, type Texture } from 'three';
-import type { Heard } from '../audio/scene';
 import type { CarId } from '../data/cars';
-import { sceneCar } from '../data/scenes';
-import type { Stage } from '../data/film/lang';
 import type { TrackDef } from '../data/tracks';
 import { RIVAL_NAMES, type Race, type RaceCar } from '../sim/race';
 import { createRng } from '../sim/rng';
@@ -17,9 +14,6 @@ import { PALETTE, THEMES, type Theme } from './palette';
 import type { QualityPreset, Renderer } from './renderer';
 import { buildScenery } from './scenery';
 import { Placer } from './scenery/place';
-import { Clockwork } from './stage/hours';
-import { Director, type Ears, type Look } from './stage/director';
-import { Lights } from './stage/lights';
 import { addSky, makeEnvironment } from './sky';
 import { surfaceMaterial } from './surface';
 import { Ground, groundMaterial } from './terrain';
@@ -59,25 +53,16 @@ export class World {
   private readonly s = emptySample();
   private shown: Shown[] = [];
   private ghost: GhostView | null = null;
-  private director: Director | null = null;
-  private lights: Lights | null = null;
-  private readonly actors = new Map<string, CarView>();
-  /** The track and everything along it, hidden while we are indoors. */
-  private readonly outside: Object3D[];
-  private readonly hemi: HemisphereLight;
-  private readonly near = this.camera.camera.near;
   private time = 0;
-  private readonly hours: Clockwork;
 
   constructor(readonly def: TrackDef, private readonly models: Models, renderer: Renderer, emblem: Texture | null) {
     const t = (this.theme = THEMES[def.theme]), q = renderer.preset;
     this.track = buildTrack(def.points);
-    this.hours = new Clockwork(this.scene, addSky(this.scene, t), t, this.surface);
+    addSky(this.scene, t);
     this.env = makeEnvironment(renderer.gl, t, t.panels);
     this.scene.environment = this.env.texture;
     this.scene.environmentIntensity = t.env;
-    this.hemi = new HemisphereLight(t.hemi.sky, t.hemi.ground, t.hemi.intensity);
-    this.scene.add(this.hemi);
+    this.scene.add(new HemisphereLight(t.hemi.sky, t.hemi.ground, t.hemi.intensity));
     this.sun = new DirectionalLight(t.sun.color, t.sun.intensity);
     const cam = this.sun.shadow.camera;
     cam.left = cam.bottom = -42;
@@ -99,7 +84,6 @@ export class World {
     const placer = new Placer(this.track, ground, createRng(def.id.length * 977 + 5));
     this.scene.add(buildScenery(def.theme, { placer, colors: t, surface: this.surface, density: q.density, models, emblem, onFrame: (f) => this.frame.push(f) }));
     this.scene.add(this.skid.mesh, this.smoke.points, this.sparks.points, this.streaks.lines);
-    this.outside = this.scene.children.filter((o) => ![this.hemi, this.sun, this.sun.target, this.smoke.points, this.sparks.points].includes(o as never));
     this.applyQuality(q);
   }
 
@@ -140,7 +124,6 @@ export class World {
   clearCars(): void {
     this.shown.forEach((s) => s.view.dispose());
     this.shown = [];
-    this.wrap();
     this.ghost?.dispose();
     this.ghost = null;
   }
@@ -151,16 +134,6 @@ export class World {
     const n = this.track.n;
     for (let i = 0; i < race.cars.length; i++) {
       const r = race.cars[i]!, v = this.shown[i]!, c = r.car;
-      if (r.gone) {
-        if (v.view.root.visible) {
-          v.view.root.visible = false;
-          for (let k = 0; k < 26; k++) {
-            this.sparks.emit(v.x, v.y + 0.7, v.z, (Math.random() - 0.5) * 16, 2 + Math.random() * 8, (Math.random() - 0.5) * 16, 0.12 + Math.random() * 0.14, 0.4 + Math.random() * 0.5, 1, SPARK);
-            this.smoke.emit(v.x + Math.random() * 2 - 1, v.y + 0.6, v.z + Math.random() * 3 - 1.5, (Math.random() - 0.5) * 3, 0.8 + Math.random() * 1.6, (Math.random() - 0.5) * 3, 0.9 + Math.random() * 0.6, 0.8 + Math.random() * 0.7, 0.35, SMOKE);
-          }
-        }
-        continue;
-      }
       v.x = r.px + (c.x - r.px) * alpha;
       v.z = r.pz + (c.z - r.pz) * alpha;
       const dy = Math.atan2(Math.sin(c.yaw - r.pyaw), Math.cos(c.yaw - r.pyaw));
@@ -242,74 +215,14 @@ export class World {
     this.sparks.update(dt, this.viewport);
     this.frame.forEach((f) => f(this.time));
     // Snap the shadow camera to whole metres so its edges do not crawl.
-    const [dx, dy, dz] = this.lamp ?? this.theme.sun.dir, l = 120 / Math.hypot(dx, dy, dz), sx = Math.round(x), sz = Math.round(z);
+    const [dx, dy, dz] = this.theme.sun.dir, l = 120 / Math.hypot(dx, dy, dz), sx = Math.round(x), sz = Math.round(z);
     this.sun.position.set(sx + dx * l, y + dy * l, sz + dz * l);
     this.sun.target.position.set(sx, y, sz);
   }
 
   viewport = 720;
   /** How bright this track is drawn, against 1 for Neon City. */
-  get exposure(): number { return this.director?.indoors ? 1 : this.theme.exposure ?? 1; }
-  private lamp: [number, number, number] | null = null;
-  /** The finish of the picture, while a cutscene plays. */
-  get look(): Look | null { return this.director?.look ?? null; }
-
-  /** Gets ready to film a cutscene. Everything it builds is kept until `wrap`. */
-  rehearse(player: CarId, episode: number, ears: Ears): void {
-    this.clearCars();
-    this.skid.clear();
-    this.lights = new Lights(this.scene, this.hemi, this.sun);
-    this.director = new Director({
-      scene: this.scene, camera: this.camera.camera, track: this.track, themeId: this.def.theme, theme: this.theme, surface: this.surface, lights: this.lights, smoke: this.smoke, sparks: this.sparks,
-      car: (name) => {
-        let c = this.actors.get(name);
-        if (!c) this.actors.set(name, (c = new CarView(this.models, sceneCar(name, player), RIVAL_LIVERIES[RIVAL_NAMES.indexOf(name)]).addTo(this.scene)));
-        return c;
-      },
-    }, ears);
-    this.director.episode = episode;
-  }
-
-  /** Starts a take, `t` seconds into its shot. */
-  shoot(stage: Stage, t: number): void {
-    const d = this.director!;
-    d.begin(stage, t);
-    this.hours.set(d.indoors ? undefined : stage.take.light);
-    for (const o of this.outside) o.visible = !d.indoors;
-    const cam = this.sun.shadow.camera, r = d.indoors ? (d.place === 'stage' ? 9 : 6.5) : 14;
-    if (cam.right !== r) { cam.left = cam.bottom = -r; cam.right = cam.top = r; cam.updateProjectionMatrix(); }
-    this.sun.shadow.intensity = this.lights!.shadows ? 1 : 0;
-  }
-
-  film(t: number, dt: number, still: boolean, voice: { who: string; loud: number }, clock: number | null): Heard[] {
-    this.time += dt;
-    const d = this.director!, { x, y, z } = this.lights!.from;
-    d.count(clock);
-    d.update(t, dt, still, voice);
-    this.streaks.update(this.camera.camera, 0, false, false, dt);
-    this.lamp = [x, y, z];
-    this.finishFrame(d.focus.x, d.focus.y, d.focus.z, dt);
-    return d.hear(dt);
-  }
-
-  /** Puts everything away and gives the track its own light back. */
-  private wrap(): void {
-    this.actors.forEach((c) => c.dispose());
-    this.actors.clear();
-    if (!this.director) return;
-    this.director.dispose();
-    this.lights!.dispose();
-    this.director = this.lights = this.lamp = null;
-    this.hours.set();
-    const t = this.theme, cam = this.sun.shadow.camera, eye = this.camera.camera;
-    this.hemi.color.set(t.hemi.sky); this.hemi.groundColor.set(t.hemi.ground); this.hemi.intensity = t.hemi.intensity;
-    this.sun.color.set(t.sun.color); this.sun.intensity = t.sun.intensity;
-    this.sun.shadow.intensity = 1;
-    this.scene.environmentIntensity = t.env;
-    cam.left = cam.bottom = -42; cam.right = cam.top = 42; cam.updateProjectionMatrix();
-    for (const o of this.outside) o.visible = true;
-    eye.clearViewOffset(); eye.near = this.near; eye.updateProjectionMatrix();
-  }
+  get exposure(): number { return this.theme.exposure ?? 1; }
 
   /** Slow flight along the track for the menus. */
   cruise(dt: number): void {

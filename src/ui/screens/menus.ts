@@ -1,5 +1,4 @@
 import { CARS } from '../../data/cars';
-import { storyCars } from '../../data/story';
 import { TRACKS, trackById } from '../../data/tracks';
 import { keyName } from '../../input/keys';
 import { formatTime, h, ordinal, svg } from '../dom';
@@ -44,7 +43,6 @@ export function startScreen(g: GameApi): Screen {
       h('h1', { class: 'wordmark' }, h('img', { src: img('wordmark.webp'), alt: 'Overdrive', width: 1400, height: 224 })),
       h('nav', { class: 'list big', 'aria-label': 'Main menu' },
         button('play', 'Play', () => g.goTracks('race')),
-        button('story', 'Story', () => g.goStory()),
         button('trial', 'Time Trial', () => g.goTracks('trial')),
         button('settings', 'Settings', () => g.router.show(settingsScreen(g, () => g.goStart())))),
       canFullscreen() ? button('fullscreen', 'Full screen', full, { class: 'item corner' }) : null,
@@ -77,8 +75,7 @@ export function trackScreen(g: GameApi): Screen {
 }
 
 export function carScreen(g: GameApi): Screen {
-  const e = g.event, cars = e ? CARS.filter((c) => storyCars(g.store.data.story).includes(c.id)) : CARS;
-  const initial = cars.find((c) => c.id === g.store.data.last.car) ?? cars[0]!;
+  const initial = CARS.find((c) => c.id === g.store.data.last.car) ?? CARS[0]!;
   const stats = h('div', { class: 'stats' }), name = h('h2'), blurb = h('p');
   const show = (id: string) => {
     const c = CARS.find((x) => x.id === id)!;
@@ -91,15 +88,15 @@ export function carScreen(g: GameApi): Screen {
     }));
     g.previewCar(c.id);
   };
-  const tabs = cars.map((c) => {
+  const tabs = CARS.map((c) => {
     const b = button(c.id, c.name, () => { g.store.data.last.car = c.id; g.store.save(); g.startRace(); }, { 'data-initial': c === initial });
     b.addEventListener('focused', () => show(c.id));
     return b;
   });
   show(initial.id);
   return {
-    name: 'cars', hints: { move: 'Move', confirm: 'Race', back: 'Back' }, back: () => (e ? g.openEvent(e) : g.goTracks()),
-    el: h('div', {}, h('header', {}, h('h1', {}, 'Select car'), h('p', {}, e ? `${e.name}, ${trackById(e.track).name}${cars.length < CARS.length ? '. Win main events for more cars.' : ''}` : trackById(g.store.data.last.track).name)),
+    name: 'cars', hints: { move: 'Move', confirm: 'Race', back: 'Back' }, back: () => g.goTracks(),
+    el: h('div', {}, h('header', {}, h('h1', {}, 'Select car'), h('p', {}, trackById(g.store.data.last.track).name)),
       h('section', { class: 'panel info' }, name, blurb, stats), h('nav', { class: 'tabs', 'aria-label': 'Cars' }, ...tabs)),
   };
 }
@@ -114,7 +111,7 @@ export function pauseScreen(g: GameApi, notice: string | null): Screen {
         button('resume', 'Resume', resume, { 'data-initial': true }),
         button('restart', 'Restart', () => g.startRace()),
         button('settings', 'Settings', () => g.router.show(settingsScreen(g, () => g.router.show(pauseScreen(g, null))))),
-        button('quit', g.event ? 'Back to season' : 'Quit', () => g.quit())))),
+        button('quit', 'Quit', () => g.goStart())))),
   };
 }
 

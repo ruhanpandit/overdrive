@@ -85,8 +85,3 @@ Build these first, so the game is playable before any conversion:
 
 ## Prototype build (optional, 20 minutes maximum)
 `Overdrive/Prototype 1/` holds a compiled Unity build. If the .NET SDK is present, decompile `Assembly-CSharp.dll` with `ilspycmd` to read the team's own scripts for lap rules, car stats or menu text. Reading only. Never run the build, and do not port its physics. Skip this if the file was not downloaded.
-
-## Cutscene voices
-`public/assets/voice/<scene>-<shot>-<line>.mp3` for cutscenes and `radio-<event>-<call>.mp3` for race radio, one per line in `transcript.txt` (331 clips, 7 MB). Computer-generated on this machine with Kokoro 82M (model and `kokoro-js` are both Apache-2.0), using its stock voices rather than a recording or copy of any particular person. Neither the model nor the library ships with the game or is in `package.json`.
-
-After changing a line, run `npm run script`, then `node tools/voices.mjs <folder with kokoro-js>` (setup is at the top of the file). It makes only the changed clips and updates `src/data/voiceLines.json`; a unit test fails if a clip is missing or out of date. Fallback: with a missing clip the caption still shows, with a short radio click.

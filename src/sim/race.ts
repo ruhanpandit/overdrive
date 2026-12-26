@@ -29,10 +29,6 @@ export interface RaceCar {
   bestLap: number;
   finishTime: number;
   estimated: boolean;
-  /** When a knockout cut this car, or 0. */
-  outAt: number;
-  /** A rival that was cut. It is off the track and nothing touches it. */
-  gone: boolean;
   position: number;
   wrongWay: number;
   stuck: number;
@@ -56,10 +52,6 @@ export interface RaceOptions {
   laps?: number;
   /** How much crashes hurt, for every car. Off if left out. */
   damage?: DamageLevel;
-  /** Named rivals and their cars, front of the grid first. Five defaults if left out. */
-  field?: { name: string; car: string }[];
-  /** Cuts whoever is last at `first` seconds and then `every` seconds. The last car running wins. */
-  knockout?: { first: number; every: number };
   /** Let the AI drive the player's car. */
   bot?: boolean;
 }
@@ -80,33 +72,22 @@ export class Race {
   /** Seconds since GO. */
   time = 0;
   bot: boolean;
-  /** Race time of the next cut. Infinity outside knockouts. */
-  nextCut: number;
-  private readonly cutEvery: number;
-  /** Cars still in it. */
-  running: number;
-  /** The latest car cut. */
-  lastOut: RaceCar | null = null;
   private damageLevel: DamageLevel;
 
   constructor(opts: RaceOptions, track = buildTrack(opts.track.points)) {
     this.def = opts.track;
     this.track = track;
     this.mode = opts.mode;
-    this.laps = opts.knockout ? Infinity : (opts.laps ?? (opts.mode === 'trial' ? Infinity : opts.track.laps));
-    this.nextCut = opts.knockout?.first ?? Infinity;
-    this.cutEvery = opts.knockout?.every ?? Infinity;
+    this.laps = opts.laps ?? (opts.mode === 'trial' ? Infinity : opts.track.laps);
     this.bot = opts.bot ?? false;
     this.damageLevel = opts.damage ?? 'off';
     const rng = createRng(opts.seed);
-    const count = opts.mode === 'trial' ? 1 : opts.field ? opts.field.length + 1 : RACE.cars;
-    this.running = count;
+    const count = opts.mode === 'trial' ? 1 : RACE.cars;
     const player = carById(opts.playerCar);
     const pool = [...CARS.filter((c) => c !== player), ...CARS];
     for (let i = 0; i < count; i++) {
       const isPlayer = i === 0;
-      const entry = isPlayer ? undefined : opts.field?.[i - 1];
-      const def = isPlayer ? player : entry ? carById(entry.car) : pool[i - 1]!;
+      const def = isPlayer ? player : pool[i - 1]!;
       // The player starts last. Rivals fill the slots in front.
       const slot = isPlayer ? count - 1 : i - 1;
       const back = RACE.gridFirstRow + Math.floor(slot / 2) * RACE.gridRowGap + (slot % 2) * (RACE.gridRowGap / 2);
@@ -119,9 +100,9 @@ export class Race {
       // Pull away straight ahead: everyone's own lane is on the side of the road they start from.
       driver.offset = lane - driver.path[car.i]!;
       this.cars.push({
-        index: i, name: isPlayer ? 'You' : (entry?.name ?? RIVAL_NAMES[i - 1]!), def, isPlayer, params, car, input: idleInput(), driver,
+        index: i, name: isPlayer ? 'You' : RIVAL_NAMES[i - 1]!, def, isPlayer, params, car, input: idleInput(), driver,
         progress: -samplesBack, nextCheckpoint: 0, lapsDone: 0, lapStart: 0, lastLap: 0, bestLap: 0,
-        finishTime: 0, estimated: false, outAt: 0, gone: false, position: slot + 1, wrongWay: 0, stuck: 0, resets: 0, bump: 0, damage: noDamage(), wear: noWear(), shock: 0,
+        finishTime: 0, estimated: false, position: slot + 1, wrongWay: 0, stuck: 0, resets: 0, bump: 0, damage: noDamage(), wear: noWear(), shock: 0,
         px: car.x, pz: car.z, pyaw: car.yaw, pu: car.u,
       });
     }
@@ -158,7 +139,6 @@ export class Race {
 
     for (let q = 0; q < this.cars.length; q++) {
       const r = this.cars[q]!;
-      if (r.gone) continue;
       if (r.isPlayer && !this.bot && this.phase === 'racing') {
         r.input.throttle = input.throttle;
         r.input.brake = input.brake;
@@ -174,10 +154,9 @@ export class Race {
       collideWalls(r.car, this.track, r.def.size);
     }
     this.collideCars();
-    if (this.damageLevel !== 'off') for (let q = 0; q < this.cars.length; q++) if (!this.cars[q]!.gone) this.wallDamage(this.cars[q]!, dt);
-    for (let q = 0; q < this.cars.length; q++) if (!this.cars[q]!.gone) this.updateProgress(this.cars[q]!, dt);
+    if (this.damageLevel !== 'off') for (let q = 0; q < this.cars.length; q++) this.wallDamage(this.cars[q]!, dt);
+    for (let q = 0; q < this.cars.length; q++) this.updateProgress(this.cars[q]!, dt);
     this.rank();
-    if (this.phase === 'racing' && this.time >= this.nextCut) this.cut();
   }
 
   /** Puts a car back on the centreline facing forward. Progress is kept. */
@@ -286,20 +265,6 @@ export class Race {
     r.nextCheckpoint++;
   }
 
-  /** Takes out the last car still running. */
-  private cut(): void {
-    this.nextCut += this.cutEvery;
-    const r = this.order[this.running - 1]!;
-    r.outAt = this.time;
-    this.lastOut = r;
-    this.running--;
-    if (r.isPlayer || this.running === 1) this.phase = 'finished';
-    if (r.isPlayer) return;
-    r.gone = true;
-    // Far behind everyone, so the drivers still running ignore it.
-    r.progress = -1e9;
-  }
-
   /** Ends the race and estimates times for anyone still running. */
   private finish(): void {
     this.phase = 'finished';
@@ -329,7 +294,7 @@ export class Race {
     for (let pass = 0; pass < CONTACT.passes; pass++) {
       let touched = false;
       for (let a = 0; a < cars.length; a++) {
-        for (let b = a + 1; b < cars.length; b++) if (!cars[a]!.gone && !cars[b]!.gone && this.touch(cars[a]!, cars[b]!, pass === 0)) touched = true;
+        for (let b = a + 1; b < cars.length; b++) if (this.touch(cars[a]!, cars[b]!, pass === 0)) touched = true;
       }
       if (!touched) return;
     }
@@ -337,7 +302,6 @@ export class Race {
 }
 
 function ahead(a: RaceCar, b: RaceCar): boolean {
-  if (a.outAt || b.outAt) return !a.outAt || (b.outAt > 0 && a.outAt > b.outAt);
   if (a.finishTime && b.finishTime) return a.finishTime < b.finishTime;
   if (a.finishTime || b.finishTime) return !!a.finishTime;
   return a.progress > b.progress;

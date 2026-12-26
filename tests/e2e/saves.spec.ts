@@ -15,7 +15,6 @@ test('best laps, ghosts and settings survive a reload', async ({ page }) => {
 
   await open(page);
   await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await onScreen(page, 'tracks');
   const shown = await page.locator('[data-nav=overdrive-oval] dd').nth(1).textContent();
@@ -37,6 +36,16 @@ for (const [name, value] of [['corrupt', '{"version":1,"records":{"neon-city":{"
     expect(problems).toEqual([]);
   });
 }
+
+test('saving keeps what another version of the game stored', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => localStorage.setItem('overdrive.v1', '{"version":1,"story":{"1-1":3},"seen":["ep1-open"]}'));
+  await open(page);
+  await page.locator('[data-nav=settings]').click();
+  await page.locator('[data-nav=units]').click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('overdrive.v1')!) as { story: object; seen: string[]; settings: { units: string } });
+  expect(saved).toMatchObject({ story: { '1-1': 3 }, seen: ['ep1-open'], settings: { units: 'mph' } });
+});
 
 test('blocked storage does not crash the game', async ({ page }) => {
   const problems = watch(page);

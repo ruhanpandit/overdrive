@@ -63,12 +63,9 @@ test('controller only: the same flow, plus pause, settings and quit', async ({ p
   await giveTrack(page, 'overdrive-oval');
   await onScreen(page, 'start');
   await press(page, 13);
-  await expect.poll(async () => (await state(page)).focus).toBe('story');
-  await press(page, 13);
   await expect.poll(async () => (await state(page)).focus).toBe('trial');
   await expect(page.locator('.hints')).toHaveAttribute('data-device', 'xbox');
   await expect(page.locator('.hints .xb-A')).toBeVisible();
-  await press(page, 12);
   await press(page, 12);
   await press(page, 0);
   await onScreen(page, 'tracks');

@@ -77,7 +77,7 @@ export function referenceBot(c: CarState, track: Track, profile: Float64Array, o
 }
 
 /** What a driver needs to know about every car, itself included. */
-export interface Traffic { car: CarState; progress: number; gone?: boolean }
+export interface Traffic { car: CarState; progress: number }
 
 export interface Driver {
   profile: Float64Array;
@@ -134,7 +134,6 @@ export function drive(
   for (let q = 0; q < traffic.length; q++) {
     if (q === self) continue;
     const o = traffic[q]!;
-    if (o.gone) continue;
     const gap = (o.progress - me.progress) * ds;
     const side = o.car.d - c.d, closing = o.car.vf - c.vf;
     // Hold the lane: never move toward a car alongside, or across the nose of one about to be.

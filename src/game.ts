@@ -1,10 +1,6 @@
 import { TextureLoader, SRGBColorSpace, type Texture } from 'three';
 import { AudioSystem } from './audio';
 import { carById, type CarId } from './data/cars';
-import { callDue, DRIVER_CARS, EPISODES, episodeOf, episodeOpen, eventOpen, hotLapTargets, KNOCKOUT, starsFor, starsOf, storyCars, storyStrength, type Call, type StoryEvent } from './data/story';
-import type { Sound, Theme } from './data/film/lang';
-import { clean } from './data/speech';
-import { afterEpisode, beforeEvent, openingOf, sceneCar, SCENES, spokenSeconds, timing, type Scene } from './data/scenes';
 import { trackById, type TrackId } from './data/tracks';
 import { DAMAGE_LEVELS, MAX_STEPS_PER_FRAME, SIM_DT, type DamageLevel } from './data/tuning';
 import { readLayout } from './input/keys';
@@ -17,15 +13,13 @@ import { World } from './render/world';
 import { GhostPlayer, GhostRecorder } from './save/ghost';
 import { Store } from './save/storage';
 import { idleInput, type CarInput } from './sim/car';
-import { Race, RIVAL_NAMES, type RaceMode } from './sim/race';
+import { Race, type RaceMode } from './sim/race';
 import { formatTime, ordinal } from './ui/dom';
 import { onLeftFullscreen, toggleFullscreen } from './ui/fullscreen';
 import { Hud } from './ui/hud';
 import { Router, type Screen } from './ui/router';
 import type { GameApi } from './ui/screens/api';
 import { carScreen, loadingScreen, messageScreen, pauseScreen, restoringScreen, resultsScreen, startScreen, trackScreen } from './ui/screens/menus';
-import { briefingScreen, seasonScreen, storyResultScreen, type StoryOutcome } from './ui/screens/story';
-import { Cutscene } from './ui/screens/scene';
 import { remapScreen } from './ui/screens/settings';
 
 type Stage = 'boot' | 'menu' | 'showroom' | 'race';
@@ -36,7 +30,6 @@ export class Game implements GameApi {
   readonly input = new InputManager(window);
   readonly router: Router;
   mode: RaceMode = 'race';
-  event: StoryEvent | null = null;
 
   private readonly hud: Hud;
   private readonly audio = new AudioSystem();
@@ -54,13 +47,6 @@ export class Game implements GameApi {
   private laps = 0;
   private startedLap = false;
   private record = false;
-  private outcome: StoryOutcome | null = null;
-  private cutscene: Cutscene | null = null;
-  private lastOut: Race['lastOut'] = null;
-  private calls: Call[] = [];
-  /** Seconds until the radio falls silent, then below 0 for as long as it has been. */
-  private onRadio = 0;
-  private cutBeep = 0;
   private resultsIn = 0;
   private readonly recorder = new GhostRecorder();
   private ghost: GhostPlayer | null = null;
@@ -152,19 +138,15 @@ export class Game implements GameApi {
   /** What was on screen when the graphics went, and the timer for giving up on them. */
   private lost: { screen: Screen | null; track: TrackId; timer: number } | null = null;
 
-  /** Gets the current world ready for the scene that is playing. */
-  private rehearse: () => void = () => {};
-
   private graphicsLost(): void {
     if (this.lost) return;
     // A race waits, paused. The results countdown carries on afterwards.
     if (this.stage === 'race') this.paused = true;
     if (this.race) this.audio.updateRace(this.race, SIM_DT, false, 0);
-    this.audio.hushScene();
     this.input.mute();
     this.lost = {
       screen: this.router.current, track: this.world?.def.id ?? 'neon-city',
-      timer: window.setTimeout(() => this.fatal('Graphics were interrupted', 'The browser did not bring the 3D view back. Your best laps and story progress are saved.'), 6000),
+      timer: window.setTimeout(() => this.fatal('Graphics were interrupted', 'The browser did not bring the 3D view back. Your best laps are saved.'), 6000),
     };
     this.hud.hide();
     this.router.show(restoringScreen(), false);
@@ -191,11 +173,8 @@ export class Game implements GameApi {
     if (this.stage === 'showroom') {
       this.showroom = new Showroom(this.models, this.renderer);
       this.router.show(carScreen(this));
-    } else if (screen) {
-      this.router.show(screen);
-      // The new world knows nothing of the scene yet.
-      if (this.cutscene) { this.rehearse(); this.cutscene.refilm(); }
-    } else this.router.show(pauseScreen(this, 'The graphics were interrupted. Your race is still here.'), false);
+    } else if (screen) this.router.show(screen);
+    else this.router.show(pauseScreen(this, 'The graphics were interrupted. Your race is still here.'), false);
     this.lastFrame = 0;
   }
 
@@ -203,7 +182,6 @@ export class Game implements GameApi {
 
   goStart(): void {
     this.endRace();
-    this.event = null;
     this.showroom?.dispose();
     this.showroom = null;
     this.useWorld('neon-city');
@@ -214,96 +192,10 @@ export class Game implements GameApi {
 
   goTracks(mode = this.mode): void {
     this.mode = mode;
-    this.event = null;
     this.endRace();
     this.stage = 'menu';
     this.audio.music('city');
     this.router.show(trackScreen(this));
-  }
-
-  goStory(): void {
-    const from = this.event;
-    this.endRace();
-    this.event = null;
-    this.stage = 'menu';
-    this.audio.music('city');
-    this.router.show(seasonScreen(this, from), false);
-  }
-
-  openEvent(e: StoryEvent): void {
-    const { seen } = this.store.data;
-    this.play(e, this.reel(e, false).filter(([x]) => !seen.includes(x.id)), () => this.brief(e));
-  }
-
-  watchAgain(e: StoryEvent): void {
-    this.play(e, this.reel(e, true), () => this.brief(e));
-  }
-
-  /** The scenes around an event, each with the track it was written for. An episode's opening belongs to its first event, whichever is entered first. */
-  private reel(e: StoryEvent, again: boolean): [Scene, TrackId][] {
-    const i = episodeOf(e), [first, , main] = EPISODES[i]!.events;
-    return [
-      ...(!again || e === first ? [[openingOf(i), first.track] as [Scene, TrackId]] : []), [beforeEvent(e.id), e.track],
-      ...(again && e === main && starsOf(this.store.data.story, e.id) ? [[afterEpisode(i), main.track] as [Scene, TrackId]] : []),
-    ];
-  }
-
-  restartSeason(): void {
-    const { data } = this.store;
-    data.story = {};
-    data.seen = [];
-    this.store.save();
-    this.event = null;
-    this.goStory();
-  }
-
-  leaveResults(): void {
-    const o = this.outcome, i = o ? episodeOf(o.event) : 0, after = afterEpisode(i);
-    if (o && o.stars > 0 && o.event === EPISODES[i]!.events[2] && !this.store.data.seen.includes(after.id)) this.play(o.event, [[after, o.event.track]], () => this.goStory());
-    else this.goStory();
-  }
-
-  /** Runs cutscenes one after another. */
-  private play(e: StoryEvent, reel: [Scene, TrackId][], then: () => void): void {
-    const [scene, track] = reel[0] ?? [];
-    this.cutscene = null;
-    this.audio.endScene();
-    if (!scene || !track) { this.world?.clearCars(); return then(); }
-    this.endRace();
-    this.event = e;
-    this.useWorld(track);
-    this.stage = 'menu';
-    const { theme } = trackById(track), { data } = this.store, owned = storyCars(data.story), car = owned.includes(data.last.car) ? data.last.car : owned[0]!, episode = Number(scene.id[2]) - 1;
-    this.audio.music(theme);
-    this.audio.startScene(theme, scene.shots.flatMap((x, i) => timing(scene.id, x, i).steps.map((s) => s.clip)));
-    this.rehearse = () => this.world!.rehearse(car, episode, { sound: (x) => this.audio.cue(x as Sound), music: (x, level) => this.audio.score(x as Theme | null, level) });
-    this.rehearse();
-    this.cutscene = new Cutscene(scene, {
-      film: (take, t, opens) => {
-        const w = this.world!, { set } = take.take;
-        w.shoot(take, t);
-        this.audio.sceneShot(take.events.filter((x) => x.who[0] === '@').map((x) => x.who.slice(1)).filter((x, i, all) => all.indexOf(x) === i).slice(0, 2).map((x) => carById(sceneCar(x, car)).electric), { ...opens, indoors: set !== 'road' && set !== 'cabin' });
-      },
-      say: (clip) => this.audio.say(clip),
-    }, () => {
-      if (!data.seen.includes(scene.id)) { data.seen.push(scene.id); this.store.save(); }
-      this.play(e, reel.slice(1), then);
-    });
-    this.router.show(this.cutscene.screen, false);
-    this.cutscene.start();
-  }
-
-  private brief(e: StoryEvent): void {
-    this.event = e;
-    this.mode = e.kind === 'hotlap' ? 'trial' : 'race';
-    this.useWorld(e.track);
-    this.stage = 'menu';
-    this.router.show(briefingScreen(this, e), false);
-  }
-
-  quit(): void {
-    if (this.event) this.goStory();
-    else this.goStart();
   }
 
   goCars(): void {
@@ -329,35 +221,28 @@ export class Game implements GameApi {
   }
 
   startRace(): void {
-    const { last } = this.store.data, e = this.event, q = this.query, car = last.car;
-    const track = e?.track ?? last.track, difficulty = e ? storyStrength(e, last.difficulty) : last.difficulty;
+    const { track, difficulty, car } = this.store.data.last, q = this.query;
     this.endRace();
     this.showroom?.dispose();
     this.showroom = null;
     this.useWorld(track);
     const world = this.world!, def = trackById(track);
-    const laps = this.testing && q.has('laps') ? Number(q.get('laps')) : e?.laps;
-    const field = e && RIVAL_NAMES.filter((n) => e.kind !== 'duel' || n === e.rival).map((name) => ({ name, car: DRIVER_CARS[name]! }));
-    this.race = new Race({ track: def, mode: this.mode, playerCar: car, difficulty, damage: this.damage, seed: this.seed++, laps, field: field ?? undefined, knockout: e?.kind === 'knockout' ? KNOCKOUT : undefined, bot: this.testing && q.get('bot') === '1' }, world.track);
+    const laps = this.testing && q.has('laps') ? Number(q.get('laps')) : undefined;
+    this.race = new Race({ track: def, mode: this.mode, playerCar: car, difficulty, damage: this.damage, seed: this.seed++, laps, bot: this.testing && q.get('bot') === '1' }, world.track);
     const saved = this.store.data.records[track]?.ghost;
-    this.ghost = !e && this.mode === 'trial' && saved ? new GhostPlayer(saved) : null;
+    this.ghost = this.mode === 'trial' && saved ? new GhostPlayer(saved) : null;
     world.setRace(this.race, this.ghost?.ghost.car ?? null);
     this.stage = 'race';
     this.paused = false;
     this.accumulator = this.resultsIn = this.laps = 0;
     this.lastCount = 4;
     this.startedLap = this.record = false;
-    this.outcome = this.lastOut = null;
-    this.cutBeep = 0;
     this.recorder.reset();
     this.router.clear();
-    this.hud.begin(this.race, e?.kind === 'hotlap' ? hotLapTargets(e.track, difficulty)[2] : 0);
+    this.hud.begin(this.race);
     this.input.mute(true);
     this.audio.music(def.theme);
     this.audio.startRace(this.race);
-    this.calls = [...(e?.radio ?? [])];
-    this.onRadio = 0;
-    this.audio.loadVoices(this.calls.map((c) => c.clip));
     this.race.start();
     world.update(this.race, 1, 0, { lookBack: false, streaks: false, ghost: null });
     this.lastFrame = 0;
@@ -369,7 +254,6 @@ export class Game implements GameApi {
     this.hud.hide();
     this.world?.clearCars();
     this.race = null;
-    this.calls = [];
     this.paused = false;
   }
 
@@ -378,8 +262,6 @@ export class Game implements GameApi {
     this.paused = true;
     this.input.mute();
     if (this.race) this.audio.updateRace(this.race, SIM_DT, false, 0);
-    this.audio.hushRadio();
-    this.onRadio = Math.min(this.onRadio, 0);
     this.hud.hide();
     this.router.show(pauseScreen(this, notice), false);
   }
@@ -477,13 +359,7 @@ export class Game implements GameApi {
     if (this.lost) return;
     if (this.stage === 'race' && this.race) this.runRace(dt, this.forced ?? input);
     else if (this.stage === 'showroom') this.showroom!.update(dt);
-    else if (this.cutscene) {
-      // Another screen may be in front, such as controller setup.
-      if (this.router.current !== this.cutscene.screen) { this.audio.hushScene(); return; }
-      this.cutscene.tick(dt);
-      // The last line may have ended the scene.
-      if (this.cutscene && this.world?.look) this.audio.updateScene(dt, this.world.film(this.cutscene.now, dt, this.calm.matches, this.cutscene.voice, this.cutscene.minute));
-    } else this.world?.cruise(dt);
+    else this.world?.cruise(dt);
   }
 
   private runRace(dt: number, input: CarInput): void {
@@ -513,13 +389,6 @@ export class Game implements GameApi {
       this.audio.beep(true);
     }
 
-    // Tick down the last three seconds for whoever is about to be cut.
-    const left = race.phase === 'racing' && p.position === race.running ? Math.ceil(race.nextCut - race.time) : 0;
-    if (left !== this.cutBeep) {
-      this.cutBeep = left;
-      if (left > 0 && left <= 3) this.audio.beep(false);
-    }
-
     this.feedback(impact, p.bump, dt);
     p.car.impact = impact;
     p.bump = 0;
@@ -531,28 +400,15 @@ export class Game implements GameApi {
     this.hud.update(race, this.store.data.records[race.def.id]?.lap ?? 0, settings, dt);
     this.audio.updateRace(race, dt, true, race.phase === 'countdown' ? input.throttle : p.input.throttle);
 
-    this.radio(race, dt);
     if (this.resultsIn > 0) {
       this.resultsIn -= dt;
       if (this.resultsIn <= 0) {
         this.resultsIn = -1;
         this.hud.hide();
         this.input.mute();
-        this.router.show(this.outcome ? storyResultScreen(this, this.outcome) : resultsScreen(this, { race, record: this.record, best: p.bestLap }), false);
+        this.router.show(resultsScreen(this, { race, record: this.record, best: p.bestLap }), false);
       }
     }
-  }
-
-  /** Plays each of an event's radio calls once, one at a time. */
-  private radio(race: Race, dt: number): void {
-    this.onRadio -= dt;
-    const call = this.calls[0], p = race.player;
-    if (!call || this.onRadio > 0 || race.phase !== 'racing') return;
-    if (!callDue(call, { time: race.time, lap: Math.max(0, p.progress) / race.track.n, nextCut: race.nextCut, quiet: -this.onRadio, ahead: (n) => race.cars.some((c) => c.name === n && c.position > p.position) })) return;
-    this.calls.shift();
-    this.onRadio = spokenSeconds(call.clip, call.says) + 0.5;
-    this.hud.radio(call.who, clean(call.says), this.onRadio + 0.8);
-    this.audio.radio(call.clip);
   }
 
   private ghostHint = -1;
@@ -573,29 +429,11 @@ export class Game implements GameApi {
   private afterStep(race: Race): void {
     const p = race.player;
     this.lapDone(race);
-    if (race.lastOut !== this.lastOut) {
-      this.lastOut = race.lastOut;
-      if (race.phase === 'racing') this.hud.say(`${race.lastOut!.name} is out`, 'info', 2.5);
-      this.audio.thud(9);
-    }
     if (race.phase !== 'finished' || this.resultsIn) return;
-    if (this.event) this.outcome = this.settle(this.event, race);
-    const text = race.lastOut ? (p.outAt ? 'You are out' : 'Last one running') : race.mode === 'trial' ? `Best lap  ${formatTime(p.bestLap)}` : `Finished ${ordinal(p.position)}`;
+    const text = race.mode === 'trial' ? `Best lap  ${formatTime(p.bestLap)}` : `Finished ${ordinal(p.position)}`;
     this.hud.say(text, 'good', RESULTS_DELAY);
     this.resultsIn = RESULTS_DELAY;
-    this.audio.chime(!this.outcome || this.outcome.stars > 0);
-  }
-
-  /** Saves the stars for a finished event at once, and works out what they opened. */
-  private settle(event: StoryEvent, race: Race): StoryOutcome {
-    const p = this.store.data.story, i = episodeOf(event), main = EPISODES[i]!.events[2], next = EPISODES[i + 1];
-    const strength = storyStrength(event, this.store.data.last.difficulty), stars = starsFor(event, strength, race.player);
-    const before = { cars: storyCars(p), main: eventOpen(p, main), next: next && episodeOpen(p, i + 1), won: starsOf(p, event.id) > 0 };
-    if (stars > starsOf(p, event.id)) { p[event.id] = stars; this.store.save(); }
-    const opened = storyCars(p).filter((c) => !before.cars.includes(c)).map((c) => `${carById(c).name} is yours to drive`);
-    if (!before.main && eventOpen(p, main)) opened.push(`Main event open: ${main.name}`);
-    if (next && !before.next && episodeOpen(p, i + 1)) opened.push(`Episode ${i + 2} open: ${next.name}`);
-    return { event, race, stars, strength, opened, champion: !next && event === main && stars > 0 && !before.won };
+    this.audio.chime(true);
   }
 
   private lapDone(race: Race): void {
@@ -612,7 +450,7 @@ export class Game implements GameApi {
       this.ghostHint = -1;
       const record = this.store.submitLap(race.def.id, p.def.id, lap, ghost);
       this.record ||= record;
-      if (!this.event && race.mode === 'trial' && record && ghost) {
+      if (race.mode === 'trial' && record && ghost) {
         this.ghost = new GhostPlayer(ghost);
         this.world!.setGhost(ghost.car);
       }
@@ -652,7 +490,7 @@ export class Game implements GameApi {
     } else if (this.world) {
       const cam = this.world.camera.camera, aspect = window.innerWidth / Math.max(1, window.innerHeight);
       if (cam.aspect !== aspect) { cam.aspect = aspect; cam.updateProjectionMatrix(); }
-      this.renderer.render(this.world.scene, cam, this.world.exposure, this.world.look, this.cutscene?.now);
+      this.renderer.render(this.world.scene, cam, this.world.exposure);
     }
   }
 
@@ -665,8 +503,8 @@ export class Game implements GameApi {
         fx: this.world ? { smoke: this.world.smoke.alive, sparks: this.world.sparks.alive, skid: this.world.skid.laid, streaks: this.world.streaks.strength, fov: this.world.camera.camera.fov } : null,
         input: { ...this.lastInput },
         race: this.race && {
-          track: this.race.def.id, mode: this.race.mode, phase: this.race.phase, time: this.race.time, countdown: this.race.countdown, n: this.race.track.n, running: this.race.running, nextCut: this.race.nextCut,
-          cars: this.race.cars.map((r) => ({ name: r.name, car: r.def.id, original: this.models.cars[r.def.id].original, ...r.car, progress: r.progress, laps: r.lapsDone, position: r.position, best: r.bestLap, finish: r.finishTime, resets: r.resets, out: r.outAt, damage: { ...r.damage }, wear: { ...r.wear } })),
+          track: this.race.def.id, mode: this.race.mode, phase: this.race.phase, time: this.race.time, countdown: this.race.countdown, n: this.race.track.n,
+          cars: this.race.cars.map((r) => ({ name: r.name, car: r.def.id, original: this.models.cars[r.def.id].original, ...r.car, progress: r.progress, laps: r.lapsDone, position: r.position, best: r.bestLap, finish: r.finishTime, resets: r.resets, damage: { ...r.damage }, wear: { ...r.wear } })),
         },
       }),
       /** Steps input, sim, effects and HUD in 1/60 s frames without waiting or drawing. */
@@ -677,13 +515,6 @@ export class Game implements GameApi {
       free: (p: [number, number, number], t: [number, number, number]) => { const c = this.world!.camera.camera; c.position.set(...p); c.lookAt(...t); this.draw(); },
       angle: (a: number) => { this.showroom?.setAngle(a); this.showroom?.update(0); },
       renderOnce: () => this.draw(),
-      /** Jumps to a moment of a cutscene, for looking at one shot at a time. */
-      scene: (id: string, shot: number, t: number) => {
-        const s = SCENES.find((x) => x.id === id)!, i = Number(id[2]) - 1, ev = EPISODES[i]!.events[id.endsWith('open') ? 0 : id.endsWith('end') ? 2 : Number(id[4]) - 1]!;
-        this.manual = true;
-        if (this.cutscene?.id !== id) this.play(ev, [[s, ev.track]], () => {});
-        this.cutscene!.jump(shot, t);
-      },
       realtime: () => { this.manual = false; this.lastFrame = 0; },
       info: () => ({ ...this.renderer.info(), audio: this.audio.info() }),
     };

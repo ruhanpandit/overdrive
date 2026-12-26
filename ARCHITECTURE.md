@@ -20,7 +20,7 @@ src/
   data/              cars.ts, tracks.ts, tuning.ts
   input/             keyboard.ts, keys.ts, gamepad.ts, manager.ts
   render/            renderer.ts, post.ts, carView.ts, trackView.ts, scenery/, fx/, camera.ts
-  audio/             engine.ts, sfx.ts, music.ts, scene.ts (cutscenes)
+  audio/             engine.ts, sfx.ts, music.ts
   ui/                router.ts, focus.ts, screens/, hud.ts, minimap.ts, styles.css
   save/              storage.ts (versioned, validated)
 tools/               convert_assets.py, optimize.mjs, contact_sheet.py, trace_track.py
@@ -103,6 +103,3 @@ Headless browsers often use software rendering, which is very slow. In e2e tests
 
 ## Hosting
 Static `dist/` with relative asset paths (`base: './'`). Include a `netlify.toml` with the build command, publish folder and long-lived caching for hashed files. Do not deploy.
-
-## Cutscenes
-`transcript.txt` holds the words. `npm run script` (`tools/script.mjs`) copies them unchanged into `src/data/script.json`: lines, captions, name plates, briefings, radio calls, results and odds. A unit test fails if the two differ. `src/data/scenes.ts` holds the filming: for each shot a camera, place, people, cars and props in a short notation, plus pauses and sound cues, and `timing()` works out when everything happens from the length of the recordings. `render/cinema.ts` places everybody and moves the camera, `render/people.ts` builds the characters in code, `render/sets.ts` builds the rooms 400 m above the track, `render/props.ts` builds what is in them, and `render/fx/blast.ts` does explosions. All of it is made on demand and freed when a race starts. Rooms change the colour and direction of the existing lights rather than adding any, so no shader is rebuilt.

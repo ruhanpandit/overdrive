@@ -1,12 +1,9 @@
-import { ACESFilmicToneMapping, Color, HalfFloatType, PCFShadowMap, SRGBColorSpace, Vector2, WebGLRenderer, WebGLRenderTarget, type Camera, type PerspectiveCamera, type Scene } from 'three';
+import { ACESFilmicToneMapping, Color, HalfFloatType, PCFShadowMap, SRGBColorSpace, Vector2, WebGLRenderer, WebGLRenderTarget, type Camera, type Scene } from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { FXAAPass } from 'three/examples/jsm/postprocessing/FXAAPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-
-import { FilmPass } from './filmPass';
-import type { Look } from './stage/director';
 
 export type QualityLevel = 'low' | 'medium' | 'high';
 const EXPOSURE = 1.05;
@@ -24,7 +21,6 @@ export class Renderer {
   private readonly composer: EffectComposer;
   private readonly scenePass: RenderPass;
   private readonly bloom: UnrealBloomPass;
-  private readonly film = new FilmPass();
   level: QualityLevel = 'medium';
   height = 1;
   onContextLost: () => void = () => {};
@@ -51,7 +47,6 @@ export class Renderer {
     high.needsUpdate = true;
     this.composer.addPass(this.scenePass);
     this.composer.addPass(this.bloom);
-    this.composer.addPass(this.film);
     this.composer.addPass(new OutputPass());
     this.composer.addPass(new FXAAPass());
     this.resize();
@@ -79,13 +74,7 @@ export class Renderer {
     this.height = h * ratio;
   }
 
-  /** `look` is only given while a cutscene plays. */
-  render(scene: Scene, camera: Camera, exposure = 1, look: Look | null = null, time = 0): void {
-    if (this.film.enabled !== !!look) {
-      this.film.enabled = !!look;
-      for (const t of [this.composer.renderTarget1, this.composer.renderTarget2]) FilmPass.keepDepth(t, !!look);
-    }
-    if (look) { this.film.camera = camera as PerspectiveCamera; this.film.apply(look, time, this.level !== 'low'); }
+  render(scene: Scene, camera: Camera, exposure = 1): void {
     this.gl.toneMappingExposure = EXPOSURE * exposure;
     this.scenePass.scene = scene;
     this.scenePass.camera = camera;

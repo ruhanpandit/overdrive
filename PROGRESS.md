@@ -76,14 +76,6 @@ Definition of done, `SPEC.md` section 9:
 - **Independent test** by a fresh agent, before the changes above: all 12 items passed, with p95 frame time marginal. It found ten defects, all fixed and covered by `regressions.spec.ts`.
 - **Not verified:** physical controllers, Firefox and Safari, and how it feels to a person beyond the player's first session.
 
-## Story mode (passed)
-Asked for by the player: "a story mode type thing similar to split/second". Built as a TV season with its own show, characters, event types and names. `SPEC.md` was edited to match.
-- **Decisions:** existing rivals became the cast, each with a fixed car and colour. The rival strength and damage settings apply inside the story, because the player asked for those controls. Unlocks exist only in the story, so nothing already playable was taken away. Player-triggered track events (the other half of Split/Second) were left out as a separate feature.
-- `tests/unit/story.test.ts`: knockout timing and order, unlocking, save validation, all 18 events run to a result, and hot lap targets that a driver of the same strength meets in every car.
-- `tests/e2e/story.spec.ts`: played with keyboard and with a mocked controller, unlocks, the final, reload, and four small window sizes. Screenshots looked at.
-- Also fixed: a mouse resting on the page could take focus from the keyboard when a new screen appeared under it.
-- **Not verified:** whether the season's difficulty curve feels right to a person.
-
 ## Races reloading by themselves (fixed)
 Reported by the player: "sometimes in the middle of the race the game just reloads itself back to the main screen". Two causes, both reproduced before fixing; which one the player hit is not known.
 - When the browser dropped the 3D context, the only button was "Reload", and drift (Space, or A on a pad) pressed it. The game now pauses, rebuilds the scene and offers the same race. If the graphics never return, Reload appears after 6 s and ignores presses for its first second.
@@ -91,8 +83,8 @@ Reported by the player: "sometimes in the middle of the race the game just reloa
 - `content.spec.ts` loses the context mid-race, in the menu and on car select while drift and Enter are being tapped.
 
 ## Six new tracks (passed)
-Asked for by the player: "build your own tracks that follow the same futuristic theme to also implement in story mode". Harbor Nine, Reactor Loop, Glasshouse, Skybridge, Polar Array and Orbital Ring. `SPEC.md` and `PHYSICS.md` were edited to match.
-- **Decisions:** each has its own layout, palette, sky, ground, scenery and song, all built in code with no new files to download. The first three tracks are unchanged. They are open in Play and Time Trial from the start. The season now uses each of the nine tracks exactly twice, never back to back. Event ids are the same, so saved stars survive, but five of the six main events moved track.
+Asked for by the player: "build your own tracks that follow the same futuristic theme". Harbor Nine, Reactor Loop, Glasshouse, Skybridge, Polar Array and Orbital Ring. `SPEC.md` and `PHYSICS.md` were edited to match.
+- **Decisions:** each has its own layout, palette, sky, ground, scenery and song, all built in code with no new files to download. The first three tracks are unchanged. They are open in Play and Time Trial from the start.
 - Track select is a 3 by 3 grid. The first version ran off the edge at 600x1000 and 640x360 and the test missed it, so the test now checks that every item is on screen.
 - `sim.test.ts` checks every layout's bends, slopes and spacing. The reference lap table still covers only the three tracks in the original `PHYSICS.md`.
 - Songs take about 9 MB each in memory, so at most four are kept.
@@ -100,34 +92,20 @@ Asked for by the player: "build your own tracks that follow the same futuristic 
 - **Not verified:** how the new tracks feel to a person, and how the songs sound beyond the automatic checks for clipping, silence and seams.
 - Final run: 119 unit tests and 58 browser tests pass, build and lint clean.
 
-## Harder rivals, calmer brightness, speed units and cutscenes
-Asked for by the player: "the ai difficulty is not hard enough", "allow a setting to change from kmh to mph", "some of the tracks (like desert run) are a little too bright", "more detail in the story mode (like add cut scenes in between episodes/races)".
-- **Rivals:** they drove near the middle of the road and rarely boosted. They now follow a racing line worked out for each track, brake later, pass more cleanly, drift wider bends for boost and spend it out of corners. The scale is still 0 to 100. On Neon City the field averaged 43.0 s at 50 and 40.5 s at 100; now it is about 41 s and 37 s, so 50 is close to the old maximum. 0 is about as gentle as before. Physics, rubber-banding and the player's car are unchanged. Hot lap targets were measured again and are faster too.
+## Harder rivals, calmer brightness and speed units
+Asked for by the player: "the ai difficulty is not hard enough", "allow a setting to change from kmh to mph", "some of the tracks (like desert run) are a little too bright".
+- **Rivals:** they drove near the middle of the road and rarely boosted. They now follow a racing line worked out for each track, brake later, pass more cleanly, drift wider bends for boost and spend it out of corners. The scale is still 0 to 100. On Neon City the field averaged 43.0 s at 50 and 40.5 s at 100; now it is about 41 s and 37 s, so 50 is close to the old maximum. 0 is about as gentle as before. Physics, rubber-banding and the player's car are unchanged.
 - **Brightness:** each theme has an `exposure`. Lowered on Desert Run, Skybridge, Polar Array, Reactor Loop, Harbor Nine and Orbital Ring.
-- **Speed units:** the setting already existed in Settings but was easy to miss. It is now also on the track and season screens.
-- **Cutscenes:** 30, all filmed live with the game's own cars and tracks (`src/data/scenes.ts`, `src/render/cinema.ts`): an opening per episode, one before each event and one after each main event. They play once, can be stepped or skipped, and can be watched again from the briefing. A new thread runs through them: why the player's seat was empty. No voices; captions only.
-- **Not verified:** whether 50 now feels right to a person, and whether the scenes are the right length.
+- **Speed units:** the setting already existed in Settings but was easy to miss. It is now also on the track screen.
+- **Not verified:** whether 50 now feels right to a person.
 - Final run: 123 unit tests and 59 browser tests pass, build and lint clean.
 
-## Cutscene voices and sound, and restarting the season
-Asked for by the player: "can you add sounds to the cutscenes?", "say out the words in different voices", "reset my progress so i can redo season 1".
-- **Voices:** all 80 lines are spoken, one voice per character (7), rendered ahead of time by `tools/voices.mjs` and shipped as 2.2 MB of MP3. This replaces "captions only" above. A shot never ends before its line does. Lines cut off when the player skips.
-- **Other sound:** engines of the cars in shot, background air per track, a crowd after main events, and quieter music during scenes.
-- **Restart season:** the save lives in the player's browser, so it is a button on the season screen, with a confirmation. Clears stars, story cars and seen cutscenes only.
-- **Checked:** a speech recogniser transcribed all 80 clips: 28 differences in 1202 words, nearly all spelling (such as "11,000"). Clip loudness is within about 5 dB.
-- **Not verified:** nobody has listened to the acting, or to the balance of voices, engines and music.
-- Final run: 124 unit tests and 61 browser tests pass, build and lint clean.
-
-## Legal racing, a real story with people in it, and a turning mini-map
-Asked for by the player: the fifth-place car always cuts in at the start ("only legal racing", but keep the difficulty), cutscenes like a TV racing show with "an actual story line", Juno clearly the host, "render actual people" in the cars' blocky style, and a mini-map that turns with the driver.
+## Legal racing and a turning mini-map
+Asked for by the player: the fifth-place car always cuts in at the start ("only legal racing", but keep the difficulty), and a mini-map that turns with the driver.
 - **Cut-in:** the fifth car started on the left, 4.5 m ahead of the player, with its own lane on the far right. In 432 scripted starts a rival crossed the player's lane in 315 and touched in 165 (154 of them that car). Now everyone's lane is on the side they start from, nobody moves toward a car alongside or across the nose of one about to be, a boxed-in car splits the gap or yields, and nobody leans on a car they cannot pass. Same starts: 0 cut-ins, 28 contacts, looked into and mostly the flat-out script running into the back of a car braking for a bend.
 - **Difficulty:** kept. Average best laps are within 1% of before at 0, 50, 75 and 100.
-- **Story:** all 30 scenes rewritten as one plot, summarised at the top of `src/data/scenes.ts`, with recaps, teasers, fast cuts and explosions. Our own characters and plot. Briefings match. New scene ids, so everybody sees the new scenes.
-- **People:** ten characters in the script, nine of them seen, built in code (`src/render/people.ts`), and four sets (`src/render/sets.ts`). Juno has a desk with their name on it, a microphone, and "Host of Overdrive Live" beside every line.
-- **Voices:** 103 lines rendered again, 2.9 MB. A speech recogniser found 23 differences in 1416 words, nearly all spelling.
-- **Shot length:** a shot now ends 0.6 s after its line instead of 1.1 s, for pace. The unit test was changed to match (at least 0.5 s).
 - **Mini-map:** Settings > Mini-map, "Whole track" (default) or "Turns with you".
-- **Not verified:** nobody has listened to the voices, and how the racing feels to a person.
+- **Not verified:** how the racing feels to a person.
 - Final run: 135 unit tests and 62 browser tests pass, build and lint clean.
 
 ## Full screen, key bindings, dimmer centre line and a GT3 speedometer
@@ -138,14 +116,6 @@ Asked for by the player: dim the middle lines, "add a full screen mode", "add a 
 - **Speedometer:** top speed already matched a GT3 car (174 mph) but corners read 105 mph and up, and 60 came up in 1.7 s. It now reads through a curve: tight corners about 45 to 80, 60 mph in 2.6 s, 165 to 184 flat out, under 200 on boost. The simulation is untouched.
 - Final run: 143 unit tests and 66 browser tests pass, build and lint clean. Settings was then tightened to fit without scrolling at 720p, and the menu and controls tests rerun.
 
-## Cutscenes rebuilt from the player's own transcript
-Asked for by the player: "i have updated the transcript to my liking. recreate the cutscenes based on this new transcript". `transcript.txt` is theirs, committed as they wrote it.
-- **Words:** imported, not retyped, so all 309 lines and 22 radio calls match the file exactly. Briefings, results lines, odds and "didn't make the cut" lines come from it too.
-- **Pictures:** all 159 shots filmed again, with new places (tent, potting shed, cargo module, corridor, bedroom, truck, car cabin, above the control room), props, poses and costume changes.
-- **New in races:** radio calls, spoken and captioned, when the transcript says. Results show a line and Longshot's price.
-- **Voices:** 331 clips. Juno has two voices; the off-air one is first heard in the episode 4 closing scene, as section 13 asks. Pell and the voice on the phone are new. The rest is stock Kokoro voices as before.
-- **Decisions:** each scene plays at its own event's track. Briefings and results lines are text only. In a duel the "missed" line comes from the rival who beat you; otherwise it is random, never the same twice running, and Sable's wait until episode 4. Shot lengths follow the recordings, so running times differ a little from the estimates in the file.
-- **Simplified:** faces are blocks, so small acting such as Kestrel's wink is not there, and some handling of small objects is implied by a pose or a cut.
-- **Checked:** every view of every shot looked at in screenshots, with captions in step. A speech recogniser went through the clips; what it got wrong was numbers written as digits and names.
-- **Not verified:** nobody has listened to the acting.
-- Final run: 148 unit tests and 69 browser tests pass, build and lint clean.
+## Story mode taken out
+Asked for by the player: story mode stays on their own computer for now. Its screens, cutscenes, voices, race radio, event rules (duel, hot lap, knockout), tests and tools are gone from this branch. Quick races, Time Trial and all nine tracks are unchanged.
+- **Saves:** story progress already in a player's browser is kept untouched, though nothing here reads it.

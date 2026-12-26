@@ -9,12 +9,11 @@ You pick a track and a car, then race five AI rivals over three laps through a n
 
 **In v1**
 - Modes: Race (you + 5 AI, 3 laps) and Time Trial (solo, endless laps, best-lap ghost)
-- Story: a season of six episodes, three events each (added at the player's request)
 - Nine tracks and four cars
 - Keyboard and controller play, including every menu
 - Settings, pause, results, saved best times
 
-**Not in v1:** garage, unlocks outside the story, currency, customization, multiplayer, accounts, online leaderboards, weather, touch controls, level editor. The original plan marked the garage as a later add-on. Do not build it or show a "coming soon" button for it.
+**Not in v1:** garage, unlocks, currency, customization, multiplayer, accounts, online leaderboards, weather, touch controls, level editor. The original plan marked the garage as a later add-on. Do not build it or show a "coming soon" button for it.
 
 ## 3. Screens
 This follows the team's original UI map: Start Screen > Play > Track Selection > Car Selection > Play Game, plus Settings.
@@ -22,11 +21,8 @@ This follows the team's original UI map: Start Screen > Play > Track Selection >
 | Screen | Contents |
 |---|---|
 | Loading | Emblem on black with a progress bar. Real progress, not a fake timer |
-| Start | OVERDRIVE wordmark over a live 3D city scene with a slow camera. Play, Story, Time Trial, Settings. Small credit: "M.O.N.C.H. Studios" |
+| Start | OVERDRIVE wordmark over a live 3D city scene with a slow camera. Play, Time Trial, Settings. Small credit: "M.O.N.C.H. Studios" |
 | Track select | Nine tracks: name, length, map outline drawn from the spline, your best lap |
-| Season | Story only. Six episodes, their three events with stars, rival strength, damage and speed units |
-| Cutscene | Story only. A thriller told like television, filmed live with the game's cars, blocky low-poly people and sets built in code (studio, Bay 6 in five versions, control room, winners' stage and more): an opening with a recap per episode, a scene before each event, and an ending with a teaser after each main event. Juno is the host. `transcript.txt` is the script and the authority on plot, words and pictures. Plays once; next, skip, and watch again from the briefing. Every line is spoken and captioned, over engine, crowd and background sound. The Live badge is off in scenes nobody was meant to see. Races have spoken radio calls, and results show a line and Longshot's odds on you |
-| Briefing | Story only. The event's track live behind the dialogue, the rules, and what each star takes |
 | Car select | Rotating 3D car on a reflective floor, four stat bars (speed, acceleration, grip, drift) |
 | Race | HUD as described below |
 | Pause | Resume, Restart, Settings, Quit |
@@ -84,16 +80,6 @@ Stats come from the `CARS` table in `PHYSICS.md`. Descriptions are new writing f
 - The race ends when the player finishes. Rivals still running are given estimated times.
 - Going the wrong way for more than 1.5 s shows the warning.
 
-### Story
-The player is a late replacement on a televised street-racing season, Overdrive Live. Text and events are in `src/data/story.ts`.
-- **Race:** 1st, 2nd or 3rd of six earns three, two or one star.
-- **Duel:** one rival. A win earns three stars, a loss none.
-- **Hot Lap:** alone, best of two laps against three target times. No damage.
-- **Knockout:** last place is cut 35 s after GO, then every 20 s. The last car running wins.
-- The main event opens with 3 stars from the episode's other two events. Any star in it opens the next episode, and the first three hand over a car.
-- The story starts with Zenra only. Quick races and Time Trial always have every car.
-- The player's rival strength setting still applies. Episodes shift it from -20 to +12.
-
 ### AI rivals
 Rivals drive with the same physics and the same input format as the player. Rival strength (0 to 100) is chosen on the track screen and changes how much of the racing line they use, how fast they corner, how late they brake and how well they use boost. Each rival has a slightly different racing line and pace so they spread out. They steer around slower cars. Rubber-banding is limited to 4% of top speed either way.
 
@@ -113,7 +99,7 @@ Rivals drive with the same physics and the same input format as the player. Riva
 | Polar Array | 2.73 km | Snow, ice, radar domes and dishes under an aurora | 51.6 s |
 | Orbital Ring | 2.46 km | Space station beside a planet, open void below, very fast | 35.5 s |
 
-The last six were added at the player's request. In the story every track appears exactly twice.
+The last six were added at the player's request.
 
 Each needs a start gantry, direction chevrons on sharp corners, continuous edge lighting and roadside objects dense enough to sell the speed.
 
@@ -138,7 +124,7 @@ Judge the look against the team's own renders (see `ASSETS.md`), especially `PRO
 **Speed feel:** field of view 65 to 82 degrees with speed, camera pulls back slightly on boost, light streaks above 60 m/s, tyre smoke and skid marks when drifting, subtle shake. Respect `prefers-reduced-motion` by turning off shake and streaks.
 
 ## 8. Audio
-All synthesised with WebAudio, so there are no files to license. The one exception is the cutscene voices: recordings made ahead of time with `tools/voices.mjs` and shipped with the game (see `ASSETS.md`).
+All synthesised with WebAudio, so there are no files to license.
 - Engine: layered oscillators, pitch from speed with 6 simulated gears. Retura-E gets an electric whine instead
 - Tyre squeal from slip, wind from speed, boost whoosh, wall scrape, collision thud, countdown beeps, UI ticks
 - Music: a generated synthwave loop (bass arpeggio, pad, drums), one key and tempo per track, seamless

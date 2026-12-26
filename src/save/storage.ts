@@ -1,6 +1,4 @@
 import { CARS, type CarId } from '../data/cars';
-import { SCENES } from '../data/scenes';
-import { STORY_EVENTS, type StoryProgress } from '../data/story';
 import { TRACKS, type TrackId } from '../data/tracks';
 import { DAMAGE_LEVELS, type DamageLevel, type Difficulty } from '../data/tuning';
 import { standardKeys, validKeys, type KeyMap } from '../input/keys';
@@ -25,9 +23,6 @@ export interface SaveData {
   pads: Record<string, PadMapping>;
   keys: KeyMap;
   last: { track: TrackId; car: CarId; difficulty: Difficulty };
-  story: StoryProgress;
-  /** Cutscenes already played. */
-  seen: string[];
 }
 
 export const defaults = (): SaveData => ({
@@ -35,7 +30,6 @@ export const defaults = (): SaveData => ({
   settings: { master: 0.8, music: 0.6, effects: 0.8, quality: 'auto', shake: true, vibration: true, units: 'kmh', damage: 'light', miniMap: 'track' },
   records: {}, pads: {}, keys: standardKeys(),
   last: { track: 'neon-city', car: 'zenra', difficulty: 50 },
-  story: {}, seen: [],
 });
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -74,11 +68,6 @@ export function validate(raw: unknown): SaveData {
   if (isObject(raw.pads)) for (const [id, m] of Object.entries(raw.pads).slice(0, 12)) {
     if (isObject(m) && PAD_ACTIONS.every((a) => binding(m[a]))) d.pads[id] = m as unknown as PadMapping;
   }
-  if (isObject(raw.story)) for (const { id } of STORY_EVENTS) {
-    const n = raw.story[id];
-    if (n === 1 || n === 2 || n === 3) d.story[id] = n;
-  }
-  if (Array.isArray(raw.seen)) d.seen = SCENES.map((x) => x.id).filter((id) => (raw.seen as unknown[]).includes(id));
   if (isObject(raw.last)) {
     d.last = {
       track: oneOf(raw.last.track, trackIds, d.last.track), car: oneOf(raw.last.car, carIds, d.last.car),
@@ -90,17 +79,20 @@ export function validate(raw: unknown): SaveData {
 
 export class Store {
   data: SaveData;
+  /** Anything another version of the game saved here. Written back untouched, so nobody loses progress. */
+  private others: Record<string, unknown> = {};
   constructor() {
     let raw: unknown = null;
     try {
       raw = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     } catch { /* blocked or corrupt: start fresh */ }
     this.data = validate(raw);
+    if (isObject(raw) && raw.version === 1) this.others = raw;
   }
 
   save(): void {
     try {
-      localStorage.setItem(KEY, JSON.stringify(this.data));
+      localStorage.setItem(KEY, JSON.stringify({ ...this.others, ...this.data }));
     } catch { /* full or blocked: keep playing */ }
   }
 
